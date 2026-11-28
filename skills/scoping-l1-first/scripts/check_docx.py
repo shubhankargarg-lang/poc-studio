@@ -39,12 +39,13 @@ s0, s10 = pos(lambda h: h.startswith("0.")), pos(lambda h: h.startswith("10."))
 if pa is None or pb is None: errs.append("missing 'Part A' / 'Part B' Heading 1 dividers")
 elif not (s0 is not None and s10 is not None and pa < s0 and s0 < pb < s10):
     errs.append("Part A must come before section 0, Part B between sections 9 and 10")
-for req in ["How to read this document", "5.5 Must-have vs future scope", "10.2 Must-have catalogue",
-            "10.3 Future scope", "20.1 Acceptance checklist", "20.3 Build scope vs future scope",
-            "20.4 Known limits of the build", "21.1 Hero object", "21.2 Reference products",
-            "E. Feature build mapping", "F. Feature research mapping"]:
+for req in ["5.5 Must-have vs future scope", "10.2 Must-have catalogue",
+            "10.3 Future scope", "20.3 Build scope vs future scope",
+            "20.4 Known limits of the build", "21.1 Hero object", "21.2 Reference products"]:
     if not any(h.startswith(req) for h in allh): errs.append(f"missing heading: {req}")
-for bad in [r"Full catalogue", r"^5\.5 Phases\b", r"Build slice", r"Known limits of Phase 1", r"^C\. Assumptions log"]:
+for bad in [r"Full catalogue", r"^5\.5 Phases\b", r"Build slice", r"Known limits of Phase 1", r"^C\. Assumptions log",
+            r"^How to read this document", r"^10\.1 Summary", r"^10\.4 Agent catalogue", r"^20\.1 Acceptance checklist",
+            r"^[C-F]\. (Evidence log|Coverage map|Feature build mapping|Feature research mapping)"]:
     for h in allh:
         if re.search(bad, h): errs.append(f"old-layout heading: '{h}'")
 
@@ -95,13 +96,13 @@ for kind, obj, b1, b2 in blocks:
 for sec, n in stray.items(): errs.append(f"'Phase 2/3' mentioned {n}× in {sec}; use the page's 'Future scope' line or 10.3")
 
 # --- diagrams ---
-if len(doc.inline_shapes) < 5: errs.append(f"{len(doc.inline_shapes)} diagram images (need ≥ 5: journey, app map, AI/data flow, lifecycle, ER)")
+if len(doc.inline_shapes) < 3: errs.append(f"{len(doc.inline_shapes)} diagram images (need ≥ 3: journey, app map, AI/data flow)")
 caps = [p.text for p in paras if re.match(r"Figure \d+\.", p.text.strip())]
 if len(caps) < len(doc.inline_shapes): errs.append("every diagram image needs a 'Figure N.' caption")
 if not any(s.orientation == 1 for s in doc.sections): errs.append("no landscape section for wide tables")
 
-# --- catalogue: L1 tables, L2 tables, appendix mappings ---
-l1, l2, comp_ids, mapE, mapF = set(), set(), set(), set(), set()
+# --- catalogue: L1 tables, L2 tables ---
+l1, l2, comp_ids = set(), set(), set()
 for t in tables:
     h = head(t)
     if h[:2] == ["ID", "Sub-feature"]:
@@ -113,14 +114,10 @@ for t in tables:
                 if r.cells[rsn].text.strip() in ("", "—"): errs.append(f"L1 row without L1 reason: {fid}")
         elif "Why it can wait" in h: l2 |= set(ids)
         else: errs.append(f"catalogue table (ID | Sub-feature …) with neither 'L1 reason' nor 'Why it can wait': {h[:5]}")
-    if h[:2] == ["ID", "Process stage"]: mapE |= {r.cells[0].text.strip() for r in t.rows[1:]}
-    if h[:2] == ["ID", "Market coverage"]: mapF |= {r.cells[0].text.strip() for r in t.rows[1:]}
     if h[:2] in (["CMP ID", "Capability"], ["CMP ID", "Component"]): comp_ids |= {r.cells[0].text.strip() for r in t.rows[1:]}
 feat = l1 | l2
 if not l1: errs.append("no L1 (build scope) catalogue rows")
 if l1 & l2: errs.append(f"IDs in both L1 and L2: {sorted(l1 & l2)[:5]}")
-if mapE != l1: errs.append(f"Appendix E build mapping does not match L1 (missing {len(l1-mapE)}, extra {len(mapE-l1)})")
-if not l1 <= mapF: errs.append(f"Appendix F research mapping misses {len(l1-mapF)} L1 rows")
 
 # --- every stated count agrees with the tables ---
 for label, val in (("Grand total", len(feat)), ("L1 must-have", len(l1)), ("L2 future scope", len(l2))):

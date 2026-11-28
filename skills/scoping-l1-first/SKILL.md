@@ -15,7 +15,7 @@ Your job: take whatever Requirement Gathering hands over and produce a **golden 
 
 Run end to end **without asking the user anything**. Where information is missing, research it or make the most reasonable assumption, write the assumption down, and keep going. The human reviews afterwards; aim for a document that needs no changes. When the POC Studio orchestrator runs this skill and a question genuinely cannot be settled by research or an assumption, it goes to the AI PM (resolve mode), never to the user.
 
-The Pentland example is the quality bar: two flow decks and a one-line email became a 338-feature catalogue, two app build plans and a design system. The brand compliance example is the other bar: one page of meeting notes became a fully specified scoring model with checks, inputs, formulas, thresholds and per-brand weights. Inputs will usually be that thin. Thin input never justifies a thin document.
+Inputs will usually be thin: a deck, a call note, an email. Thin input never justifies a vague document: research, decide and assume until every build section is specific. **Specific is not long.** The reviewer reads this document end to end, so say each thing once, keep only what a reader or a later stage uses, and cut everything else. As a guide, a one-app POC like an IT-support assistant with six pages and twelve objects fits in about 60 pages, catalogue included.
 
 ---
 
@@ -57,9 +57,9 @@ How to read them:
 - **Meeting notes**: separate the client's ask, the options discussed, constraints (e.g. offline field use, scale), named examples (brands, competitors, tools) and next steps. Treat the asked-for items as a starting list, not the final answer: refine, merge or replace them where research shows a better set, and record the mapping (asked → scoped, with the reason) in section 5.
 - **Named systems and exclusions**: read what the client says about systems literally. An exclusion ("skip Workday") removes only that system; every other system or channel they name stays in scope and live. A restriction ("only Microsoft 365: Outlook and Teams") makes those the only sources; drop the others. Never turn one exclusion into a blanket "no integrations" premise. When the reading is unclear, keep the named integrations and log the reading as an assumption.
 
-**Ask vs evidence.** The stated ask and the raw material often cover different ground (e.g. the email asks for a PLM view but most slides describe demand planning). After reading everything, write a short **coverage map**: each input → which domain/process it describes → whether it falls inside the stated ask. Never silently drop material, and never silently add a whole new app for it. For each out-of-ask block decide one of: *serve it inside an in-ask app* (e.g. forecasting as a tab and a meeting page in PLM), *scope it as a later phase*, or *out of scope*, and record it as a Decision (D-ID) with the alternative you rejected.
+**Ask vs evidence.** The stated ask and the raw material often cover different ground (e.g. the email asks for a PLM view but most slides describe demand planning). After reading everything, write a short **coverage map** in `_working/coverage-map.md` (a working file, not part of the document): each input → which domain/process it describes → whether it falls inside the stated ask. Never silently drop material, and never silently add a whole new app for it. For each out-of-ask block decide one of: *serve it inside an in-ask app* (e.g. forecasting as a tab and a meeting page in PLM), *scope it as a later phase*, or *out of scope*, and record it as a Decision (D-ID) with the alternative you rejected.
 
-Record every fact you take from the inputs in an **evidence log** (`_working/evidence-log.md`, copied into the Appendix at the end): fact · source file and page/slide/sheet · how it's used. Every claim the document makes about the client must trace back to this log, to a research finding, or to a logged assumption.
+Record every fact you take from the inputs in an **evidence log** (`_working/evidence-log.md`, a working file that stays out of the document): fact · source file and page/slide/sheet · how it's used. Every claim the document makes about the client must trace back to this log, to a research finding, or to a logged assumption.
 
 ---
 
@@ -71,31 +71,32 @@ Build it with the `docx` skill: read that skill's SKILL.md **after** the content
 
 That single document holds everything. Nothing the DS skill or UnifyApps Headless needs may live anywhere else:
 - the full prose scope (sections 0–23), split into Part A and Part B;
-- the **complete feature catalogue** as tables (section 10, format in section 7). This is every sub-feature, not a summary, with its build and research columns in Appendix E and F;
+- the **complete feature catalogue** as tables (section 10, format in section 7). This is every sub-feature, not a summary;
 - the **capability inventory** (section 23, format in section 8): the named, app-specific jobs each app does, each with a CMP ID, so the wireframes can decide the UI components that deliver them, Design knows what to design (the approved wireframe manifest is its final list) and UnifyApps Headless knows what to build;
-- sources, the glossary, the evidence log and the feature mappings in the Appendix.
+- sources and the glossary in the Appendix.
 
 **No JSON, YAML or code blocks in the deliverable.** Specs are written as tables and numbered lists that a person can read. (Formulas, routes and field keys appear as plain text in table cells.)
 
-Working notes are allowed while you run: research answers, drafts, the evidence log as you build it, and, if it helps, a structured working draft (e.g. a Python or JSON file) from which you generate the long tables so IDs and counts can't drift. Keep all of these in a `_working/` folder next to the document. They are not deliverables, and nothing downstream reads them. Everything that matters goes into the Word file.
+Working notes are allowed while you run: research answers, drafts, the evidence log and coverage map, and, if it helps, a structured working draft (e.g. a Python or JSON file) from which you generate the long tables so IDs and counts can't drift. Keep all of these in a `_working/` folder next to the document. They are not deliverables, and nothing downstream reads them. Everything that matters goes into the Word file.
 
-The prose, the feature tables, the page/object/agent/workflow specs and the capability inventory must agree exactly, with the same IDs, names and counts. Generate the long tables (feature catalogue, objects, page blocks, workflows, seed plan) from one working draft by script rather than typing them twice. **Generate every count the document states** (in Document Control, the executive summary, 5.5, 9.2, 10.1 and 20.3, and every seed-plan figure that recurs, such as records per picklist value or the share of AI drafts) from that same draft, never by hand, so "N of M" figures can't disagree between sections.
+The prose, the feature tables, the page/object/agent/workflow specs and the capability inventory must agree exactly, with the same IDs, names and counts. Generate the long tables (feature catalogue, objects, page blocks, workflows, seed plan) from one working draft by script rather than typing them twice. **Generate every count the document states** (in Document Control, the executive summary, 5.5 and 20.3, and every seed-plan figure that recurs, such as records per picklist value or the share of AI drafts) from that same draft, never by hand, so "N of M" figures can't disagree between sections.
 
 ### Two parts, two readers
 The same file serves two different readers, so it is split into two parts with a Heading 1 divider before each:
 - **Part A — Proposal and decisions** (sections 0–9). For the client, the reviewer and the PM: what we will build and why, the scope decisions, the research, who uses it and how. Someone who reads only Part A should be able to approve or redirect the scope.
 - **Part B — Build specification** (sections 10–23 and the Appendix). For the Design System skill, UnifyApps Headless and anyone building by hand: the catalogue, pages, data, agents, workflows, rules, seed data and components.
 
-Under each divider, write two or three sentences saying who this part is for and what it contains. Put **How to read this document** as the first Heading 2 in section 0: a table of reader (client sponsor, reviewer, designer, builder) → sections to read → what they get from them.
+Under each divider, write one or two sentences saying who this part is for and what it contains.
 
 ### Writing for the reader
-These rules keep a long document usable. They do not limit length.
-- **One place for each thing.** Acceptance criteria live in 4.1 only; 20.1 references them and adds only build-order checks. Assumptions live in 5.6 only; there is no separate Appendix assumptions log. Thresholds, bands and weights are defined once (14.2) and referenced by ID elsewhere. Never repeat a table or a list word for word; cross-reference it ("see 4.1").
+These rules keep the document short enough to review and still complete for the build.
+- **One place for each thing.** Acceptance criteria live in 4.1 only. Assumptions live in 5.6 only; there is no separate Appendix assumptions log. Thresholds, bands and weights are defined once (14.2) and referenced by ID elsewhere. Never repeat a table or a list word for word; cross-reference it ("see 4.1").
 - **No row twice.** In key/value tables (conventions, spec tables), each row label appears once.
 - **Future scope is said in three places only**: 5.5 (the grouping), 10.3 (the rows and assets), and one "Future scope:" line at the end of a page spec when L2 later adds to that page. Build specs, journeys, integrations and non-functional notes never mention "Phase 2", "Phase 3" or "later phase". If something is not in the build, it is not in the spec.
 - **Lead each Part B section with one line** saying what the section holds and who uses it, e.g. "Every object the build needs, with fields and types; UnifyApps Headless creates these first."
-- **Keep tables narrow.** No table has more than 10 columns. When a record has more attributes, split it into a lean main table and a mapping table keyed by ID (as the catalogue does with Appendix E and F).
-- **Picture the system.** Give the reader at least five diagrams as images with captions: the to-be journey (8.1), the app map (9), the AI and data flow from capture or input to result and action (9), the main record's lifecycle as a state diagram (12.3), and the ER diagram (12). Add others where a flow is easier seen than read.
+- **Keep tables narrow.** No table has more than 10 columns. When a record has more attributes, keep the ones a reader or a later stage uses and drop the rest; a value already in another section is referenced, not repeated.
+- **Picture the system.** Give the reader at least three diagrams as images with captions: the to-be journey (8.1), the app map (9), and the AI and data flow from capture or input to result and action (9). Add others (the main record's lifecycle, an ER diagram) only where a flow is easier seen than read; the transition tables in section 12 carry the rules either way.
+- **Cut what nobody reads.** Before building the file, read each table and paragraph and ask who uses it: the client reviewer, the AI PM, the wireframes, the design system or the build. If no one does, cut it.
 
 ### Word formatting rules
 
@@ -103,7 +104,7 @@ These rules keep a long document usable. They do not limit length.
 - Give spec subsections headings that start with their ID, so they can be found and counted: pages as Heading 2 `PG-… Name`, objects as Heading 3 `OB-… name`, agents as Heading 2 `AG-… Name`, workflows as Heading 3 `WF-… Name`.
 - Title block: client, project, version, date, author, and "Prepared by UnifyApps Solutions".
 - Tables: header row styled and set to repeat on each page; sensible column widths; no empty cells (use "—"); at most 10 columns.
-- Put wide tables (section 10 feature catalogue, section 12 object tables, section 14 workflow specs, section 22 traceability, Appendix E and F) in a **landscape section**, 8–9 pt table text.
+- Put wide tables (section 10 feature catalogue, and any section 12 or 14 table that does not fit portrait) in a **landscape section**, 8–9 pt table text.
 - Diagrams (section 2 "Picture the system"): Word cannot render Mermaid. Render each diagram to a PNG (mermaid-cli `mmdc` if installed, otherwise Graphviz, otherwise matplotlib) and insert the image with a caption "Figure N. …". If none of these can run, present the diagram as a table of nodes and edges and say so in Document Control.
 - Number tables and figures; keep IDs (U1, P1, PG-…, WF-…, AG-…, CMP-…) as plain text so they can be searched.
 - Before finishing, open the file (or convert it to PDF with LibreOffice and render a few pages) to check that headings, landscape sections, tables and images display properly.
@@ -154,7 +155,7 @@ Build the Module › Feature › Sub-feature tree (section 7):
 - Add the cross-cutting layer: AI trust (provenance marking, human review, undo), copilot, notifications, audit, admin.
 - Tag every row with every column, then prioritise every row as below.
 
-Pentland had about 160 sub-features per app. Size the catalogue to the problem, but do not stop at a short list: if a standard tool in the category has a capability, it either appears in the catalogue (usually as L2) or appears in Out of Scope with a reason.
+Size the catalogue to the problem, but do not stop at a short list: if a standard tool in the category has a capability, it either appears in the catalogue (usually as L2) or appears in Out of Scope with a reason.
 
 #### Prioritise: must-have (L1) vs good-to-have (L2)
 The catalogue is the full list; the build is **L1 only**. Priority is decided by what the client needs to see, not by how useful a feature might be. A row is **L1** only if it has at least one of these reasons, recorded in the catalogue's **L1 reason** column:
@@ -182,7 +183,7 @@ Rules that follow:
 - **Keep app personas to two or three.** A persona is someone who logs in and works in the app. People who only receive emails or notifications (e.g. store managers, sales reps, account teams) are recipients: name them in the notification rules and in who is copied, but give them no persona row, no pages and no permissions. Merge roles that share a home page and a job rather than adding a persona per job title; when several people share one role (e.g. merchandisers split by region), model that as a field on the user or record, not as extra personas.
 - **Primary-persona rule.** The primary persona performs the core job and creates the core record; the app and the demo open on their home. Personas who oversee, approve or analyse are secondary unless oversight is the core job. Each secondary role gets its own home page. Start from the Requirement Gathering document's Stage-1 UX decisions (primary persona, device per persona, reuse vs rebuild) and change one only with a Decision (D-ID) that says why.
 - Write the **to-be end-to-end journey**: the business process from start to finish as it will run with the app, across all personas. Mark where the app, an agent or an automation takes over a step that used to be manual.
-- Write **one workflow per persona per job-to-be-done** as a step table (section 6.8). Each step names the page, the action, what the system does, the data touched, and which agent or automation is involved. Persona workflows use only build-scope pages and actions.
+- Write **one workflow per persona per job-to-be-done** as a short numbered flow (section 6.8). Each step names the actor, the page, the action and what the system does, with the agent or workflow it calls. Persona workflows use only build-scope pages and actions.
 
 ### Step 7 — Solution design
 Design the app on UnifyApps from the journeys, **for the L1 features only** (step 5). Design L2 just far enough to know it will fit later (e.g. an object can gain fields), and record that in the future-scope assets table rather than in the specs:
@@ -264,7 +265,7 @@ Inputs often mix types. Use the primary type's playbook and add the secondary ty
 ### A. POV / greenfield in a known product category
 *Example: Pentland wanted our POV on Product Enrichment and PLM in fashion. The input was two process decks and an email.*
 - **Research (heavy)**: 6–10 leading vendors in the category, their feature sets, recent AI features, the category's regulations (e.g. EU AI Act marking, Digital Product Passport), standard KPIs, and the client's brands, public footprint and current systems.
-- **Depth**: a large feature catalogue with Market coverage and Seen In, differentiators, and a must-have slice that tells a story through the client's own process (their stage names, their meeting names such as PACE, their lanes).
+- **Depth**: a full feature catalogue with the market benchmark behind it (section 6), differentiators, and a must-have slice that tells a story through the client's own process (their stage names, their meeting names such as PACE, their lanes).
 - **Watch**: map every feature to a stage in the *client's* flow, not the vendor's. If the client already runs tools in the category, say how the app sits alongside or replaces them.
 
 ### B. Replacement of an existing app
@@ -312,8 +313,7 @@ Use exactly these sections, in this order, with these numbers (0–23 plus the A
 **Part A — Proposal and decisions** (Heading 1 divider before section 0; section 2 "Two parts, two readers").
 
 ### 0. Document control
-- "How to read this document": the reader → sections → what they get table (section 2).
-- Client, project name, version, date. Use-case type (primary, secondary) and deployment framing, each with a one-line reason. A table of input sources: file · what was taken from it. Research mode (research skill, or fallback with the reason, per brief if mixed).
+- Client, project name, version, date. Use-case type (primary, secondary) and deployment framing, each with a one-line reason. The inputs used, in one line (e.g. "RG document, two call notes of 18 and 20 Nov, the scenario sheet"). Research mode (research skill, or fallback with the reason, per brief if mixed).
 - A **Count · Value** table, generated by script: Personas, Features (Grand total, L1 must-have, L2 future scope), and for the L1 build scope: Components, Pages, Objects, Agents, Workflows, Integrations. Each row label starts with the word shown here so the checker can match it against the specs.
 
 ### 1. Executive summary
@@ -346,16 +346,15 @@ Use these Heading 2s in this order:
 - **5.2 Asked vs scoped**: when the input listed specific items (KPIs, features, screens), a table: asked item → where it is in this scope (kept, merged, renamed, replaced, dropped) → why.
 - **5.3 Out of scope**: each item with the reason (future scope L2, not requested, or platform limit).
 - **5.4 Live vs simulated** (for POV/demo): a table of every build-scope agent, workflow, integration and AI surface with its label (Live / Deterministic / Seeded / Mocked, step 2) and the reason. Only build-scope items appear; nothing here is labelled with a phase.
-- **"5.5 Must-have vs future scope"**: Phase 1 is exactly the L1 set (count, and the L1 reasons tally: core flow / agent / client ask / research must-have). Later phases group the L2 rows by theme, with feature ID ranges. This is the one place in Part A where later phases are described.
+- **"5.5 Must-have vs future scope"**: Phase 1 is exactly the L1 set. State "Grand total: N", "L1 must-have: N" and "L2 future scope: N" here (generated by script), with the L1 reasons tally (core flow / agent / client ask / research must-have). Later phases group the L2 rows by theme, with feature ID ranges. This is the one place in Part A where later phases are described.
 - **5.6 Assumptions**: the full log, A1… each with the value assumed, the reason, and the impact if wrong. It is not repeated in the Appendix.
 - **5.7 Decisions**: D1… design decisions made, with the rejected alternative and the reason.
-- **5.8 Technical approach** (when the input weighs options, or the choice changes the build): the options compared on cost, accuracy, speed, scale and offline/edge needs, and the recommended option with the reason.
+- **5.8 Technical approach** (only when the input weighs options, or the choice changes the build; otherwise one line saying no choice was needed): the options compared on cost, accuracy, speed, scale and offline/edge needs, and the recommended option with the reason.
 - **5.9 Open questions for the reviewer**: only questions whose answer would change the build. Each one has the default this document already uses. **Never ask about colours, theme (light/dark), typeface or look and feel**: those are not preferences to collect; the design-system skill decides them from the brand evidence in section 21.
 
 ### 6. Research findings
 Skip only for pure internal automation with no comparable tools, and say so. Otherwise include:
-- References reviewed (vendors, products, standards), with one line each on why they're relevant.
-- Benchmark summary: the capabilities that are standard, partial or missing across the market.
+- Benchmark: one table of capability · market coverage (standard, partial or not found) · the products that offer it, with source IDs. No separate list of references reviewed.
 - Differentiators: where our solution goes beyond the market, and why that matters to this client. Never claim no one else does it when known products cover parts of it. Name them, and say what we add, e.g. 'joins all six steps in one case record, from flag to settlement'.
 - Regulatory and compliance notes, with dates.
 - Brand cues found for the client (for the DS hand-off).
@@ -365,19 +364,13 @@ A table per persona: ID (U1…), role/title, team, **Primary (Y/N)** (exactly on
 
 ### 8. Journeys and workflows
 - **8.1 To-be end-to-end journey**: the stages of the business process as a table: stage · personas · what happens · app page · agent/automation · output. Include a flow diagram (image, section 2).
-- **8.2 Persona workflows**: for each persona and each job (J1…), a step table:
-
-| # | Actor | Page / surface | User action | System response | Data read/written | Agent / workflow | Notes (rules, exceptions) |
-|---|---|---|---|---|---|---|---|
-
-Cover the happy path and the main exception paths (rejection, missing data, failure, re-review loops).
+- **8.2 Persona workflows**: for each persona and each job (J1…), a short numbered flow. Each step is one line: actor, page (PG-ID), what they do, what the system does, and the agent or workflow it calls (e.g. "3. Arjun approves the batch on PG-04; WF-03 runs the 15 fixes and re-checks them."). Then one line per exception path (rejection, missing data, failure, re-review loop) saying where it goes. Give every refusal, block and error message word for word.
 
 ### 9. Solution overview
 - App map: apps, modules, components and nav order (rail items with badge counts where useful), as a diagram image plus a table. Build scope only.
 - **AI and data flow**: one diagram image showing how data moves from input (capture, upload, webhook, sync) through workflows and agents to the results, reviews and actions people see, with the human gates marked. For apps without AI, show the main automation flow instead.
 - Global conventions: header, global filters (e.g. brand switch), the copilot entry point, the AI signature for AI-generated values (marker, provenance line, confidence, how the marker clears after a human edit), status tones, notifications. One row per convention.
-- The UnifyApps building blocks used: objects, workflows, agents, integrations, pages, reports, with counts (generated by script).
-- Platform check (step 7).
+- Platform check (step 7): list only what is custom code or needs a workaround, with the reason; everything not listed is native. The counts of objects, workflows, agents and pages are in Document Control, not repeated here.
 
 Section 9 closes Part A. It should leave a reader who stops here knowing what the app looks like, how it works end to end, and what is built now versus later.
 
@@ -385,10 +378,8 @@ Section 9 closes Part A. It should leave a reader who stops here knowing what th
 
 ### 10. Feature catalogue (complete)
 The **complete** feature catalogue lives here, in the format of section 7, in a landscape section, split into the must-have build scope and the future scope. Do not summarise it or move it elsewhere.
-- **10.1 Summary**: a table per app: module · L1 · L2 · total · market gaps in L1, with totals; plus the L1 reason tally (core flow / agent / client ask / research must-have). State "Grand total: N", "L1 must-have: N" and "L2 future scope: N" here, generated by script.
-- **"10.2 Must-have catalogue (L1 — build scope)"**: one lean table per module (grouped by app, then module, with the heading `App › Module`), every L1 sub-feature with the columns in section 7. This is the only feature list the build works from; its build and research details are in Appendix E and F.
-- **"10.3 Future scope (L2 — not in this build)"**: one table per module listing every L2 row with: ID · Sub-feature · Description · Why it can wait · Depends on (L1 IDs or assets) · Market coverage · Sources. Then a **future-scope assets** table: page, block, object, field, workflow, agent or integration that only L2 needs · the L2 IDs that need it · note. These are not specified anywhere else in the document.
-- **10.4 Agent catalogue**: a one-row-per-agent index for the agents in the build scope: agent · app · what it does · reads from · writes or proposes · human gate · L1 feature IDs. The full specs are in section 13. Agents that only L2 needs appear in the future-scope assets table instead.
+- **"10.2 Must-have catalogue (L1 — build scope)"**: one lean table per module (grouped by app, then module, with the heading `App › Module`), every L1 sub-feature with the columns in section 7. This is the only feature list the build works from. Put the module's count in its heading (e.g. `Ask IT › Chat and intake (9)`).
+- **"10.3 Future scope (L2 — not in this build)"**: one table per module listing every L2 row with: ID · Sub-feature · Why it can wait · Depends on (L1 IDs or assets). Then a **future-scope assets** table: page, block, object, field, workflow, agent or integration that only L2 needs · the L2 IDs that need it · note. These are not specified anywhere else in the document.
 
 ### 11. Page specifications
 One subsection per page in the build scope, in nav order (pages needed only by L2 are in 10.3, not here). Specify only the blocks, tabs, fields, actions and states that L1 features need; end with one "Future scope:" line naming any L2 additions planned for the page (L2 IDs only, no description of how to build them). "Features covered" lists L1 IDs only. Every page here is built, so a page spec has no "Phase" row or flag. For each:
@@ -420,7 +411,7 @@ Do not name UI patterns or components for a page (a KPI strip, a kanban board, a
 
 ### 12. Data model
 Specify the objects and fields the L1 features need, and nothing else; objects or fields only L2 needs are listed in the future-scope assets table (10.3).
-- An ER diagram (image).
+- An ER diagram (image) only when the app has more than about ten objects or the links are not obvious from the Links table.
 - For each object:
 
 Heading 3 **`OB-nn <object_key> — <Name>`** (e.g. `OB-06 bc_store — Store`), then a one-line description of what one record represents.
@@ -548,82 +539,60 @@ Seed only the build-scope objects (section 12); every count, hero record and pla
 
 ### 20. Build plan and demo storyline
 Start with the build order: build steps in dependency order (objects and seed → shell → core journey → depth → reporting), each one demo-able at its end, naming the pages, workflows and agents built in each step. Call these **build steps** (B1, B2…), never "phases", so they are not confused with the future-scope phases in 5.5. Then use these Heading 2s:
-- **"20.1 Acceptance checklist"**: one line pointing to 4.1, plus only the checks that belong to the build order (e.g. "after B3, a photo in gives a score out"). Do not copy the 4.1 list.
 - **20.2 Demo storyline**: 6–10 steps, each naming the page, the record and what it proves. Fit it in 10–15 minutes. It uses only L1. **Order:** the primary persona's home → the core action → the result with its evidence → the follow-up by a secondary persona; oversight, admin and setup come only after this core loop. Mark any step that happens outside the app (e.g. a slide in the proposal deck) as "outside the app".
   - **Live, not replayed.** The core action runs live on a fresh or draft record, so the check, score or send happens on screen rather than re-showing a seeded result. Where the record normally comes from an upstream system, add one simulated arrival flow (e.g. 'New style arriving from PLM (simulated)').
   - **Seed matches the story.** Each step's record is seeded in exactly the state the step needs: other required approvals already submitted, or the item still in Draft if the step sends it. The hero records (19), agent test answers (13) and field examples (12) all agree with the step.
   - **Show the differentiators.** Every headline differentiator from section 6 appears in a step, including its blocked or failing case when that is the point. Trim other steps to stay in time.
   - **Say what cannot be shown live.** Anything that cannot happen live during the demo (e.g. hourly scheduled reminders) goes in 20.4, or gets an admin 'Run now' action.
 - **"20.3 Build scope vs future scope"**: a table of what the build contains (pages, components, objects, workflows, agents, integrations, L1 feature count) and what is deliberately left for later (the L2 count and the future-scope assets from 10.3), so the builder doesn't improvise L2 and the reviewer doesn't read it as missing. Counts come from the same script as Document Control. As a guide for a POV: per app 4–8 pages, aiming for 3–6 (reviewers keep asking for fewer, cleaner pages), 8–12 objects, 3–8 workflows, and one agent, the live copilot. Add a second agent only with a Decision saying why. Open secondary records, create forms and detail views in drawers or modals rather than as new pages. Where you can, reach these numbers by merging, and only where nothing an L1 feature needs is lost: never by dropping a journey stage, an L1 feature or anything it needs. Fold stages into tabs of one record page, fold small child or lookup records into fields or one shared object, and fold per-action workflows into the generic change-status workflow. Merge workflows that always run together (e.g. approving a message card sends it). Drop metric-refresh schedules when the page can count live from records. Merge one-to-one or few-row child records (a gate, a connection, a handful of deliveries) into their parent as fields. Merge parallel log objects into one with a category. Reset from a seed data file rather than a separate snapshot object when that is simpler. These figures are a guide, not a cap: a complex solution can need many more pages, objects and workflows (dozens). Never drop or merge away anything an L1 feature needs to meet them. When the L1 build needs more, keep it all, record a Decision in 5.7 (a D-ID naming the L1 features that need the larger build) and reference that D-ID here in 20.3; the AI PM blocks a larger build only when no such Decision explains it.
-- **"20.4 Known limits of the build"**: what will look clickable but isn't wired (publish, send, roles), so the demo script avoids it. Nothing L2 should appear as a visible control; if a page needs a placeholder for it, say so here.
+- **"20.4 Known limits of the build"**: three to five bullets on what will not happen for real in the demo or will look clickable but isn't wired (publish, send, roles), so the demo script avoids it. Nothing L2 should appear as a visible control; if a page needs a placeholder for it, say so here.
 
 ### 21. Hand-off to the design system
 - Brand cues (logo, colours, typeface, tone) as **evidence, not a palette**: a table of cue · value · source URL · source type (client-supplied / brand guidelines / live product / website), plus the brand's light-to-dark balance (light-led / dark-led / colour-led) and chromatic role (hero colour / pair / achromatic with one accent), each with its source. If the evidence says the brand is black-led or achromatic, say so plainly here.
 - One line, always: "Final palette, theme and expression are decided by the design-system skill (its brand source order and expression step), not by this document." Do not choose colours, a theme or a typeface in this document.
 - Brand cues also cover the **typeface** (its name, who licenses it, and a free font with the same character, each with its source), the **photo style** of the client's own imagery (e.g. studio packshots on white, people outdoors in bad weather, line drawings) and the **tone** of their copy, each with a source URL.
-- **Hero object** (a subheading "21.1 Hero object" at the same level as "20.1 Acceptance checklist", required): the one thing these users care about most, the thing they would point at on screen (a product, a store, an invoice, a script page, a permit, a site); whether it has a **picture** and what that picture is (field object.field, shape, e.g. "Style.hero_image, portrait 4:5 packshot"); what users **judge by eye** about it; and the other **visual objects** in the app as a table: object · picture or document field · shape · how many show at once · what is judged by eye. An app with no pictures says so and names what stands in for them (a map position, a document page, a chart shape). The wireframes and the design system build the app's signature around this object.
+- **Hero object** (a subheading "21.1 Hero object" at the same level as "20.2 Demo storyline", required): the one thing these users care about most, the thing they would point at on screen (a product, a store, an invoice, a script page, a permit, a site); whether it has a **picture** and what that picture is (field object.field, shape, e.g. "Style.hero_image, portrait 4:5 packshot"); what users **judge by eye** about it; and the other **visual objects** in the app as a table: object · picture or document field · shape · how many show at once · what is judged by eye. An app with no pictures says so and names what stands in for them (a map position, a document page, a chart shape). The wireframes and the design system build the app's signature around this object.
 - **Reference products** (a subheading "21.2 Reference products", required): 3 to 5 real products these users or this industry already use or admire for the same work (e.g. for a hospital: its bed board vendor; for a law firm: its contract review tool), each with a URL and one line on what it does well. They are research leads for the wireframes and the design system, never something to copy.
 - Vibe: 3–5 adjectives and the reason, e.g. "calm and dense; finance users scan many rows".
 - One line: "Components, their variants and states come from the wireframe manifest; the design system designs them."
 - Interactions and transitions that matter (drag to stage, bulk edit preview, AI accept/reject).
 
 ### 22. Traceability matrix
-A table: problem (P) → objective (O) → components → feature IDs → pages → objects → agents/workflows → success criterion. Every P and every L1 feature appears.
+One table: problem (P) · objectives (O) · what answers it (capabilities or modules, in words) · pages · measured by (the success criterion). Every P appears. Feature-level tracing lives in the L1 reason column (10.2) and each spec's feature IDs; do not repeat it here.
 
 ### 23. Capability inventory
 The last section before the Appendix, so the wireframes, Design and UnifyApps Headless find it in a fixed place. One table per app, in the format of section 8, listing every app-specific capability (CMP-…) in the build scope — each serves at least one L1 feature; a capability only L2 needs goes to 10.3 — followed by a short list of shared capabilities used by all apps (the copilot, AI marking, activity history, notifications, global filters, reset demo).
 
 ### Appendix
 Use these Heading 2s:
-- **A. Sources**: ID → title → URL → where it's cited.
+- **A. Sources**: ID → title → URL.
 - **B. Glossary** of client terms (e.g. PACE, NPD, GSP). Each term has one meaning; a word used for two things is flagged and split (volume and urgency get different words). A metric renamed because the client's label did not describe what is counted keeps the client's term here.
-- **C. Evidence log**: fact → input file and page/slide/sheet → where it's used.
-- **D. Coverage map**: input → domain/process → inside the ask or not → decision (section 1).
-- **"E. Feature build mapping"**: one row per L1 feature, the build columns of section 7. Design and UnifyApps Headless read this with 10.2.
-- **"F. Feature research mapping"**: one row per L1 feature, the research columns of section 7.
-
-Assumptions are in 5.6 and are not repeated here.
+Assumptions are in 5.6 and are not repeated here. The evidence log and the coverage map stay in `_working/` (section 1); they are not part of the document.
 
 ---
 
 ## 7. Feature catalogue format (used in section 10)
 
-Each feature's attributes are split across three tables keyed by ID, so no table is wider than 10 columns and a reader can follow the main one without scrolling. All three are generated by script from the same working draft, so they always hold the same L1 IDs.
+Two tables, both generated by script from the same working draft so IDs and counts can't drift.
 
-**10.2 L1 catalogue — the main table** (one per module, landscape). What a reviewer, designer or builder reads first:
+**10.2 L1 catalogue** (one per module, landscape). What a reviewer, designer or builder reads:
 
-| ID | Sub-feature | Feature | Description | L1 reason | Primary users | Page / tab | Component | Live |
-|---|---|---|---|---|---|---|---|---|
-
-**Appendix E — Feature build mapping** (one table, or one per app). What UnifyApps Headless needs to implement each row:
-
-| ID | Process stage | Build type | Objects | Agent / WF | Comments |
-|---|---|---|---|---|---|
-
-**Appendix F — Feature research mapping** (one table, or one per app). Why each row is there:
-
-| ID | Market coverage | Seen in | Evidence | Sources |
-|---|---|---|---|---|
+| ID | Sub-feature | Description | L1 reason | Primary users | Page / tab | Live |
+|---|---|---|---|---|---|---|
 
 **10.3 L2 future scope** (one per module):
 
-| ID | Sub-feature | Description | Why it can wait | Depends on | Market coverage | Sources |
-|---|---|---|---|---|---|---|
+| ID | Sub-feature | Why it can wait | Depends on |
+|---|---|---|---|
 
-L2 rows carry no Component, Page, Objects or Agent/WF values, because nothing is built for them now, and they do not appear in Appendix E or F.
+L2 rows carry no page, object or workflow values, because nothing is built for them now.
 
-- **Module** is the table's heading, grouped by app (e.g. `PLM › Season & Range`); the app is not repeated as a column. Use "Cross-app ›" for rows that span apps.
-- **Component**: the CMP ID of the capability in section 23. **Comments**: implementation notes, kept out of Description. **Objects** and **Agent / WF**: the IDs from sections 12–14 that implement the row. **Live**: Live / Deterministic / Seeded / Mocked (step 2).
-- Generate the section 10.1 summary counts with a script from the working draft, never by hand.
-- **ID**: an app prefix plus a number (e.g. `INV-001`, `AI-001`), stable across revisions.
-- **Feature**: the parent feature the sub-feature belongs to (Module › Feature › Sub-feature). Priority is not a column: every row in 10.2 is L1 and every row in 10.3 is L2, by the rule in step 5.
-- **L1 reason**: one or more of Core flow / Agent / Client ask / Research must-have, each with its evidence (journey stage or storyline step, agent ID, E-ID, or S-ID), e.g. "Client ask (E2); Research must-have (S08)".
-- **Description**: what the user gets, in plain language, one or two sentences.
-- **Process stage**: the client's own stage names from section 8.1.
-- **Build type**: one or more of Data model, Workflow, Agent, Integration, UI/App, Report, Platform.
-- **Market coverage**: Standard / Partial / Gap / N/A. **Evidence**: Verified / Not yet verified / Client input / Assumption.
-- **Seen in**: full vendor names, not abbreviations.
-- **Sources**: source IDs that resolve in the Appendix.
+- **Module** is the table's heading, grouped by app, with its row count (e.g. `PLM › Season & Range (12)`); the app is not repeated as a column. Use "Cross-app ›" for rows that span apps.
+- **ID**: an app prefix plus a number (e.g. `INV-001`, `AI-001`), stable across revisions. Priority is not a column: every row in 10.2 is L1 and every row in 10.3 is L2, by the rule in step 5.
+- **Sub-feature**: a short name. **Description**: what the user gets, in plain language, one sentence.
+- **L1 reason**: one or more of Core flow / Agent / Client ask / Research must-have, each with its evidence in a few words (the journey stage or storyline step, the agent ID, where the client asked, or a source ID), e.g. "Client ask (call 20 Nov); Research must-have (S08)".
+- **Page / tab**: the PG-ID and tab where the person sees it (or "None (agent configuration)" for back-end rows). **Live**: Live / Deterministic / Seeded / Mocked (step 2).
+- Which capability a feature belongs to is listed once, in section 23's "L1 feature IDs" column; which objects and workflows build it is listed in each spec's feature IDs (sections 11, 13, 14). Neither is repeated in the catalogue.
 - Add a cross-cutting module (e.g. "AI Layer") for features that span apps.
 
 ---
@@ -637,11 +606,11 @@ A capability is a named, app-specific job the app does for its people, the way t
 
 One table per app, with these columns:
 
-| CMP ID | Capability | What it lets whom do (one or two sentences) | Primary users | Pages it is needed on | Objects read / written | Agents / workflows | L1 feature IDs |
-|---|---|---|---|---|---|---|---|
+| CMP ID | Capability | What it lets whom do (one or two sentences) | Primary users | Pages it is needed on | L1 feature IDs |
+|---|---|---|---|---|---|
 
 Rules:
-- Every L1 feature belongs to exactly one capability (the Component column in section 7 holds its CMP ID), and every capability serves at least one L1 feature. Every page lists the capabilities it needs (section 11).
+- Every L1 feature belongs to exactly one capability (listed in its "L1 feature IDs" cell), and every capability serves at least one L1 feature. Every page lists the capabilities it needs (section 11).
 - Capabilities differ by app; a second app gets its own list. Shared, cross-app capabilities are listed once after the app tables.
 - Usually 6–15 capabilities per app. If an app needs more, it is probably two apps.
 - Keep CMP IDs stable across revisions: the wireframes' coverage check matches them.
@@ -657,9 +626,9 @@ cp "$SC/check_docx.py" <workspace>/02-scoping/_working/check_docx.py
 ```
 
 What it enforces, so you know what to fix when it fails:
-- **Structure**: sections 0–23 and the Appendix; the Part A divider before section 0 and the Part B divider between sections 9 and 10; the required Heading 2s named in section 6 ("How to read this document", 5.5, 10.2, 10.3, 20.1, 20.3, 20.4, Appendix E and F); and none of the old-layout headings ("Full catalogue", "5.5 Phases", "Build slice", "Known limits of Phase 1", an Appendix assumptions log).
-- **Readability**: no table wider than 10 columns; no "Phase 1" column or row anywhere; no repeated row label in a key/value table; no table or numbered list repeated word for word; "Phase 2", "Phase 3" or "later phase" only in section 5, 10.3 and the Appendix; at least five captioned diagram images.
-- **Catalogue**: 10.2 tables (headed ID · Sub-feature … with an L1 reason column) hold only L1 rows, each with a reason; 10.3 tables (with a "Why it can wait" column) hold the L2 rows; Appendix E holds exactly the L1 IDs and Appendix F covers them.
+- **Structure**: sections 0–23 and the Appendix; the Part A divider before section 0 and the Part B divider between sections 9 and 10; the required Heading 2s named in section 6 (5.5, 10.2, 10.3, 20.3, 20.4, 21.1, 21.2); and none of the old-layout headings ("Full catalogue", "5.5 Phases", "Build slice", "Known limits of Phase 1", an Appendix assumptions log).
+- **Readability**: no table wider than 10 columns; no "Phase 1" column or row anywhere; no repeated row label in a key/value table; no table or numbered list repeated word for word; "Phase 2", "Phase 3" or "later phase" only in section 5, 10.3 and the Appendix; at least three captioned diagram images.
+- **Catalogue**: 10.2 tables (headed ID · Sub-feature … with an L1 reason column) hold only L1 rows, each with a reason; 10.3 tables (with a "Why it can wait" column) hold the L2 rows.
 - **Counts**: "Grand total", "L1 must-have" and "L2 future scope" are stated and match the tables wherever they appear; any "N of M" where M is the total matches L1 or L2; the Document Control Count · Value table matches the number of PG-, OB-, AG- and WF- headings and the component inventory.
 - **Leakage**: no L2 feature ID in any page's "Features covered", any workflow's "Features powered", any agent's "Components and features", or any build-side "L1 feature IDs" / "Feature IDs" column.
 
@@ -674,13 +643,12 @@ Write a script or check by hand. Every check must pass.
 **Format**
 - [ ] The deliverable is a single `.docx` built with the `docx` skill; it opens without errors.
 - [ ] Headings use Heading styles; a table of contents is present; wide tables sit in landscape sections with repeating header rows.
-- [ ] Diagrams are images with captions (or node/edge tables, with the reason in Document Control): at least the journey, app map, AI/data flow, main-record lifecycle and ER diagram.
+- [ ] Diagrams are images with captions (or node/edge tables, with the reason in Document Control): at least the journey, app map and AI/data flow.
 - [ ] There is no JSON, YAML or code block anywhere in the document.
 - [ ] `check_docx.py` prints "ok".
 
 **Readability**
 - [ ] Part A (sections 0–9) reads on its own: someone who stops at the end of section 9 knows the problem, the solution, the scope split and the key decisions.
-- [ ] "How to read this document" tells each reader which sections to read.
 - [ ] Each Part B section opens with one line on what it holds and who uses it.
 - [ ] Every list, table and threshold is stated once and cross-referenced elsewhere; no table exceeds 10 columns.
 - [ ] Future scope is described only in 5.5, 10.3 and the pages' "Future scope:" lines.
@@ -688,7 +656,7 @@ Write a script or check by hand. Every check must pass.
 
 **Completeness**
 - [ ] All sections 0–23 and the Appendix are present and non-empty (or carry a one-line "not applicable because…").
-- [ ] Every persona has at least one workflow in 8.2, and every workflow names real build-scope page IDs.
+- [ ] Every persona has at least one numbered flow in 8.2, and every flow names real build-scope page IDs.
 - [ ] Every page has purpose, capabilities used, an information and actions table with data sources, actions, empty state and features covered; no page names a UI pattern, layout region or component.
 - [ ] Every page has its "What the page must do" fields; every persona's home page is named with what they do first; exactly one persona is Primary; every action with prerequisites is specified disabled-with-reason; 4.1 ends with the Visual acceptance block; 20.2 follows the storyline order; section 19 carries the demo data rules.
 - [ ] Every page says what the person must see to decide, including what they judge by eye and how many items they handle at once; 21.1 names the hero object, its picture (or what stands in for one) and the visual objects; 21.2 lists 3 to 5 reference products with URLs; section 21's brand cues include the typeface, the photo style and the tone.
@@ -700,7 +668,7 @@ Write a script or check by hand. Every check must pass.
 - [ ] Every page action that changes data names a workflow (or a direct object update); every creatable record has a create surface or a creating workflow.
 - [ ] Every agent has a read tool covering the objects it answers about, and test questions with expected answers from the seed.
 - [ ] Every agent, workflow, integration and AI surface is labelled Live / Deterministic / Seeded / Mocked.
-- [ ] Every input file and page is in the coverage map, and every out-of-ask block has a Decision.
+- [ ] Every input file and page is in the working coverage map, and every out-of-ask block has a Decision.
 - [ ] The capability inventory covers every app, and every L1 feature maps to a capability.
 - [ ] Every L1 row has an L1 reason with evidence; every client-asked item is L1 or has a Decision; every agent the client will see is L1.
 - [ ] Every L2 row is in the future-scope tables with why it can wait and what it depends on.
@@ -721,7 +689,7 @@ Write a script or check by hand. Every check must pass.
 
 **Evidence**
 - [ ] Research ran through the `research` skill, or the fallback and its reason are recorded in Document Control.
-- [ ] Every client fact traces to the evidence log, and every market claim has a source ID that resolves to a URL.
+- [ ] Every client fact traces to the working evidence log, and every market claim has a source ID that resolves to a URL.
 - [ ] Every gap is resolved as research, a decision or a logged assumption, with nothing silently skipped.
 
 **Usefulness**
@@ -739,7 +707,7 @@ If a check fails, fix the document rather than weakening the check. In POC Studi
 - Use the client's own vocabulary for stages, meetings, roles and documents, and define it in the glossary.
 - Use tables over prose for anything with attributes. Use diagrams (as images) for flows, the app map and the ER diagram.
 - Lead every section with the conclusion, then the detail.
-- Long is fine; vague or hard to navigate is not. Every sentence should help someone design or build something. Say each thing once and point to it, keep tables narrow, and use a diagram wherever a reader would otherwise have to assemble a flow from several tables.
+- Short and specific beats long. Every sentence should help someone review, design or build something; cut the rest. Say each thing once and point to it, keep tables narrow, and use a diagram wherever a reader would otherwise have to assemble a flow from several tables.
 - Don't use placeholders such as TBD. Make the call, log it as an assumption, and move on.
 - Write for the client as well as the builder: no internal process notes (e.g. "search budget ran out") in the document; say "needs confirmation" instead.
 
