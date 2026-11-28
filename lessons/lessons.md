@@ -30,7 +30,7 @@ with the team's history instead of from zero.
 - source: seed
 
 ### L-004 · scoping · readability
-- check: No table over 10 columns; one place for each list; every count generated, the same in every section; no "Phase 2" outside 5.5 and 10.3; at least five diagrams.
+- check: No table over 10 columns; one place for each list; every count generated, the same in every section; no "Phase 2" outside 5.5 and 10.3; at least three diagrams.
 - why: The VTInfo document ran to 130 pages with a 21-column catalogue, three different Phase 1 counts and "Phase 2" 53 times in the specs.
 - origin: VTInfo shelf-compliance run (scoping skill §12)
 - added: 2026-10-30

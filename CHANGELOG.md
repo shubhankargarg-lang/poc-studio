@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.52.0
+**A leaner BRD: what no stage reads is gone, everything other stages read is kept.** A user-written Dr Lal PathLabs scoping document (27 pages) covered every decision the loop's 80-page BRD made. Every BRD section was mapped against the skills, scripts and checks that read it; sections nothing reads were cut, and partly-read sections were trimmed to what is read. Headings, section numbers, PG-/OB-/AG-/WF-/CMP- IDs and the catalogue table headers the AI PM and wireframes match on are unchanged, so no other skill's instructions or scripts change. Expected effect: about 60 pages instead of 80 for a one-app POC.
+- **scoping-l1-first, removed from the document:** "How to read this document", the input-sources table (one line instead), §10.1 summary (its counts move to 5.5), §10.4 agent catalogue (repeats §13), §20.1 (repeats 4.1), the building-blocks count in §9, Appendix C evidence log and D coverage map (now `_working/` files only), Appendix E and F feature mappings.
+- **scoping-l1-first, trimmed:** L1 catalogue 9 → 7 columns (Feature and Component dropped; the CMP mapping stays in §23) with module counts in the headings; L2 catalogue 7 → 4 columns; §8.2 persona workflows as numbered flows with every message word for word; §6 one benchmark table plus regulation and brand cues; §9 platform check lists only custom or workaround items; §22 traceability to five columns; §23 without the objects and workflows columns; §20.4 three to five bullets; Appendix A to ID, title, URL; diagrams at least three (journey, app map, AI/data flow), with the lifecycle and ER diagrams optional; §5.8 only when options are weighed.
+- **scoping-l1-first, instructions:** the "338-feature" quality bar and "long is fine" are replaced by "specific is not long", a length guide (about 60 pages for a one-app POC) and a "cut what nobody reads" check before building the file. Calibration notes record the change (v6).
+- **check_docx.py:** no longer requires "How to read", §20.1 or Appendix E/F; flags them as old-layout headings; needs three diagrams instead of five. All other checks unchanged.
+- **lessons.md:** the seed check line says three diagrams.
+
 ## 1.51.0
 **Outputs are written slop-free in the first place.** The anti-slop rules (the team's dos and don'ts, the no-ai-slop skill and the wireframe clarity review of four POCs) now sit inside each skill, at the step where it writes, with a self-check before hand-over. The AI PM checks the same rules as a safety net. No scripts changed.
 - **New shared file `references/anti-slop.md`** (plugin root): the writing rules every skill follows, and how conflicts settle (quality rules win over "the wow"; answer first per section; a list for three or more parallel items, prose for reasoning).
