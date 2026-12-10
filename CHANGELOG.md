@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.53.1 · 10 Dec 2026
+- `/poc-studio:prototype` takes the UI's build command (`<Client> | <Use case> | <POC ID>`). Its first question asks where the
+  client's asks live: specific Slack threads or channels, email threads, meeting notes or files, or **search everything
+  connected** (Slack, Gmail, Drive, meeting notes) for the client and use case, with the results shown for a yes
+  before anything is read in full.
+
 ## 1.53.0 · 10 Dec 2026
 - New `/poc-studio:prototype`: the POC Prototype pipeline (`poc-solution-to-prototype` v1.7.0 + `prototype-orchestrator`):
   Gate A, Gate B → **G1 BRD** → Gate C → **G2 HTML prototype** → **G3 Build** → **G4 Collaterals**, reusing the AI PM,

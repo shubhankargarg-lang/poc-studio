@@ -1,21 +1,26 @@
 ---
 description: Run a POC with the POC Prototype pipeline — client asks from Slack, Gmail, Drive and meetings → G1 BRD → G2 HTML prototype → G3 UnifyApps Headless build → G4 collaterals, every gate written back to Orbit
-argument-hint: <Client> | <Use case> | <POC ID> [| <where the asks live: Slack thread, email, meeting, files>]
+argument-hint: <Client> | <Use case> | <POC ID>
 ---
 
 Start (or resume) a POC with the **POC Prototype** pipeline: **$ARGUMENTS**
 
-The arguments are `<Client> | <Use case> | <POC ID> [| <where the asks live>]`, e.g.
-`/poc-studio:prototype Acme Foods | Order exceptions | POC-acme-20261210 | #acme-poc and the 3 Dec kickoff notes`.
-**The POC ID is mandatory** (it must exist in Orbit · POC Studio): if it is missing, ask once and wait. Where the asks
-live is optional; the skill asks for it in its intake round.
+The arguments are `<Client> | <Use case> | <POC ID>`, the same three parts as the **Copy build command** button
+on the POC's page in POC Build Loop (it copies `/poc-studio:start <Client> | <Use case> | <POC ID>`: paste
+it and change `start` to `prototype`), e.g. `/poc-studio:prototype Acme Foods | Order exceptions | POC-acme-20261210`.
+**The POC ID is mandatory** (it must exist in Orbit · POC Studio): if it is missing, ask once and wait.
+
+Where the client's asks live is **not** an argument: the run asks for it as its first question (prototype-orchestrator
+Setup, "Where the asks live"), with the choice to give specific Slack threads, email threads, meetings or files, or to
+search everything connected (Slack, Gmail, Drive, meeting notes) for this client and use case. If anything is typed
+after the POC ID, use it as the answer to that question and do not ask it.
 
 ## Step 0 — make sure this is the latest POC Studio (always first)
 
-This command was loaded from **POC Studio v1.53.0**. Before anything else, run this check with the Bash tool:
+This command was loaded from **POC Studio v1.53.1**. Before anything else, run this check with the Bash tool:
 
 ```bash
-LOADED="1.53.0"
+LOADED="1.53.1"
 python3 - "$LOADED" <<'PY'
 import json, subprocess, sys, urllib.request
 loaded = sys.argv[1]

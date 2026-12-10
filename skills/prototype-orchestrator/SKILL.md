@@ -1,6 +1,6 @@
 ---
 name: prototype-orchestrator
-description: Runs the POC Prototype pipeline end to end for one client use case — gather the client's asks from Slack, Gmail, Drive and meeting notes, then the BRD → G1 BRD → the HTML prototype → G2 HTML → build the app with UnifyApps Headless (Nebula) → G3 Build → collaterals (demo script, demo video, deck) → G4 Collaterals. Four approval gates, each mirrored to Orbit · POC Studio (documents, activities, iterations, POC row, Observability rows with session logs) by the orbit-writeback skill; the demo video goes to the company Google Drive. Use when someone runs /poc-studio:start or asks to resume a POC Prototype run.
+description: Runs the POC Prototype pipeline end to end for one client use case — gather the client's asks from Slack, Gmail, Drive and meeting notes, then the BRD → G1 BRD → the HTML prototype → G2 HTML → build the app with UnifyApps Headless (Nebula) → G3 Build → collaterals (demo script, demo video, deck) → G4 Collaterals. Four approval gates, each mirrored to Orbit · POC Studio (documents, activities, iterations, POC row, Observability rows with session logs) by the orbit-writeback skill; the demo video goes to the company Google Drive. Use when someone runs /poc-studio:prototype or asks to resume a POC Prototype run.
 ---
 
 # POC Prototype orchestrator
@@ -220,7 +220,8 @@ Remove the autopilot flag, then:
 
 ## 0 · Setup
 
-1. Read the client, the use case, the **POC ID** and where the asks live from the arguments. **The POC ID is
+1. Read the client, the use case and the **POC ID** from the arguments (the UI's build command:
+   `<Client> | <Use case> | <POC ID>`). **The POC ID is
    mandatory: nothing starts without it.** It looks like `POC-<client>-<YYYYMMDD>`; if it is missing or does not
    match that shape, ask once. Make the slugs and the workspace tree; if it exists and its `state.json` has
    `"pipeline": "prototype"`, resume (above); if it holds a POC Studio run (no `pipeline` key), use
@@ -231,6 +232,25 @@ Remove the autopilot flag, then:
 2. **Connectors** (tool search, all at once): Slack, Gmail, Google Drive, Google Calendar, Granola. None is required —
    Stage 1 reads what is connected and says which connection would help for a source it cannot reach. List what is
    connected in one line.
+2b. **Where the asks live — the first question, asked now** (skip it when the arguments already had a fourth part, or
+   when resuming a run that has `state.json` → `asks_sources`). One AskUserQuestion, `multiSelect: true`, header
+   "Client asks", question "Where should I look for <Client>'s asks for <Use case>?", with these options (leave out
+   one whose connector is not connected, and say so in the question's description):
+   - **Search everything connected (Recommended)** — "Search Slack, Gmail, Drive and meeting notes for <Client> and
+     <Use case>; I'll show what I found before using it."
+   - **Specific Slack thread or channel** — "Paste the link(s) in the text box."
+   - **Specific email thread** — "Paste the link or the subject line."
+   - **Meeting notes, docs or files** — "Paste links or attach the files."
+   The person can type links and names in the text box with any choice. Save the answer in `state.json` →
+   `asks_sources` (`{"search_all": true|false, "links": [...], "notes": "<their words>"}`) and log it.
+   - **Search everything connected:** search each connected source with the client name **and** the use-case terms
+     (and the POC ID, and the client's domain for email), newest first, covering at least the last 90 days. Keep what
+     is about this use case; list material about the client's **other** use cases as "other use case — not used".
+     Before Phase 1 reads anything in full, show the person the list in one message (source · title or subject ·
+     date · why it matched, at most 20 lines) and ask one AskUserQuestion: **Use these** / **Use these, plus what I
+     add** (typed in the text box) / **Search again with other words**. Nothing is read in full until they answer.
+   - **Specific links:** use exactly those; read every reply in a thread and every attachment.
+   Then the run starts without more setup questions.
 3. **UnifyApps Headless (`ua`)** is required for Stage 2. Check its skills are in the session (`ua:setup`, `ua:plan`);
    if not, tell the person now in one line that the build will need it installed, and carry on with Stage 1.
 4. **Collateral tools, in the background** (so Stage 3 is not blocked later). On a Mac, load `poc-collateral-setup`
@@ -252,7 +272,7 @@ Remove the autopilot flag, then:
    ledger beside it stays), record its folder as `observability.ledger`, read the highest `sequence` already logged for
    this POC, and write the `prototype-orchestrator` row "POC started".
 5. **AI PM.** `R` = the ai-pm skill's `scripts/` folder
-   (`find ~/.claude/plugins -path '*poc-studio*' -path '*ai-pm/scripts/lessons.py' -exec dirname {} \; | head -1`).
+   (`find ~/.claude/plugins -path '*/poc-studio/*' -path '*ai-pm/scripts/lessons.py' -exec dirname {} \; | head -1`).
    Run `python3 "$R/lessons.py" init`; `pip install pyyaml` if `python3 -c "import yaml"` fails.
 6. Write `state.json` and the first lines of `context-log.md` (POC ID, client, use case, date, connectors, video
    route), create a task list (BRD · G1 · HTML prototype · G2 · Build · G3 · Collaterals · G4), tell the person in one or two
@@ -260,10 +280,11 @@ Remove the autopilot flag, then:
 
 ## 1a · BRD (poc-solution-to-prototype, Phases 0–6)
 
-- Call `poc-solution-to-prototype` with the client, the use case, the starting pointers from the arguments (where
-  the asks live) and the working folder `<workspace>/01-prototype/` (every working file it names is created there;
+- Call `poc-solution-to-prototype` with the client, the use case, the sources the person chose at Setup 2b
+  (`asks_sources`: the confirmed search results or the links) as the starting pointers, and the working folder `<workspace>/01-prototype/` (every working file it names is created there;
   its `build/` too). Tell it the run stops after Phase 6 for the BRD gate, then continues with Phase 7.
-- Phase 0 intake goes to the person (one question round). Phase 1 reads every linked Slack thread, Gmail thread,
+- Phase 0 intake goes to the person (one question round), **without asking again where the asks live**: that was
+  answered at Setup 2b. Phase 1 reads every linked Slack thread, Gmail thread,
   Drive file and meeting note in full into `raw-asks.md`; then the problem and **Gate A**, the solution and
   structure and **Gate B** (both the person, in the chat), data and behaviour, and the BRD (`brd.md`, structure from
   `references/brd-template.md`).
