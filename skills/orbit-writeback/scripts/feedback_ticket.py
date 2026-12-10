@@ -25,7 +25,8 @@ STATUS_LABELS = {"to_be_assigned": "To be Assigned", "research": "Research", "in
                  "blocked": "Blocked", "in_qa": "In QA", "qa_rejected": "QA Rejected", "done": "Done"}
 PRIORITIES = ["urgent", "high", "medium", "low", "none"]
 SKILLS = ["requirement-gathering", "connector-discovery", "scoping-l1-first", "wireframes", "design-system", "poc-orchestrator", "asset-run",
-          "platform-master", "poc-collateral-studio", "orbit-writeback", "ai-pm", "general"]
+          "platform-master", "poc-collateral-studio", "orbit-writeback", "ai-pm", "general",
+          "poc-solution-to-prototype", "prototype-orchestrator"]
 IMAGE = re.compile(r"\.(png|jpe?g|gif|webp)$", re.I)
 # the only keys a create may carry, in order
 TICKET_KEYS = ["ticket_no", "ticket_key", "title", "feedback", "status", "priority", "channel", "skill", "poc",

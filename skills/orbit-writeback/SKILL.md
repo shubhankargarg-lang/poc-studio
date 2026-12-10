@@ -5,6 +5,10 @@ description: Keeps Orbit · POC Studio (orbit.uat.unifyapps.com) in step with a 
 
 # Orbit write-back (POC Studio)
 
+> **POC Prototype runs** (`/poc-studio:prototype`, `state.json` → `"pipeline": "prototype"`): read
+> `references/prototype-pipeline.md` with this file. It replaces the gate table, Moment 1, Moment 2's stage moves and
+> Moment 7's skill table for that pipeline; everything else here applies as it is.
+
 You keep **Orbit · POC Studio** on the `orbit.uat.unifyapps.com` tenant in step with the run. Orbit is read by the POC
 owner, their team and a Slack bot. The orchestrator calls this skill at the moments listed in **The plugin's gates →
 Orbit moments**; you write exactly what that moment says and nothing else.
@@ -1030,6 +1034,8 @@ go in their fields, never in the description text. The person's own words are ke
         | `poc-collateral-studio` | demo script, deck, video |
         | `orbit-writeback` | what shows in Orbit, statuses, links, Slack gate messages |
         | `ai-pm` | the AI PM's reviews, rulings, lessons |
+        | `poc-solution-to-prototype` | a POC Prototype run: the asks, the problem, the BRD, the HTML prototype |
+        | `prototype-orchestrator` | how a POC Prototype run is driven, its gates and build |
 
      3. It could be several, or none fits clearly → `general`.
 4. **Create the ticket:** send `ticket.json` as it is with `apply_record_edits`. Save the reply to

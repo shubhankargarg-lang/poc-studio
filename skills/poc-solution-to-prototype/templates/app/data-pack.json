@@ -1,0 +1,13 @@
+{
+  "meta": { "client": "Client name", "product": "Product name", "today": "2026-12-08T04:30:00.000Z", "locale": "en-US", "currency": "USD", "todayLabel": "Tue 8 Dec 2026 · 10:00",
+    "cover": { "promise": "One sentence the buyer would repeat.", "sub": "What the agents do and what people decide.",
+      "tip": { "tag": "At risk", "id": "REC-001", "title": "The hero record, in one line with money or a date", "text": "Why it matters and what the agent proposes.", "agent": "Named agent" },
+      "tiles": [["Desk A", "31 h", "to a decision, from 52 h"], ["Desk B", "$0", "penalties this month"]] } },
+  "nav": [ { "id": "home", "label": "Book", "icon": "space_dashboard" }, { "id": "queue", "label": "Work queue", "icon": "inbox", "list": "queue" } ],
+  "cast": [ { "id": "lead", "name": "Person name", "role": "Head of operations", "photo": "person-lead.jpg" }, { "id": "local", "name": "Second person", "role": "Site manager", "photo": "person-local.jpg" } ],
+  "orgs": [ { "id": "acme", "name": "Customer company", "logo": "org-acme.png" } ],
+  "personas": [ { "id": "lead", "name": "Person name", "role": "Head of operations", "initials": "PN", "scope": null },
+                { "id": "local", "name": "Second person", "role": "Site manager", "initials": "SP", "scope": { "city": "City" }, "scopeLabel": "one site only" } ],
+  "queue": [ { "id": "REC-001", "name": "Hero record", "city": "City", "status": "Needs you", "why": "Why it needs a person, in one line", "hero": true, "org": "acme", "owner": "local", "photo": "thing-rec-001.jpg" } ],
+  "notifications": [ { "id": "n1", "at": "09:42", "day": "Today", "who": "Named agent", "text": "What happened, with the number.", "go": ["queue-rec", "REC-001"], "assigned": true } ]
+}

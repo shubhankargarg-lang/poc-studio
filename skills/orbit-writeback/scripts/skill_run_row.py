@@ -64,6 +64,8 @@ STAGE_PHASE = {  # used only when phase / gate are missing
     "requirement-gathering": ("understand", "g1"), "connector-discovery": ("plan", "g2"), "scoping-l1-first": ("plan", "g2"), "wireframes": ("plan", "g2"),
     "design-system": ("plan", "g2"), "platform-master": ("build", "g3"), "unifyapps-headless": ("build", "g3"),
     "poc-collateral-studio": ("deliver", "g4"), "poc-orchestrator": ("understand", "none"),
+    # POC Prototype pipeline: the skill spans G1 (BRD) and G2 (HTML); its rows always carry phase/gate
+    "poc-solution-to-prototype": ("understand", "g1"), "prototype-orchestrator": ("understand", "none"),
 }
 SKILL_ALIASES = {  # command or short names a session may write instead of the skill
     "requirements": "requirement-gathering", "rg": "requirement-gathering", "brd": "scoping-l1-first",
@@ -117,7 +119,8 @@ def clean_strings(v, key, fixed):
     if key == "reasoning" and len(out) > 6: fixed.append("reasoning cut to 6 lines"); out = out[:6]
     return out or None
 
-STAGE_SKILLS = {"requirement-gathering", "scoping-l1-first", "wireframes", "design-system", "poc-collateral-studio"}
+STAGE_SKILLS = {"requirement-gathering", "scoping-l1-first", "wireframes", "design-system", "poc-collateral-studio",
+                "poc-solution-to-prototype"}
 
 def build(row):
     fixed, errors = [], []

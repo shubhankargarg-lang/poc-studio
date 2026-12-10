@@ -7,6 +7,14 @@ A Claude Code plugin that runs a UnifyApps POC end to end for one client:
 with a shared **Research** skill any stage can call, and an **AI PM** that checks every stage's output and
 answers every clarification question, so the person is only asked to approve (or redirect) at the end of each stage.
 
+## POC Prototype pipeline
+
+`/poc-studio:prototype <Client> | <Use case> | <POC ID> [| <where the asks live>]` runs the POC Prototype pipeline:
+the asks from Slack, Gmail, Drive and meeting notes → Gate A problem → Gate B solution → **G1 BRD** → Gate C first
+journey → **G2 HTML prototype** → **G3 UnifyApps Headless build** → **G4 collaterals**. It uses the same AI PM,
+platform-master, collateral studio, Orbit write-back, Observability and `/feedback` as `/poc-studio:start`. In
+Orbit the BRD shows under Understand (G1) and the prototype under Plan (G2), with no UI change.
+
 ## Install
 
 In Claude Code:

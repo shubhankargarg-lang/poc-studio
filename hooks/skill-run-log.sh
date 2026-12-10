@@ -25,7 +25,7 @@ try:  # this chat's log file, for the orchestrator's own rows (session_log.py sl
         known = open(lst).read().split("\n") if os.path.exists(lst) else []
         if h["transcript_path"] not in known: open(lst, "a").write(h["transcript_path"] + "\n")
 except Exception: pass
-LOGGED = {"requirement-gathering", "connector-discovery", "scoping-l1-first", "wireframes", "design-system", "platform-master",
+LOGGED = {"poc-solution-to-prototype", "requirement-gathering", "connector-discovery", "scoping-l1-first", "wireframes", "design-system", "platform-master",
           "poc-collateral-studio", "research"}
 if tool == "Skill":
     name = str(ti.get("skill", "")).split(":")[-1]

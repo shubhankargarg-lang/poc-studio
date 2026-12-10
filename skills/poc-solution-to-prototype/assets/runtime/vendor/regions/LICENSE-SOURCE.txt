@@ -1,0 +1,2 @@
+Region shapes decoded from the npm package echarts-countries-js (ISC licence).
+https://github.com/echarts-maps/echarts-countries-js

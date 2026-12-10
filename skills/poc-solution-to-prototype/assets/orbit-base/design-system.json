@@ -1,0 +1,57 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-23T17:15:54Z"
+ },
+ "title": "UnifyApps Orbit · Enterprise Search DS",
+ "namespace": "OrbitES",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Logos"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "m",
+   "order": [
+    "logo-mark-placeholder.svg",
+    "logo-mark-on-dark-placeholder.svg",
+    "logo-wordmark-placeholder.svg"
+   ],
+   "files": {
+    "logo-mark-placeholder.svg": {
+     "name": "logo-mark-placeholder.svg",
+     "blob": "35d47998d2240d18d5ce44c374ec0759",
+     "size": 372,
+     "type": "image/svg+xml"
+    },
+    "logo-wordmark-placeholder.svg": {
+     "name": "logo-wordmark-placeholder.svg",
+     "blob": "03a0fd3c86f90e7accc460c59ce502b4",
+     "size": 383,
+     "type": "image/svg+xml"
+    },
+    "logo-mark-on-dark-placeholder.svg": {
+     "name": "logo-mark-on-dark-placeholder.svg",
+     "blob": "7a0e2007314247c7a557cdf9b8f0b9f5",
+     "size": 470,
+     "type": "image/svg+xml"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Himanshu Mittal",
+  "at": "2026-11-24T10:00:00Z",
+  "via": "Claude (chat)",
+  "note": "AI slop section + SlopCheck linter (V1-V13); AI identity section + new AI group (AIMark, AIButton, AILabel, CitationPill, AIStates, InlineSuggestion, FeedbackBar, Confidence, ReviewBeforeSend, AIChangeLog)"
+ }
+}

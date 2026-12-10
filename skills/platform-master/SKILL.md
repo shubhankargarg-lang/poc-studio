@@ -36,6 +36,14 @@ or `app-agent`), Zen mode,
 Orbit UAT and the POC data policy (dummy seed data) are fixed inputs. You add platform knowledge to them; you never
 change them.
 
+## In a POC Prototype run
+
+When the workspace `state.json` has `"pipeline": "prototype"`: the approved scoping document is `01-prototype/brd.md`;
+the approved wireframe HTML and the design system are both the approved prototype `01-prototype/<slug>-prototype.html`
+(a map screen is any screen drawing a `PocMap`); the seed data is `01-prototype/data-pack.json`. There is no
+Integration Spec: skip every check that reads `01c-integration/`, and take model choices from what UnifyApps Headless
+recommends.
+
 ## 1 · Pointers (before `/ua:plan`)
 
 1. Read the approved scoping document: the problem statements, personas and journeys (Part A), and the objects, agents,

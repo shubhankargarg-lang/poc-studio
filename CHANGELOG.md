@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.53.0 · 10 Dec 2026
+- New `/poc-studio:prototype`: the POC Prototype pipeline (`poc-solution-to-prototype` v1.7.0 + `prototype-orchestrator`):
+  Gate A, Gate B → **G1 BRD** → Gate C → **G2 HTML prototype** → **G3 Build** → **G4 Collaterals**, reusing the AI PM,
+  platform-master, collateral studio and Orbit write-back. `orbit-writeback/references/prototype-pipeline.md` holds the
+  pipeline's Orbit mapping (BRD `type brd` in g1, prototype `type prototype` in g2; no UI change), Observability rows
+  (the skill gets a "BRD" row and a "Prototype" row) and the extra `/feedback` keys.
+
 ## 1.52.0
 **A leaner BRD: what no stage reads is gone, everything other stages read is kept.** A user-written Dr Lal PathLabs scoping document (27 pages) covered every decision the loop's 80-page BRD made. Every BRD section was mapped against the skills, scripts and checks that read it; sections nothing reads were cut, and partly-read sections were trimmed to what is read. Headings, section numbers, PG-/OB-/AG-/WF-/CMP- IDs and the catalogue table headers the AI PM and wireframes match on are unchanged, so no other skill's instructions or scripts change. Expected effect: about 60 pages instead of 80 for a one-app POC.
 - **scoping-l1-first, removed from the document:** "How to read this document", the input-sources table (one line instead), §10.1 summary (its counts move to 5.5), §10.4 agent catalogue (repeats §13), §20.1 (repeats 4.1), the building-blocks count in §9, Appendix C evidence log and D coverage map (now `_working/` files only), Appendix E and F feature mappings.
