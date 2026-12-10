@@ -65,11 +65,12 @@ STAGE_PHASE = {  # used only when phase / gate are missing
     "design-system": ("plan", "g2"), "platform-master": ("build", "g3"), "unifyapps-headless": ("build", "g3"),
     "poc-collateral-studio": ("deliver", "g4"), "poc-orchestrator": ("understand", "none"),
     # POC Prototype pipeline: the skill spans G1 (BRD) and G2 (HTML); its rows always carry phase/gate
-    "poc-solution-to-prototype": ("understand", "g1"), "prototype-orchestrator": ("understand", "none"),
+    "poc-solution-to-prototype": ("understand", "g1"), 
 }
 SKILL_ALIASES = {  # command or short names a session may write instead of the skill
-    "requirements": "requirement-gathering", "rg": "requirement-gathering", "brd": "scoping-l1-first",
-    "scoping": "scoping-l1-first", "design": "design-system", "collaterals": "poc-collateral-studio",
+    "requirements": "requirement-gathering", "rg": "requirement-gathering", "brd": "poc-solution-to-prototype",
+    "scoping": "poc-solution-to-prototype", "html": "poc-solution-to-prototype",
+    "prototype": "poc-solution-to-prototype", "design": "design-system", "collaterals": "poc-collateral-studio",
     "app": "unifyapps-headless", "build": "unifyapps-headless", "ua:plan": "unifyapps-headless",
     "orchestrator": "poc-orchestrator", "ai pm": "ai-pm", "aipm": "ai-pm",
     "model-recovery": "connector-discovery", "model recovery": "connector-discovery", "connectors": "connector-discovery",

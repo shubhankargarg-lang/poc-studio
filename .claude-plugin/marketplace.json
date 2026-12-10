@@ -11,8 +11,8 @@
     {
       "name": "poc-studio",
       "source": "./",
-      "description": "End-to-end UnifyApps POC pipeline: requirement gathering → scoping → wireframes → design system → UnifyApps Headless build → collaterals, reviewed and approval-gated at every stage.",
-      "version": "1.53.1"
+      "description": "UnifyApps POC pipeline: the client's asks (Slack, Gmail, Drive, meetings) → BRD → HTML prototype → UnifyApps Headless build → collaterals, four approval gates written back to Orbit, an AI PM on the build and collaterals, and one-off commands per asset.",
+      "version": "1.54.0"
     }
   ]
 }

@@ -1,18 +1,18 @@
 ---
-description: Make one BRD (the scoping document) for a client use case, on its own (no POC needed)
+description: Make one BRD for a client use case, on its own (no POC needed): the asks → problem → solution → BRD
 argument-hint: <Client> | <Use case> [| <POC ID>]
 ---
 
-Make **the BRD / scoping document (Orbit type `brd`)** on its own, without a POC and without the other stages: **$ARGUMENTS**
+Make **the BRD (Orbit type `brd`)** on its own, without a POC and without the other stages: **$ARGUMENTS**
 
 The arguments are `<Client> | <Use case> [| <POC ID>]`. The POC ID is optional; without it the asset is made all the same.
 
 ## Step 0 — make sure this is the latest POC Studio (always first)
 
-This command was loaded from **POC Studio v1.53.1**. Before anything else, run this check with the Bash tool:
+This command was loaded from **POC Studio v1.54.0**. Before anything else, run this check with the Bash tool:
 
 ```bash
-LOADED="1.53.1"
+LOADED="1.54.0"
 python3 - "$LOADED" <<'PY'
 import json, subprocess, sys, urllib.request
 loaded = sys.argv[1]
@@ -59,11 +59,12 @@ Then act on the last line it printed:
 
 Load the `asset-run` skill (Skill tool: `poc-studio:asset-run`) and follow its **1 · Prerequisites** for the asset
 **`brd`**: take each prerequisite from the arguments, then from an existing workspace for this client and use case
-(offer what you find in one line; in a chain from "Approve and make <next asset>", the asset just approved is used without an offer), then ask for everything still missing in **one** question. Never ask for a password.
+(offer what you find in one line; in a chain from "Approve and make <next asset>", the asset just approved is used
+without an offer), then ask for everything still missing in **one** question. Never ask for a password.
 
-- **Required:** Client name · Use case · at least one input: a Requirement Gathering document, meeting notes, an email, client files, or a Slack or Drive link.
+- **Required:** Client name · Use case · where the client's asks live (asked as one question: specific Slack threads, email threads, meeting notes or files, or search everything connected — the same question as `/poc-studio:start` Setup 2b; pasted notes or attached files also count).
 - **Optional** (asked once, in the same question; the run goes on without it): Client website.
-- **If something required is missing:** No input at all: offer two options — "Run `/poc-studio:requirements` first" or "Paste or attach what you have".
+- **If something required is missing:** Nothing to read at all and no connector connected: ask the person to paste or attach what they have.
 
 If a POC ID was given, verify it as `asset-run` § 1 describes (found → the Orbit row carries it; not found → ask once to
 correct it or drop it).
@@ -71,5 +72,5 @@ correct it or drop it).
 ## Step 2 — make the asset
 
 Only once every required prerequisite is in hand, continue with `asset-run` §§ 2–6 for **`brd`**: the workspace and
-run state, the stage run unattended (questions go to the AI PM), the AI PM review, the Orbit write as a one-off
-document (a new version every time), the result in the chat, and the approval.
+run state, the asset made (the prototype skill's own gates go to the person; other questions go to the AI PM), the
+check, the Orbit write as a one-off document (a new version every time), the result in the chat, and the approval.

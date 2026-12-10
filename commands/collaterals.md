@@ -9,10 +9,10 @@ The arguments are `<Client> | <Use case> | <App preview link> [| <POC ID>]`. The
 
 ## Step 0 — make sure this is the latest POC Studio (always first)
 
-This command was loaded from **POC Studio v1.53.1**. Before anything else, run this check with the Bash tool:
+This command was loaded from **POC Studio v1.54.0**. Before anything else, run this check with the Bash tool:
 
 ```bash
-LOADED="1.53.1"
+LOADED="1.54.0"
 python3 - "$LOADED" <<'PY'
 import json, subprocess, sys, urllib.request
 loaded = sys.argv[1]
@@ -62,7 +62,7 @@ Load the `asset-run` skill (Skill tool: `poc-studio:asset-run`) and follow its *
 (offer what you find in one line; in a chain from "Approve and make <next asset>", the asset just approved is used without an offer), then ask for everything still missing in **one** question. Never ask for a password.
 
 - **Required:** Client name · Use case · which collaterals (always asked — demo script, deck, video: any one, two or all three — unless the command already says which, e.g. `deck only` after the preview link) · the app's preview link (a published or builder link is turned into the preview link) · a valid Orbit sign-in · the collateral tools for the ones chosen.
-- **Optional** (asked once, in the same question; the run goes on without it): A BRD or scoping document (strongly recommended: it drives the story and personas) · a Requirement Gathering document · the audience (business, technical or mixed).
+- **Optional** (asked once, in the same question; the run goes on without it): A BRD (strongly recommended: it drives the story and personas) · the HTML prototype · the audience (business, technical or mixed).
 - **If something required is missing:** Ask for what is missing; the person signs in to Orbit themselves in the window that opens.
 
 If a POC ID was given, verify it as `asset-run` § 1 describes (found → the Orbit row carries it; not found → ask once to

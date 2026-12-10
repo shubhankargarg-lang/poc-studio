@@ -53,9 +53,9 @@ runs short, stop.
 
 ---
 
-## In a POC Prototype run
+## POC Studio 1.54+ (every run and every one-off)
 
-When the workspace `state.json` has `"pipeline": "prototype"`: the scoping document is `01-prototype/brd.md` (its hero
+the scoping document is `01-prototype/brd.md` (its hero
 journey and talk track are the demo storyline), the Requirement Gathering document is `01-prototype/raw-asks.md`, and
 the build summary is `04-build/build-summary.md`. Everything else is as for POC Studio, the Orbit write-back and the
 video on Google Drive included.

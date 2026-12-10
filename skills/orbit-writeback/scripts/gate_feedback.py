@@ -47,7 +47,7 @@ from session_log import clean_str, current_transcript  # noqa: E402
 SKILLS = ["requirement-gathering", "connector-discovery", "scoping-l1-first", "wireframes", "design-system",
           "platform-master", "poc-collateral-setup", "poc-collateral-studio", "research", "poc-orchestrator",
           "asset-run", "orbit-writeback",
-          "poc-solution-to-prototype", "prototype-orchestrator"]
+          "poc-solution-to-prototype"]
 KINDS, OUTCOMES = ("practice", "app_fix"), ("done", "not_done", "regressed", "unclear")
 NEW_FIELDS = ("context", "times_asked", "quotes", "root_skill", "kind", "outcome", "outcome_version", "confidence",
               "context_added_at")

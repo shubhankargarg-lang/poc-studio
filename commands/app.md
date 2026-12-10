@@ -9,10 +9,10 @@ The arguments are `<Client> | <Use case> [| <POC ID>]`. The POC ID is optional; 
 
 ## Step 0 — make sure this is the latest POC Studio (always first)
 
-This command was loaded from **POC Studio v1.53.1**. Before anything else, run this check with the Bash tool:
+This command was loaded from **POC Studio v1.54.0**. Before anything else, run this check with the Bash tool:
 
 ```bash
-LOADED="1.53.1"
+LOADED="1.54.0"
 python3 - "$LOADED" <<'PY'
 import json, subprocess, sys, urllib.request
 loaded = sys.argv[1]
@@ -61,8 +61,8 @@ Load the `asset-run` skill (Skill tool: `poc-studio:asset-run`) and follow its *
 **`app`**: take each prerequisite from the arguments, then from an existing workspace for this client and use case
 (offer what you find in one line; in a chain from "Approve and make <next asset>", the asset just approved is used without an offer), then ask for everything still missing in **one** question. Never ask for a password.
 
-- **Required:** Client name · Use case · a BRD or scoping document · the UnifyApps Headless plugin (`ua`) installed and this folder set up on `orbit.uat.unifyapps.com` (`/ua:setup`) · the collateral tools (Playwright, for the AI PM's browser check before publish) and a valid Orbit sign-in · not a folder whose UnifyApps Headless setup belongs to a pipeline run (if it is, ask once: a separate folder is recommended).
-- **Optional** (asked once, in the same question; the run goes on without it): Approved wireframes (from this folder) · A design system HTML (without one, say the build uses UnifyApps Headless's default look, and offer `/poc-studio:design` first).
+- **Required:** Client name · Use case · a BRD (`01-prototype/brd.md`, or attached) · the UnifyApps Headless plugin (`ua`) installed and this folder set up on `orbit.uat.unifyapps.com` (`/ua:setup`) · the collateral tools (Playwright, for the AI PM's browser check before publish) and a valid Orbit sign-in · not a folder whose UnifyApps Headless setup belongs to a pipeline run (if it is, ask once: a separate folder is recommended).
+- **Optional** (asked once, in the same question; the run goes on without it): the approved HTML prototype (`01-prototype/<slug>-prototype.html`, or attached) — strongly recommended: it is the build's visual and behavioural source of truth (without one, say the build follows the BRD alone with UnifyApps Headless's default look, and offer `/poc-studio:html` first).
 - **If something required is missing:** Plugin or setup missing: tell the person what to install or run, then check again.
 
 If a POC ID was given, verify it as `asset-run` § 1 describes (found → the Orbit row carries it; not found → ask once to

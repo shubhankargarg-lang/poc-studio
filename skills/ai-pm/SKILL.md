@@ -56,17 +56,19 @@ step output ──► REVIEW ──► PASS ───────────►
 step question ──► RESOLVE ──► DECIDE (logged) | SEND_BACK | REQUEST_RESEARCH | ASK_HUMAN
 ```
 
-## In a POC Prototype run (read first when the request's workspace `state.json` has `"pipeline": "prototype"`)
+## POC Studio 1.54+ (read first: every run and every one-off)
 
-The run is `/poc-studio:prototype`: Prototype (`poc-solution-to-prototype`) → G1 BRD → G2 HTML → Build → G3 →
-Collaterals → G4. Read POC Studio terms through this mapping:
+The pipeline is `/poc-studio:start`: Prototype (`poc-solution-to-prototype`) → G1 BRD → G2 HTML → Build → G3 →
+Collaterals → G4; the one-offs are `/poc-studio:brd`, `html`, `app`, `collaterals` (asset-run). The
+requirement-gathering, connector-discovery, scoping, wireframes, design-system and research skills are no longer in
+the plugin: their lenses and tools are not used, and a research request is answered by the session's own web search. Read POC Studio terms through this mapping:
 
 | POC Studio term | In a POC Prototype run |
 |---|---|
 | Requirement Gathering document | `01-prototype/raw-asks.md` with `glossary.md` and `decision-log.md` |
 | scoping document / BRD (§11 pages, §13 agents, §14 workflows, §19 seed data, §20.2 storyline, Appendix B glossary) | `01-prototype/brd.md` and `01-prototype/glossary.md` |
 | approved wireframe HTML, and the design system (`#build-plan`, catalogue, `app.agent_entry`) | the approved prototype `01-prototype/<slug>-prototype.html` |
-| Integration Spec, connector discovery | not in this pipeline: skip those checks |
+| Integration Spec, connector discovery | not in POC Studio any more: skip those checks |
 
 Lenses used: **build**, **collaterals**, **change-clarity**, **change-triage**. `stage: prototype` (resolve) is a
 question the prototype skill raises between its own gates; its Gates A, B and C are the person's, never yours.

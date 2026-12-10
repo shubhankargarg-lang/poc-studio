@@ -1,19 +1,26 @@
 ---
-description: Start (or resume) a UnifyApps POC for a client use case — requirement gathering → connector discovery → scoping → wireframes → design system → UnifyApps Headless build → collaterals
-argument-hint: <client name> | <use case name> | <POC ID>
+description: Start (or resume) a UnifyApps POC — client asks from Slack, Gmail, Drive and meetings → G1 BRD → G2 HTML prototype → G3 UnifyApps Headless build → G4 collaterals, every gate written back to Orbit
+argument-hint: <Client> | <Use case> | <POC ID>
 ---
 
-Run the POC Studio pipeline for: **$ARGUMENTS**
+Start (or resume) a POC: **$ARGUMENTS**
 
-The arguments are `<client name> | <use case name> | <POC ID>` (e.g. `Acme | Invoice matching | POC-acme-20261018`).
-**All three are required. Do not start the run until a POC ID has been given** (format `POC-<client>-<YYYYMMDD>`).
+The arguments are `<Client> | <Use case> | <POC ID>`, the same three parts as the **Copy build command** button
+on the POC's page in POC Build Loop: paste it as it is, e.g.
+`/poc-studio:start Acme Foods | Order exceptions | POC-acme-20261210`.
+**The POC ID is mandatory** (it must exist in Orbit · POC Studio): if it is missing, ask once and wait.
+
+Where the client's asks live is **not** an argument: the run asks for it as its first question (poc-orchestrator
+Setup, "Where the asks live"), with the choice to give specific Slack threads, email threads, meetings or files, or to
+search everything connected (Slack, Gmail, Drive, meeting notes) for this client and use case. If anything is typed
+after the POC ID, use it as the answer to that question and do not ask it.
 
 ## Step 0 — make sure this is the latest POC Studio (always first)
 
-This command was loaded from **POC Studio v1.53.1**. Before anything else, run this check with the Bash tool:
+This command was loaded from **POC Studio v1.54.0**. Before anything else, run this check with the Bash tool:
 
 ```bash
-LOADED="1.53.1"
+LOADED="1.54.0"
 python3 - "$LOADED" <<'PY'
 import json, subprocess, sys, urllib.request
 loaded = sys.argv[1]
@@ -56,37 +63,14 @@ Then act on the last line it printed:
   Only if the person says they have already done these steps and the check still fails, carry on, and say in one
   line which version you are continuing on.
 
-## Step 1 — verify the POC ID in Orbit (after the update check, before anything else)
+## Step 1 — run the pipeline
 
-Only once Step 0 has finished and the POC ID has been given:
+Load the `poc-orchestrator` skill (Skill tool: `poc-studio:poc-orchestrator`) and follow it from
+**0 · Setup**, with the arguments above. If a workspace for this client and use case already exists, it
+resumes from there.
 
-1. Load the `orbit-writeback` skill (Skill tool: `poc-studio:orbit-writeback`) and run its **Setup**: load UnifyApps Headless's
-   tenant tools, then call `get_records` on the object **`orbit_studio_poc`** on Orbit UAT
-   (`https://orbit.uat.unifyapps.com`), **filtered on `poc_id` EQUAL the POC ID given above**.
-2. **Found** → keep the record id and the POC owner's name and email (they go in `state.json` → `orbit` once the
-   workspace exists), and go on to Step 2.
-3. **Not found** → **stop.** Tell the person: "POC ID `<POC ID>` was not found in Orbit (`orbit_studio_poc`). Please
-   check the POC ID and send the correct one." Wait for their reply, then run this check again with the new ID.
-   Do not start the pipeline until the check finds the record.
-4. **The check cannot run** (UnifyApps Headless not installed, not set up in this folder, or Orbit needs a sign-in) → stop and
-   tell the person what is needed (install UnifyApps Headless, or run `/ua:setup` here on `orbit.uat.unifyapps.com` and sign in
-   themselves — never type a password), then run the check again. Never skip it.
-
-## Step 2 — choose the run mode (once the POC ID is verified)
-
-Ask with AskUserQuestion, one question, before anything runs: **"Which mode for this POC run?"**
-- **Zen** — the AI PM reviews every stage, and you approve each gate (and Zen planning's build plan in Stage 4).
-- **Sonic** — the AI PM reviews every stage and approves it; the run moves on by itself. You are asked only for what
-  the run cannot pass without you (sign-ins, deletes and other `CONFIRM_REQUIRED` steps, credentials, a block the AI
-  PM cannot clear, a Not ready requirement-gathering verdict, client-system connection and access questions, the
-  replacement model when one runs out of credits).
-
-Pass the answer to the orchestrator; it keeps it in `state.json` → `mode` (its "Run mode" section). **Resuming** a run
-that already has a mode: do not ask again; say the mode in the resume line, and switch only if the person asks.
-
-## Step 3 — run the pipeline
-
-Load the `poc-orchestrator` skill from this plugin (Skill tool: `poc-studio:poc-orchestrator`) and follow it exactly,
-starting with Setup. If the client name, the use case name or the POC ID is missing above, ask once for the missing
-values and **wait**; nothing starts without the POC ID. If a workspace for this client and use case already exists in
-the current folder with the same POC ID, resume from its `state.json`.
+The pipeline: the asks from Slack, Gmail, Drive and meeting notes → problem (**Gate A**) → solution (**Gate B**) →
+BRD → **G1 BRD** → first journey (**Gate C**) → HTML prototype → **G2 HTML** → build with UnifyApps Headless (Nebula)
+→ **G3 Build** → demo script, demo video and deck → **G4 Collaterals**. Gates A, B and C are asked in the chat; G1–G4
+are written back to Orbit like every POC Studio gate (the BRD shows under Understand, the prototype under Plan), with
+Observability rows, gate feedback, and the video on the `POC Studio Video Library` shared drive.

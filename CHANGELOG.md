@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.54.0 · 10 Dec 2026
+- **The prototype pipeline is now POC Studio's main flow.** `/poc-studio:start <Client> | <Use case> | <POC ID>` (the
+  UI's Copy build command) runs it: where the asks are → Gate A, Gate B → **G1 BRD** → Gate C → **G2 HTML prototype**
+  → **G3 Build** → **G4 Collaterals**. `/poc-studio:prototype` is kept as an alias. The orchestrator is
+  `poc-orchestrator` (the former `prototype-orchestrator`).
+- **Removed:** requirement-gathering, connector-discovery, scoping-l1-first, wireframes, design-system, research and the
+  old poc-orchestrator, with `/poc-studio:requirements`, `/wireframes` and `/design`. They live on in
+  `shubhankargarg-lang/poc-studio-uat`, which also resumes POCs started on 1.53 or earlier.
+- **One-off commands for the new flow:** `/poc-studio:brd` (asks → BRD), new `/poc-studio:html` (BRD → prototype),
+  `/poc-studio:app` (BRD + prototype → app), `/poc-studio:collaterals`. `asset-run` rewritten for them; one-off
+  documents `brd`, `prototype`, `app`, `demo_script`, `deck`, `video`.
+- **orbit-writeback:** the four-gate map is now the skill itself (BRD `type brd` in g1, prototype `type prototype` in
+  g2); `references/prototype-pipeline.md` folded in. ai-pm, platform-master and poc-collateral-studio carry a short
+  "POC Studio 1.54+" note mapping their old document names to the BRD and the prototype.
+
 ## 1.53.1 · 10 Dec 2026
 - `/poc-studio:prototype` takes the UI's build command (`<Client> | <Use case> | <POC ID>`). Its first question asks where the
   client's asks live: specific Slack threads or channels, email threads, meeting notes or files, or **search everything
