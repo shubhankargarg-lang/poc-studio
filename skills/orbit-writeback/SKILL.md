@@ -667,7 +667,7 @@ observability:
     "output_summary": "<one line, e.g. Sent 3 fixes back to scoping-l1-first>",
     "output_decisions": ["<the changes or decisions it made, one per line>"],
     "output_documents": [{ "name": "BRD", "version": 2, "document_id": "<…>", "link": "<…>" }],
-    "session_log_link": "<public URL of this run's session log, from upload_public_file>",
+    "session_log_link": "<signed-in URL of this run's session log, from upload_log.py (orbit agent-builder upload_file)>",
     "session_log_lines": "<the session-log line range it covers, e.g. 1840-2315, from session_log.py>",
     "created_at": <ms> } }] }
 ```
@@ -724,16 +724,20 @@ observability:
      The JSON also gives `lines`, `usage` (real tokens), `started_ms` and `cut_ms` (the run's start and end),
      `redacted` (pieces removed per sample) and `samples_not_extracted`.
   2. **Upload only a slice whose JSON says `"sample_text_left": false`** — never any other file, never before the
-     slice: the slice is redacted, upload it. `upload_public_file` with `fileName`
-     `<client> - <skill> - <label> - log.jsonl` and `mimeType` the printed `mime`. Put the URL in `"link"` in
-     `$TMPDIR/slice.json` (or `session_log_link` in `skill-run-in.json`) and pass `--slice $TMPDIR/slice.json` to the
-     builder: it fills `session_log_lines`, the real tokens, `started_at` / `ended_at` and `duration_ms`.
+     slice: the slice is redacted, upload it **with a signed-in link, never a public one**:
+     `python3 "$O/upload_log.py" --slice $TMPDIR/slice.json --name "<client> - <skill> - <label> - log.jsonl"`.
+     It runs `orbit agent-builder upload_file` (UnifyApps Headless's CLI) from the Orbit folder, so the link opens only
+     for people signed in to orbit.uat and **no public-link confirmation is asked**; it writes the link into
+     `$TMPDIR/slice.json` as `"link"`. Then pass `--slice $TMPDIR/slice.json` to the builder: it fills
+     `session_log_link`, `session_log_lines`, the real tokens, `started_at` / `ended_at` and `duration_ms`. **Never
+     upload a session log with `upload_public_file`** (it carries the client's real conversation).
   3. **Retry, never drop.** The slice errored → run it again (a retry replaces its own earlier cut). The upload failed
      → try it once more, then build the row without the link (the row is never held back) and fix it later: the ledger
      lists every row with no log (`skill_run_row.py no-log --ledger "$LG"`: run_id, skill, lines, local log file).
-     At every write-back moment, every gate and the end of the run, for each listed row: upload its log file (when
-     its slice said `sample_text_left: false`; otherwise cut the range again with `session_log.py slice <skill>
-     --lines <lines> --ledger "$LG"`), read the row's record id (`get_records` on `orbit_studio_skill_run`, filter
+     At every write-back moment, every gate and the end of the run, for each listed row: upload its log file with
+     `upload_log.py` as above (when its slice said `sample_text_left: false`; otherwise cut the range again with
+     `session_log.py slice <skill> --lines <lines> --ledger "$LG"`) — this is also how rows written without a log,
+     or with a log skipped at a public-upload question before 1.54.2, get their log — read the row's record id (`get_records` on `orbit_studio_skill_run`, filter
      `run_id` EQUAL), and send `skill_run_row.py attach-log <run_id> --record <id> --slice <slice.json> --link <URL>
      --ledger "$LG"` with `apply_record_edits`. A row written with no duration is repaired the same way.
   An AI PM review's log is cut right when its subagent returns; the UnifyApps Headless build's when the app is
@@ -783,7 +787,9 @@ Every write-back must reach Orbit in the end. A failure is retried until it save
   again (a create that succeeded must not be sent twice).
 - `VERSION_REQUIRED` or a version conflict: read the row, send again with `expectedVersion` (see "How to write").
 - `AUTH_EXPIRED` / signed out: ask the person to sign in again with `/ua:setup` in this folder, then resend.
-- `CONFIRM_REQUIRED`: you sent something that deletes; you never should. Stop and tell the person.
+- `CONFIRM_REQUIRED` on `upload_public_file` ("Make <file> public…"): UnifyApps Headless asks before any public link.
+  It is the person's to answer, once per gate document. It must never appear for a session log: those go through
+  `upload_log.py` (signed-in). On any other tool: you sent something that deletes; you never should. Stop and tell the person.
 - After three failures on one step: save the exact payload to `<workspace>/.poc-studio/outbox/<moment>-<Date.now()>.json`
   (or the run's `.poc-studio` folder), add it to `failed_writes` (moment, gate, payload file, whether a notification
   was held back), tell the person in one line what has not reached Orbit yet, and carry on with the run.
@@ -815,8 +821,9 @@ Every write-back must reach Orbit in the end. A failure is retried until it save
    only the fallback), and its Drive link is its `file_link`.
 4. The POC ID is mandatory; there is no lookup by client slug.
 5. Reads, writes and uploads are UnifyApps Headless's tenant tools called directly in the session; files are uploaded
-   with `upload_public_file` (public links, owner-approved). Exception: files attached to a feedback ticket are
-   uploaded with `orbit agent-builder upload_file` from the Orbit folder (signed-in links), as `/feedback` says.
+   with `upload_public_file` (public links, owner-approved; UnifyApps Headless asks the person to confirm each one).
+   Exceptions, uploaded with `orbit agent-builder upload_file` from the Orbit folder (signed-in links, no question):
+   **session logs** (`scripts/upload_log.py`, Moment 7) and files attached to a feedback ticket (`/feedback`).
 6. Every name/email field uses the POC owner's name and email from the POC record.
 7. No Sonic mode: every gate is the person's. One-off assets (`/poc-studio:brd`, `html`, `app`, `collaterals`) are
    written by "One-off documents" below (`origin: standalone`, under Assets in POC Build Loop).

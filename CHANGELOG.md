@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.54.2 · 11 Dec 2026
+- **Session logs no longer ask "Make … public?".** Each Observability row's session log is now uploaded with a
+  signed-in link through `orbit agent-builder upload_file` (new `orbit-writeback/scripts/upload_log.py`), the route
+  `/feedback` attachments already use: the log opens only for people signed in to orbit.uat, and UnifyApps Headless
+  asks nothing. Logs skipped earlier are attached the same way by the usual retry. Gate documents (BRD, prototype,
+  script, deck) stay public links, one confirmation each.
+
 ## 1.54.1 · 11 Dec 2026
 - The G2 HTML prototype is always written as `type: "prototype"` (Orbit now labels it "HTML prototype"; it was being
   saved as `design_system`, so POC Build Loop tagged it "Design system"). Same `gate_pack g2`, `file_kind html`,

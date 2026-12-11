@@ -53,7 +53,7 @@ if tool == "Skill":
     msg = (f"POC Studio observability: `{skill}` is starting (started_at {start}, saved in .poc-studio/skill-starts/{skill}). "
            f"When this skill run returns, before the next step, write its one orbit_studio_skill_run row "
            f"(orbit-writeback Moment 7): cut its session log with `session_log.py slice {skill}`, upload it with "
-           f"upload_public_file (session_log_link), build the row with skill_run_row.py --slice (real tokens), then "
+           f"`upload_log.py --slice ... --name ...` (signed-in link, never upload_public_file), build the row with skill_run_row.py --slice (real tokens), then "
            f"apply_record_edits. A log that fails to cut or upload never holds up the row or the run.")
     if skill == "platform-master":
         msg += (" Exception: if this is job 1b · Question review (a Zen planning question), do not write a row now: write one "
@@ -61,12 +61,12 @@ if tool == "Skill":
     if skill == "unifyapps-headless":
         msg = (f"POC Studio observability: the UnifyApps Headless build is starting (started_at {start}). Write its one "
                f"`unifyapps-headless` row (Moment 7) when the app is published, not now, with its session log "
-               f"(`session_log.py slice unifyapps-headless`, uploaded).")
+               f"(`session_log.py slice unifyapps-headless`, uploaded with upload_log.py).")
 else:
     msg = (f"POC Studio observability: an ai-pm review just returned (started_at {start}). If it was a review "
            f"(not a resolve answer, not INVALID_REQUEST), write its one orbit_studio_skill_run row now (orbit-writeback "
            f"Moment 7): verdict from its verdict file, reviews_run_id from observability.runs, round. Cut its session log "
-           f"with `session_log.py slice ai-pm` (it also gives the real tokens), upload it (session_log_link), build the row "
+           f"with `session_log.py slice ai-pm` (it also gives the real tokens), upload it with upload_log.py (signed-in), build the row "
            f"with skill_run_row.py --slice, then apply_record_edits. If it says REVISE (or the person asks for changes), run "
            f"`session_log.py mark-start <stage skill>` before applying the fixes inline, so the re-run gets its own log and tokens.")
 # The local ledger (skill_run_row.py): a re-run with no row, and rows that did not reach Orbit yet.
