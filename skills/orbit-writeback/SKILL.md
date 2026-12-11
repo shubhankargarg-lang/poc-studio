@@ -17,11 +17,11 @@ objects, fields, ids, order and checks are POC Studio's; only the gates differ:
 
 **No Orbit UI change (checked in POC Build Loop's code, 10 Dec 2026).** The app puts a document under a gate by its
 `gate_pack` (`g1` Understand, `g2` Plan, `g3` Build, `g4` Deliver), never by its `type`; the `type` only gives the
-card's small label (a known type by its name, any other type as readable text, so `prototype` reads "Prototype"), and
+card's small label (Orbit labels `prototype` "HTML prototype" since 11 Dec 2026), and
 a file opens by its extension (`.html` renders as a page). Documents with `doc_role artifact` list under "Artifacts";
 `doc_role input` (or an input type such as `slack`) under "Inputs". Gate status comes from the POC row's
 `gN_status` / `gN_owner_approved`, never from which documents exist. So a POC Studio POC shows: Understand (G1) →
-**BRD** + the client sources; Plan (G2) → **Prototype · HTML prototype**; Build (G3) → the app; Deliver (G4) → the
+**BRD** + the client sources; Plan (G2) → **HTML prototype** (listed first); Build (G3) → the app; Deliver (G4) → the
 collaterals. The gate names stay Understand · Plan · Build · Deliver ("What the client needs", "What we will build",
 …), which read right for BRD and prototype.
 
@@ -158,6 +158,16 @@ Call it with:
 `slug` is `brd` (G1), `prototype` (G2), `app`, `demo-script`, `deck`, `video` (the slug is only part of the id, so the
 id still says what the file is), or, for a
 discovered input, `<source>-<short name>` (`slack-…`, `drive-…`, `gmail-…`, `calendar-…`).
+
+**The G2 prototype row, always:** `"type": "prototype"`, `"name": "HTML prototype"`, `gate_pack g2`, `file_kind html`,
+`doc_role artifact`, stage `4_design_system`, id `<poc_id>__4_design_system__prototype__v<N>`. Never write it as
+`design_system`. Rows written before 1.54.1 may carry `type: design_system` with that same id prefix: they are the
+same document. So when finding the current version to number or supersede (M1 · G2, M5, the change-after-build
+version, Reconcile), read this POC's documents whose `document_id` starts with `<poc_id>__4_design_system__prototype__v`
+**whatever their type** (`prototype` or `design_system`), take N = the highest `version` + 1, and set every earlier
+one that is not `superseded` to `superseded`. A v2 saved as `prototype` thus supersedes a v1 saved as
+`design_system`. Never touch a row whose id uses the slug `design-system` (a real design system from the earlier
+flow).
 
 ## The rows
 
@@ -671,6 +681,8 @@ observability:
   one-off run's first pass; `iteration` for a re-run after the person asked for changes (`input_ask` then carries
   their words); `person` when the person runs a step by hand (e.g. testing a moment).
 - **`round`:** 1 for the first run of that skill for the gate; +1 for each re-run (REVISE fixes, changes asked).
+- **The prototype's row ("Prototype v<N>"):** its `output_documents` entry is named **"HTML prototype"** (with the
+  prototype row's `version`, `document_id` and `link`); the "BRD v<N>" row's is named "BRD".
 - **Documents:** `input_documents` and `output_documents` use the Orbit document rows this run already wrote or read
   (`document_id`, `version`, `file_link` as `link`). A run that saved no Orbit document (an AI PM review, a research
   call, platform-master's pointers) has no `output_documents` and no `primary_document_id`: its result is in
@@ -860,7 +872,7 @@ Slugs are lower case, with every run of non-letters/digits replaced by `-` and n
 | type | type-slug (id and app URL) | stage | file_kind | file_link |
 |---|---|---|---|---|
 | brd | `brd` | `3_scope` | docx | `upload_public_file` URL (the BRD `.docx` with its appendices) |
-| prototype | `prototype` | `4_design_system` | html | `upload_public_file` URL (`text/html`; the same 20 MB rule as the G2 prototype). If Orbit refuses `prototype`, write `design_system` / `design-system` with name "<Client> — <Use case> HTML prototype" |
+| prototype | `prototype` | `4_design_system` | html | `upload_public_file` URL (`text/html`; the same 20 MB rule as the G2 prototype); `name` "<Client> — <Use case> HTML prototype". Always `prototype`, never `design_system` |
 | app | `app` | `6_finalize` | link | the app's **preview link** (Preview link rule), never a matrix link |
 | demo_script | `demo-script` | `7_collaterals` | pdf | `upload_public_file` URL |
 | deck | `deck` | `7_collaterals` | pptx | `upload_public_file` URL |
@@ -887,7 +899,10 @@ run; the asset itself is still delivered.
    row's record id from the reply: the superseded updates need it). If
    `STARTS_WITH` is refused, filter `origin` EQUAL `standalone` and `type` EQUAL `<type>` (limit 200) and keep the ids
    with that prefix.
-2. N = the highest `version` + 1, or 1 if there are none. Never trust only the local state: another person may have
+   **For a prototype**, also read the rows with the prefix `SA-<client-slug>__design-system__<usecase-slug>__v` whose
+   `name` ends with "HTML prototype" (one-off prototypes written as `design_system` before 1.54.1): they are earlier
+   versions of the same prototype. Leave every other `design-system` row alone (a real design system).
+2. N = the highest `version` + 1 across all of those rows, or 1 if there are none. Never trust only the local state: another person may have
    made a version from another laptop.
 3. Upload the file (if the type has one).
 4. One `apply_record_edits` call: `create` the new row with status `in_review`, and `update` (by record id, only
@@ -1056,10 +1071,10 @@ the run state in `./orbit-test/state.json` when there is no workspace, and after
 
 | Object · field | Value | Fallback, only if Orbit refuses the value |
 |---|---|---|
-| `orbit_studio_document` · `type` | G1 `brd` · G2 `prototype` · G3 `app` · G4 `demo_script`, `deck`, `video` · inputs `slack` | `prototype` → `design_system` (name stays "HTML prototype") |
+| `orbit_studio_document` · `type` | G1 `brd` · G2 `prototype` (label "HTML prototype") · G3 `app` · G4 `demo_script`, `deck`, `video` · inputs `slack` | none: Orbit accepts `prototype`; never fall back to `design_system` |
 | `orbit_studio_document` · `gate_pack` | `g1` BRD + inputs · `g2` prototype · `g3` app · `g4` collaterals | — |
 | `orbit_studio_poc` · `stage` | POC Studio's codes and order (`2_research_assess` → `3_scope` → `4_design_system` → `5_build` → `6_finalize` → `7_collaterals` → `8_demo_ready`) | — |
 | `orbit_studio_poc` · `pipeline` (optional) | `poc_prototype` | leave it out (no such field yet) |
 | `orbit_studio_iteration` · `skill`, `root_skill` | the real skill: `poc-solution-to-prototype`, `poc-orchestrator`, `platform-master`, `poc-collateral-studio`, `orbit-writeback`, `ai-pm` | `poc-solution-to-prototype` → `scoping-l1-first` (G1) / `design-system` (G2) |
 | `orbit_studio_feedback` · `skill` | the same keys as the `/feedback` table | the same fallbacks, else `general` |
-| `orbit_studio_skill_run` · `skill`, `label`, `phase`, `gate` | `poc-solution-to-prototype` ("BRD v<N>" `understand`/`g1`; "Prototype v<N>" `plan`/`g2`), `poc-orchestrator`, … | — |
+| `orbit_studio_skill_run` · `skill`, `label`, `phase`, `gate`, `output_documents` | `poc-solution-to-prototype` ("BRD v<N>" `understand`/`g1`, output document name "BRD"; "Prototype v<N>" `plan`/`g2`, output document name "HTML prototype"), `poc-orchestrator`, … | — |

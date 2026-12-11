@@ -204,7 +204,8 @@ Update the run's `status` to `in_review` when the asset exists.
 ## 5 · Write to Orbit, then show it in the chat
 
 1. **Write first**, with status `in_review`: load `orbit-writeback` and follow **"One-off documents"** — the version
-   lookup in Orbit, the upload (public URL; the prototype as `text/html`; for the video, "Video to Google Drive" with
+   lookup in Orbit, the upload (public URL; the prototype as `text/html`, written as `type prototype`, never
+   `design_system`, its earlier versions of either type superseded; for the video, "Video to Google Drive" with
    the file name `SA - <Client> - <Use case> - Demo video v<N>.mp4`), the row, earlier versions `superseded`, the
    read-back. Collaterals: one row per collateral delivered, in one call. Record `document_id`, `version` and
    `file_link` in the run. A failed write never stops the asset.

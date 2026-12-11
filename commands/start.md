@@ -17,10 +17,10 @@ after the POC ID, use it as the answer to that question and do not ask it.
 
 ## Step 0 — make sure this is the latest POC Studio (always first)
 
-This command was loaded from **POC Studio v1.54.0**. Before anything else, run this check with the Bash tool:
+This command was loaded from **POC Studio v1.54.1**. Before anything else, run this check with the Bash tool:
 
 ```bash
-LOADED="1.54.0"
+LOADED="1.54.1"
 python3 - "$LOADED" <<'PY'
 import json, subprocess, sys, urllib.request
 loaded = sys.argv[1]

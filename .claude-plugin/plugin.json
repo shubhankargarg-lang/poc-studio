@@ -1,6 +1,6 @@
 {
   "name": "poc-studio",
-  "version": "1.54.0",
+  "version": "1.54.1",
   "description": "UnifyApps POC pipeline: the client's asks (Slack, Gmail, Drive, meetings) → BRD → HTML prototype → UnifyApps Headless build → collaterals, four approval gates written back to Orbit, an AI PM on the build and collaterals, and one-off commands per asset.",
   "author": {
     "name": "UnifyApps Solutions"

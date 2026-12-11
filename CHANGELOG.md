@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.54.1 · 11 Dec 2026
+- The G2 HTML prototype is always written as `type: "prototype"` (Orbit now labels it "HTML prototype"; it was being
+  saved as `design_system`, so POC Build Loop tagged it "Design system"). Same `gate_pack g2`, `file_kind html`,
+  `doc_role artifact`, name "HTML prototype", id pattern and versioning; the `design_system` fallback is gone. A new
+  version supersedes earlier rows of either type with the same id prefix (pipeline `<poc>__4_design_system__prototype__v`;
+  one-off `SA-…__prototype__…` plus earlier `SA-…__design-system__…` rows named "… HTML prototype"). The prototype's
+  Observability row names its output document "HTML prototype". BRD unchanged (`brd`, g1).
+
 ## 1.54.0 · 10 Dec 2026
 - **The prototype pipeline is now POC Studio's main flow.** `/poc-studio:start <Client> | <Use case> | <POC ID>` (the
   UI's Copy build command) runs it: where the asks are → Gate A, Gate B → **G1 BRD** → Gate C → **G2 HTML prototype**

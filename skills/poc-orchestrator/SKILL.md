@@ -305,7 +305,8 @@ Remove the autopilot flag, then:
 - **Its "publish it as the artifact" and step 27 "Deliver"** are replaced here: save the built prototype as
   `01-prototype/<slug>-prototype.html` and show it in the chat (as a file, or an artifact where the session offers
   one). Then write the skill's "Prototype v<N>" Observability row (`phase plan`, `gate g2`) and **M1 · G2** (the
-  prototype `.html`, `type prototype`; with notification).
+  prototype `.html`: `type prototype`, name "HTML prototype", `gate_pack g2`, superseding any earlier version of
+  either type as orbit-writeback "The G2 prototype row" says; with notification).
 - **G2 · HTML.** Show the prototype, the hero journey to click through, the final-check
   result, the review-loop scores per screen, the Gate C feedback and how it was applied, and any open assumptions (one line each).
   Ask: **Approve the prototype and build it with UnifyApps Headless** / **Request changes**. Changes → the skill's
