@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.55.1 · 13 Dec 2026
+- **Build rule 2 now names the two ways AI is used.** **2a · on screen** (chat, ask action, copilot panel): one
+  published agent for the whole app by default, with instructions, tasks and tools covering every on-screen journey,
+  opened in the Copilot component with the agent id and session id in the URL; more agents only when the use case
+  needs it, with the reason in the plan. **2b · inside an automation**: the Simple Call LLM sub-automation by default;
+  the Invoke AI Agent step (a published agent working in the background, the session id stored on the record) when the
+  app must show the agent's session or the asset takes several tool steps. The plan labels every AI use with its route.
+- Plan review (checklist section 0, top check 0), UnifyApps Headless's check 5 and the AI PM build walk check the two
+  routes.
+
 ## 1.55.0 · 13 Dec 2026
 - **Build rules for UnifyApps Headless.** New `references/build-instructions.md`, sent word for word in every build
   request (full run, `/poc-studio:app`, scoped re-plans) and every `ua-change` fix: (1) no hardcoded data — every

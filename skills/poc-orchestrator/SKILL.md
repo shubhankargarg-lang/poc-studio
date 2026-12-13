@@ -353,9 +353,10 @@ page tasks and ask the person whether to rebuild as text-to-code (finished work 
 **The build request** (so Zen does not ask about these):
 - **Mode:** Zen. **Environment:** `https://orbit.uat.unifyapps.com/`. **App / solution name:** `<Client> — <Use case>`.
 - **Build rules, word for word:** everything between the two lines in `<plugin root>/references/build-instructions.md`
-  (no hardcoded data: every value from objects, KPIs and charts aggregated in the UI; every agent journey on a real
-  agent in the Copilot component with agent id and session id in the URL; general automations, nothing tied to the
-  demo journey). They win over any other line in this request, and go into every scoped re-plan and every
+  (no hardcoded data: every value from objects, KPIs and charts aggregated in the UI; AI by two routes — on screen,
+  one published agent for the app by default in the Copilot component with agent id and session id in the URL; inside
+  automations, the Simple Call LLM sub-automation, or the Invoke AI Agent step when the agent's session must be shown;
+  general automations, nothing tied to the demo journey). They win over any other line in this request, and go into every scoped re-plan and every
   `ua-change` fix request too.
 - **Platform pointers:** from `04-build/platform-pointers.md`, with the use-case type and style.
 - **Build plan:** `<workspace>/01-prototype/brd.md` — the BRD's layout per screen, data layer (objects and fields),
@@ -393,9 +394,10 @@ the whole app with its own tools (`ua:app-verify`, `ua:app-test-author`), indepe
 4. the hero journey end to end as the demo will run; visual acceptance at 1280×800 (no horizontal scroll, nothing
    clipped, ratios as percentages); every BRD feature has a place on screen;
 5. the build rules (`references/build-instructions.md`): change one seeded record and every tile, chart, count and
-   list that depends on it changes; every AI journey opens a real agent in the Copilot component with agent id and
-   session id in the URL, keeps the conversation on reload and answers a reworded question about another record;
-   every automation run on a seeded record outside the demo journey does its job.
+   list that depends on it changes; every on-screen AI journey (2a) opens a real agent in the Copilot component with
+   agent id and session id in the URL, keeps the conversation on reload and answers a reworded question about another
+   record; every automation run on a seeded record outside the demo journey does its job, its AI step (2b) returns a
+   new result for that record, and where it uses Invoke AI Agent the agent's session opens from the record.
 Failures go back as direct changes through `ua-change`, independent fixes in parallel, then re-test; at most 3 fix
 rounds per item. Write `04-build/test-report.md` (one row per page, automation, agent and journey step; still-failing
 items with the reason).

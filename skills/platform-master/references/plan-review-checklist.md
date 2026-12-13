@@ -38,10 +38,18 @@ against all three; a miss is always a finding.
   array, or a KPI / chart with no object and data source behind it. **Fix:** the values come from the named object
   through a data source, and the KPI or chart is aggregated in the UI from the rows it returns; the seed goes into
   the object as records.
-- **Check:** an AI journey (chat, ask, draft, summarise, recommend) with no agent task behind it, an agent with no
-  tasks or tools for what the journey does, a scripted or canned reply, or a custom chat UI. **Fix:** a published
-  `ai-agent` with instructions, tasks and tools for that journey, opened in the Copilot component with the agent id
-  and the session id in the page URL.
+- **Check:** an AI use in the prototype with no route in the plan (2a on screen, 2b Simple Call LLM, 2b Invoke AI
+  Agent). **Fix:** label each one; on-screen chat, ask and copilot journeys are 2a, AI work inside automations is 2b.
+- **Check (2a):** an on-screen journey with no agent task behind it, an agent with no tasks or tools for what the
+  journey does, a scripted or canned reply, a custom chat UI, or more than one agent with no reason given. **Fix:**
+  one published `ai-agent` for the app by default, with instructions, tasks and tools for every on-screen journey,
+  opened in the Copilot component with the agent id and the session id in the page URL; a second agent only with a
+  use-case reason written in the plan.
+- **Check (2b):** an AI step inside an automation that is not the Simple Call LLM sub-automation or the Invoke AI
+  Agent step, fixed output text posing as AI, or Invoke AI Agent where nothing needs the agent's session shown and the
+  task is a single AI call. **Fix:** Simple Call LLM by default, output shape checked before it is stored; Invoke AI
+  Agent only when the app shows the agent's session or the asset needs several tool steps, with the session id stored
+  on the record.
 - **Check:** an automation whose conditions, filters or values name a demo record, person, code, date or amount, or a
   branch that only serves the hero journey. **Fix:** make it work on its trigger record and inputs for any record;
   business thresholds as named inputs or in a settings object.
@@ -645,8 +653,9 @@ test).
 ## 7. Top checks
 
 0. The build rules (section 0): no hardcoded data (objects + data sources, KPIs and charts aggregated in the UI),
-   every AI journey on a real agent in the Copilot component with agent id and session id in the URL, general
-   automations with nothing tied to the demo journey.
+   every AI use labelled 2a or 2b — on screen, one agent by default in the Copilot component with agent id and session
+   id in the URL; in automations, Simple Call LLM, or Invoke AI Agent with the session id on the record when the
+   session is shown — and general automations with nothing tied to the demo journey.
 1. Every partial record write is read-merge-write; no partial `useRawPayload` payload; bulk upserts use `updateFields`.
 2. Every object has a key, a tight `required` list, `oneOf` statuses used exactly by all writers, and custom indexes
    (equality → sort → range, ≤ 5) for every query shape beyond the key.
