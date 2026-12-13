@@ -29,6 +29,25 @@ kept where known: ✅ verified on the platform · 👁 observed, not re-run · �
 
 ---
 
+## 0. POC Studio build rules (every plan, before everything else)
+
+The build request carries the build rules from `<plugin root>/references/build-instructions.md`. Check the plan
+against all three; a miss is always a finding.
+
+- **Check:** a page, tile, chart, count or list with values written into the page code, a bundled JSON or a mock
+  array, or a KPI / chart with no object and data source behind it. **Fix:** the values come from the named object
+  through a data source, and the KPI or chart is aggregated in the UI from the rows it returns; the seed goes into
+  the object as records.
+- **Check:** an AI journey (chat, ask, draft, summarise, recommend) with no agent task behind it, an agent with no
+  tasks or tools for what the journey does, a scripted or canned reply, or a custom chat UI. **Fix:** a published
+  `ai-agent` with instructions, tasks and tools for that journey, opened in the Copilot component with the agent id
+  and the session id in the page URL.
+- **Check:** an automation whose conditions, filters or values name a demo record, person, code, date or amount, or a
+  branch that only serves the hero journey. **Fix:** make it work on its trigger record and inputs for any record;
+  business thresholds as named inputs or in a settings object.
+
+---
+
 ## 1. Data objects and seed data
 
 ### Schema
@@ -625,6 +644,9 @@ test).
 
 ## 7. Top checks
 
+0. The build rules (section 0): no hardcoded data (objects + data sources, KPIs and charts aggregated in the UI),
+   every AI journey on a real agent in the Copilot component with agent id and session id in the URL, general
+   automations with nothing tied to the demo journey.
 1. Every partial record write is read-merge-write; no partial `useRawPayload` payload; bulk upserts use `updateFields`.
 2. Every object has a key, a tight `required` list, `oneOf` statuses used exactly by all writers, and custom indexes
    (equality → sort → range, ≤ 5) for every query shape beyond the key.

@@ -170,4 +170,5 @@ skills/orbit-writeback/            Orbit · POC Studio write-back at each gate, 
 skills/asset-run/                  one asset end to end: prerequisites, stage, check, one-off Orbit row, approval
 lessons/lessons.md                 the AI PM's seed lessons
 references/anti-slop.md            the shared writing rules
+references/build-instructions.md    the build rules sent to UnifyApps Headless with every build and fix
 ```

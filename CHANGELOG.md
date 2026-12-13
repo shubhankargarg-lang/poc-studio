@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.55.0 · 13 Dec 2026
+- **Build rules for UnifyApps Headless.** New `references/build-instructions.md`, sent word for word in every build
+  request (full run, `/poc-studio:app`, scoped re-plans) and every `ua-change` fix: (1) no hardcoded data — every
+  value comes from data objects through data sources, and KPIs, counts and charts are aggregated in the UI from those
+  records; the prototype's numbers are the values the seeded objects must produce, never literals; (2) every agent
+  journey runs on a real published AI agent with instructions, tasks and tools, opened in the Copilot component with
+  the agent id and session id in the URL — no scripted or canned journeys; (3) automations are general, with nothing
+  tied to the demo journey unless the person asks. Only the person can make an exception, for the item they name.
+- Enforced at three points: platform-master's plan review (new checklist section 0 and top check 0), UnifyApps
+  Headless's own tests (new check 5: change a record, reload and reword the agent journey, run automations on a
+  non-demo record), and the AI PM build walk (new "Build rules" judge item, blocking).
+
 ## 1.54.2 · 11 Dec 2026
 - **Session logs no longer ask "Make … public?".** Each Observability row's session log is now uploaded with a
   signed-in link through `orbit agent-builder upload_file` (new `orbit-writeback/scripts/upload_log.py`), the route

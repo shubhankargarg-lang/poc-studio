@@ -352,15 +352,22 @@ page tasks and ask the person whether to rebuild as text-to-code (finished work 
 
 **The build request** (so Zen does not ask about these):
 - **Mode:** Zen. **Environment:** `https://orbit.uat.unifyapps.com/`. **App / solution name:** `<Client> — <Use case>`.
+- **Build rules, word for word:** everything between the two lines in `<plugin root>/references/build-instructions.md`
+  (no hardcoded data: every value from objects, KPIs and charts aggregated in the UI; every agent journey on a real
+  agent in the Copilot component with agent id and session id in the URL; general automations, nothing tied to the
+  demo journey). They win over any other line in this request, and go into every scoped re-plan and every
+  `ua-change` fix request too.
 - **Platform pointers:** from `04-build/platform-pointers.md`, with the use-case type and style.
 - **Build plan:** `<workspace>/01-prototype/brd.md` — the BRD's layout per screen, data layer (objects and fields),
   automations, connectors and agents. L1 scope only.
 - **The prototype is the visual and behavioural source of truth:** `<workspace>/01-prototype/<slug>-prototype.html`.
   Build every screen, drawer, modal, tab, state and interaction it shows, in its layout, with its components, the
   client's Orbit ES theme (colours, logo, type) and its navigation. Reproduce it pixel for pixel; never invent a
-  component it does not have.
+  component it does not have. Its numbers and texts are the values the seeded objects must produce, never literals
+  to copy into the code (build rule 1); its AI conversations are examples of what the real agent should do, never a
+  script (build rule 2).
 - **Seed data:** `<workspace>/01-prototype/data-pack.json` — the same cast, the same "today", the same numbers on
-  every page. Images: the local files the prototype uses (`01-prototype/build/`), attached through the app's own file
+  every page, loaded as records into the data objects (never into page code). Images: the local files the prototype uses (`01-prototype/build/`), attached through the app's own file
   fields.
 - **Builder terms, word for word:** "Build the app and every page as a text-to-code app: task kinds `code-app` and
   `code-publish`, owned by `code-app-agent` with `code-builder` tools. Never use task kinds `app`, `page-layout`,
@@ -384,7 +391,11 @@ the whole app with its own tools (`ua:app-verify`, `ua:app-test-author`), indepe
 2. every automation by its real trigger, with the records and statuses it should change;
 3. every agent with the BRD's example prompts, opened from its one entry point, in its drawer;
 4. the hero journey end to end as the demo will run; visual acceptance at 1280×800 (no horizontal scroll, nothing
-   clipped, ratios as percentages); every BRD feature has a place on screen.
+   clipped, ratios as percentages); every BRD feature has a place on screen;
+5. the build rules (`references/build-instructions.md`): change one seeded record and every tile, chart, count and
+   list that depends on it changes; every AI journey opens a real agent in the Copilot component with agent id and
+   session id in the URL, keeps the conversation on reload and answers a reworded question about another record;
+   every automation run on a seeded record outside the demo journey does its job.
 Failures go back as direct changes through `ua-change`, independent fixes in parallel, then re-test; at most 3 fix
 rounds per item. Write `04-build/test-report.md` (one row per page, automation, agent and journey step; still-failing
 items with the reason).
@@ -426,7 +437,8 @@ Every change asked once the app exists (at G3, during collaterals, or after the 
    the changed screens before and after. AskUserQuestion: **Approve the prototype change and update the app** /
    **Change it again** / **Drop this change** (restore `_previous/v<N>`). On approval: big → fix lines limited to
    those pages through `ua-change`; very big → a scoped `/ua:plan` on the existing solution, limited to the affected
-   pages and objects, with the Zen planning window, platform-master plan review and builder check as above.
+   pages and objects, with the Zen planning window, platform-master plan review and builder check as above. Every fix
+   request and scoped plan carries the build rules (`references/build-instructions.md`).
 5. Re-test what was touched (same rules, at most 3 fix rounds), rows added to `test-report.md`, the AI PM walk again,
    publish, update `build-summary.md` (a "Changes" section: CR-<n>, tier, pages), write **M5** (a new app version,
    closing the iteration; an updated prototype first gets its own version as orbit-writeback M5 "Prototype updated for
@@ -473,6 +485,8 @@ Every change asked once the app exists (at G3, during collaterals, or after the 
   records.
 - **A model runs out of credits or quota:** stop that step only, list the models that work, the person chooses,
   UnifyApps Headless switches, re-run that step. A plain rate limit is retried twice first.
+- **Build rules** (`<plugin root>/references/build-instructions.md`) go to UnifyApps Headless with every build, re-plan
+  and fix request; only the person can make an exception, for the item they name.
 - **Quality rules** (`<plugin root>/references/anti-slop.md`) win over any "make it impressive" instruction; name the
   file in every stage call.
 - **Internal records stay internal:** nothing from `state.json`, `context-log.md` or `reviews/` goes into a client file.

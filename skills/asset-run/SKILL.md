@@ -172,7 +172,9 @@ upload): a one-off writes only its own row, in § 5.
   walk**; publish.
   - **The build request** is § 2's, with the BRD collected as the build plan and, when collected, the prototype HTML as
     the visual and behavioural source of truth and `01-prototype/data-pack.json` as the seed data. Without a
-    prototype, leave those items out and tell UnifyApps Headless to use its default look.
+    prototype, leave those items out and tell UnifyApps Headless to use its default look. The **build rules**
+    (`<skill-base-dir>/../../references/build-instructions.md`, word for word) are always in the request, with or
+    without a prototype, and in every later `ua-change` fix.
   - **Solution:** the first run of this command for this client and use case creates a **new** solution
     `<Client> — <Use case>` and records its id in the run entry (`solution`). A later run, or a change request, reuses
     it and makes changes through `ua-change` — never a second solution.

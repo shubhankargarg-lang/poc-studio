@@ -323,6 +323,11 @@ first pass; this is the independent one. The app is opened from `app.preview_url
   outcome-named buttons, exact refusal wording, no jargon, sentence case.
 - **Reverse trace.** Anything visible that no L1 feature asked for (extra tab, extra page, extra chart) is a finding:
   remove it.
+- **Build rules** (`<plugin root>/references/build-instructions.md`), judged from the walk, never from the code:
+  an AI journey that opens anything other than the Copilot component, or whose URL has no agent id and session id,
+  or loses the conversation on reload; an AI reply that is the same canned text for a reworded question; a KPI tile,
+  count or chart that does not match the rows its page lists; and `test-report.md` with no build-rule rows (check 5).
+  Each is a blocking finding, sent as a fix line that names the rule.
 - **Test-report honesty.** Anything `test-report.md` marks pass that the walk shows broken is a blocking R9 finding.
 
 **Fix route:** findings go to UnifyApps Headless in the same session as numbered fix lines, as direct changes through
