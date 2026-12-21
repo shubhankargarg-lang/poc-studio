@@ -7,7 +7,7 @@
   // a real file-type badge (document with folded corner and a coloured type label), used everywhere a file is shown
   A.fileBadge = function (name, h) {
     h = h || 36; var ext = ((name || "").match(/\.(\w+)$/) || [, "file"])[1].toLowerCase();
-    var col = { pdf: "#D92D20", xlsx: "#079455", xls: "#079455", csv: "#079455", docx: "#1570EF", doc: "#1570EF", pptx: "#E04F16", png: "#7A5AF8", jpg: "#7A5AF8" }[ext] || "#667085";
+    var col = { pdf: "#C7413A", xlsx: "#1C8A5E", xls: "#1C8A5E", csv: "#1C8A5E", docx: "#3A6FB0", doc: "#3A6FB0", pptx: "#C25A2C", png: "#8A6E3B", jpg: "#8A6E3B" }[ext] || "#6A6984";
     var lab = ext.toUpperCase().slice(0, 4), w = Math.round(h * 0.8);
     return '<span class="ux-fbadge" style="width:' + w + 'px;height:' + h + 'px"><svg viewBox="0 0 32 40" width="' + w + '" height="' + h + '" aria-hidden="true">' +
       '<path d="M4 1.5h16.5L30.5 11.5V36a2.5 2.5 0 0 1-2.5 2.5H4A2.5 2.5 0 0 1 1.5 36V4A2.5 2.5 0 0 1 4 1.5z" fill="#fff" stroke="#D0D5DD" stroke-width="1.5"/>' +

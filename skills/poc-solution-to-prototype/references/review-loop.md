@@ -17,6 +17,10 @@ A separate agent (never the builder) receives: the screenshots of every screen a
 
 For every score below 4 it names the fix. The builder fixes, re-shoots, and the critic re-scores. Stop when every screen is 4 or more on every dimension.
 
+**Each round starts with a verdict on how much to change** (adapted from unslop, CC BY 4.0): *heavy* — many problems across craft, copy and scoping, so rework the screen; *light* — mostly right with a few signs left, so fix only what the critique found and keep the layout, palette and sections; *none* — say so and suggest at most two or three exact refinements. Never change a screen that already works just to make it different.
+
+**Template test, every round:** swap the client's name for another client's. If a screen would still fit, the copy, data and the one signature detail are not specific enough yet — name the fix under Content and domain depth.
+
 ## 2. Rehearsal
 
 Click the whole talk track as the presenter would, at 1440 and 1280, from a cold start and again after Reset to start. Log every pause, dead click, stale number, wrapped label and empty state. Then click the **first page of every list** (not just the heroes) and the record behind each row. Fix all.

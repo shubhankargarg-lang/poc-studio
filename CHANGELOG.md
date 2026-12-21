@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.56.0 · 21 Dec 2026
+- **`poc-solution-to-prototype` 1.7.0 → 1.11.1: every prototype ships with the headless-design craft layer**
+  (the LGI final-demo bar). Details in the skill's own `CHANGELOG.md`; in short:
+  - New step 18a picks the archetype (14 in `references/headless/archetypes/`) and colour style, recorded in the BRD.
+  - Look: Figtree + Azeret Mono Light (ids only), weights 400/500, no serif or italics, Lucide icons, tinted
+    neutrals, inset shell, cards separated by tone with no outline (`"surface": "hairline"` keeps the old ring).
+  - Copy and status rules adapted from unslop (CC BY 4.0): page titles name the page, red only for real risk,
+    quiet normal states and counts, stat cards are numbers only, one type scale.
+  - Assistant is a right-edge tab "Ask <Client> Assist ⌘J" that opens as an overlay.
+  - New checks: `CraftCheck.run()` in the page (0 fails) and `node scripts/headless_audit.mjs build/app` (0 errors);
+    each review round opens with a heavy / light / none verdict and runs the template test.
+- **G2 and `/poc-studio:html`** now report the CraftCheck and headless-audit results (and the archetype) alongside
+  the final check and review-loop scores.
+
 ## 1.55.1 · 13 Dec 2026
 - **Build rule 2 now names the two ways AI is used.** **2a · on screen** (chat, ask action, copilot panel): one
   published agent for the whole app by default, with instructions, tasks and tools covering every on-screen journey,

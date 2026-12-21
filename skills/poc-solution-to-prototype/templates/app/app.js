@@ -73,6 +73,7 @@
     cover.hidden = true; cover.innerHTML = ""; shell.hidden = false; ask.style.display = App.askOpen ? "none" : "";
     renderRail(s);
     var fn = App.screens[App.route.page] || App.screens.home;
+    document.documentElement.toggleAttribute("data-home", !App.screens[App.route.page] || App.route.page === "home");   // a greeting title is allowed on the agent home only (craft.md §10)
     var main = document.getElementById("main"), y = main.scrollTop;
     main.innerHTML = '<div class="ux-page' + (App.fullHeight ? " ux-fill" : "") + '">' + fn(s, App.route.id) + "</div>";
     main.scrollTop = y;
@@ -158,7 +159,7 @@
   App.insight = function (title, text, actions, agent) {
     return '<div class="es-tcard" style="background:var(--bg-ai)"><div class="ux-bd ux-col" style="gap:8px">' +
       '<div class="ux-row"><span class="es-tag es-tag--ai">' + ic("auto_awesome", "sm") + esc(agent || "Agents") + "</span></div>" +
-      '<div class="ux-strong" style="font:500 17px/24px var(--font-serif)">' + title + "</div>" +
+      '<div class="ux-strong" style="font:500 15px/22px var(--font-sans)">' + title + "</div>" +
       '<div class="ux-sub" style="color:var(--text-secondary);font-size:13px;line-height:20px">' + text + "</div>" + (actions ? '<div class="ux-row">' + actions + "</div>" : "") + "</div></div>";
   };
   App.bars = function (items, o) {
@@ -168,7 +169,7 @@
         '<span class="ux-clip">' + esc(x.label) + '</span><span class="es-xbar"><i class="' + (x.tone || "") + '" style="width:' + Math.max(4, x.value / mx * 100) + '%"></i></span><span>' + esc(x.show || x.value) + "</span></div>"; }).join("") + "</div>";
   };
   App.tag = function (t) {
-    var map = { "Needs you": "error", "At risk": "error", "Hold": "error", "Breach": "error", "Watch": "", "Waiting on customer": "neutral", "Agent working": "ai", "All checks passed": "", "Handover due": "", "On track": "neutral", "Released": "neutral", "Done": "neutral", "Approved": "neutral", "Sent back": "neutral", "Rejected": "neutral" };
+    var map = { "Needs you": "neutral", "At risk": "error", "Hold": "error", "Breach": "error", "Watch": "warning", "Waiting on customer": "neutral", "Agent working": "ai", "All checks passed": "", "Handover due": "", "On track": "neutral", "Released": "neutral", "Done": "neutral", "Approved": "neutral", "Sent back": "neutral", "Rejected": "neutral" };
     var k = map[t]; return '<span class="es-tag' + (k ? " es-tag--" + k : "") + '">' + (k === "ai" ? ic("auto_awesome", "sm") : "") + esc(t) + "</span>";
   };
   App.src = function (t, i) { return '<span class="ux-src">' + ic(i || "description", "xs") + esc(t) + "</span>"; };
@@ -194,7 +195,7 @@
       (cfg.filters || []).map(function (fl, i) { return '<button class="es-btn es-btn--toolbar' + (st.f[i] ? " is-active" : "") + '" onclick="App.tableMenu(event,' + k + "," + i + ')">' + esc(st.f[i] ? fl.label + ": " + st.f[i] : fl.label) + ic("expand_more", "xs") + "</button>"; }).join("") +
       (cfg.sorts ? '<button class="es-btn es-btn--toolbar" onclick="App.tableSort(event,' + k + ')">' + ic("swap_vert", "sm") + "Sorted by " + esc(cfg.sorts[st.sort].label.toLowerCase()) + "</button>" : "") +
       (Object.keys(st.f).some(function (x) { return st.f[x]; }) || st.q || (cfg.clear && cfg.clear.on) ? '<button class="es-btn es-btn--toolbar" onclick="App.tableClear(' + k + ')">' + ic("close", "sm") + "Clear" + (cfg.clear && cfg.clear.on ? " · " + esc(cfg.clear.label) : "") + "</button>" : "") +
-      '</div><label class="es-field" style="width:240px;flex:none">' + ic("search", "sm") + '<input id="q-' + cfg.key + '" placeholder="' + esc(cfg.placeholder || "Search name or ID") + '" value="' + esc(st.q) + '" oninput="App.tableSearch(' + k + ',this.value)"></label></div>';
+      '</div><label class="es-field" style="width:240px;flex:none">' + ic("search", "sm") + '<input id="q-' + cfg.key + '" placeholder="' + esc(cfg.placeholder || "Search") + '" value="' + esc(st.q) + '" oninput="App.tableSearch(' + k + ',this.value)"></label></div>';
     var th = "<thead><tr>" + cfg.cols.map(function (c) { return "<th" + (c.right ? ' style="text-align:right"' : "") + (c.w ? ' width="' + c.w + '"' : "") + ">" + esc(c.label) + "</th>"; }).join("") + '<th width="40"></th></tr></thead>';
     var tb = "<tbody>" + (view.length ? view.map(function (r) {
       return '<tr class="' + (cfg.pick && cfg.pick(r) ? "is-pick" : "") + '" style="cursor:pointer" onclick="' + cfg.onRow(r) + '">' + cfg.cols.map(function (c) {
@@ -353,7 +354,12 @@
 
   // ---------------------------------------------------------------- assistant (CopilotPane)
   App.askLog = [];
-  document.getElementById("askBtn").onclick = function () { App.askOpen = true; render(); };
+  var askB = document.getElementById("askBtn");
+  askB.onclick = function () { App.askOpen = true; render(); };
+  // The assistant tab sits on the right edge (LGI final demo): "Ask <product> Assist  ⌘J"
+  var askName = (D.meta && (D.meta.assistant || (D.meta.client && D.meta.client !== "Client name" ? D.meta.client + " Assist" : ""))) || "the assistant";
+  askB.querySelector(".ux-ask__t").textContent = "Ask " + askName; askB.setAttribute("aria-label", "Ask " + askName);
+  document.addEventListener("keydown", function (e) { if ((e.metaKey || e.ctrlKey) && (e.key === "j" || e.key === "J")) { e.preventDefault(); App.askOpen = !App.askOpen; render(); } });
   App.askHTML = function () {
     var starters = App.askStarters ? App.askStarters() : [];
     var log = App.askLog.map(function (m) { return m.me ? '<div class="es-umsg" style="align-self:flex-end"><div>' + esc(m.text) + "</div></div>" : '<div class="es-amsg"><div class="es-amsg__body">' + m.html + "</div></div>"; }).join("");

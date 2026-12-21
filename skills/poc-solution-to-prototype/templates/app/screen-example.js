@@ -12,7 +12,7 @@
         cols: [{ label: "Record", html: function (r) { var o = (s.orgs || []).filter(function (x) { return x.id === r.org; })[0]; return '<div class="ux-row">' + (o ? A.logo(o, 28) : "") + A.cell(esc(r.name), '<span class="ux-mono">' + r.id + "</span> · " + esc(r.city)) + "</div>"; } },
                { label: "Owner", html: function (r) { var p = A.personById(r.owner); return '<div class="ux-row">' + A.avatar(p, 24) + esc(p.name) + "</div>"; } }, { label: "Why", html: function (r) { return A.cell(esc(r.why), ""); } }, { label: "Status", html: function (r) { return A.tag(r.status); } }] });
   };
-  A.screens.queue = A.screens.home;
+  A.screens.queue = function (s) { return A.screens.home(s).replace(/<h1[^>]*>[^<]*<\/h1>/, '<h1 class="ux-row">Work queue</h1>'); };   // work screens get a page title, not a greeting
   A.screens["queue-rec"] = function (s, id) {
     var r = s.queue.filter(function (x) { return x.id === id; })[0];
     return '<div class="ux-row" style="gap:16px">' + A.thing(r, 96, 72) + '<div class="ux-grow">' + A.title(esc(r.name) + " " + A.tag(r.status), '<button class="es-btn es-btn--outline">Send back</button><button class="es-btn es-btn--primary" onclick="App.decision({title:\'Approve ' + r.id + '\',terms:\'<span>Terms strip</span>\',numbers:[[\'Number\',\'Value\',\'Limit\',\'ok\']],conditions:[\'A condition\'],button:\'Approve\',onOk:function(){App.toast(\'Approved\')}})">Approve</button>', ["Work queue", "App.go('queue')"]) + "</div></div>" +

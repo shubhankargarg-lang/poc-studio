@@ -2,6 +2,8 @@
 
 Everything needed is inside this skill. No artifact access is required.
 
+**Since 1.8.0 every build ships with the craft layer** (`assets/craft/`, rules in `references/craft.md`): Figtree + Azeret Mono Light, headless-design craft, Lucide icons and `CraftCheck`. `theme.py` adds it; the Orbit components below keep their classes and behaviour, only the look changes. Where this file and `craft.md` disagree on looks, `craft.md` wins.
+
 ## The base (bundled)
 
 `assets/orbit-base/` = **Maison Aurelle · Orbit ES**: the UnifyApps Orbit Enterprise Search design system (measured off the live product) in the Maison Aurelle language. 97 components + Cover.
@@ -11,7 +13,7 @@ Everything needed is inside this skill. No artifact access is required.
 | `README.md` | The system: groups, rules, how to build with it. Read first. |
 | `AI-Slop.md` | What AI slop is and the rules that keep it out (≤6 text sizes per screen, one tag family, one primary, AI colour only for AI, no borders/stripes/gradients, Material Symbols only, client words). Read before building. |
 | `AI-Identity.md` | The AI mark, attribution tags, confidence words, review-before-send, change log, voice. Read before putting AI on a screen. |
-| `Fonts.md` | Geist (UI), Spectral (names/voice/titles), JetBrains Mono (labels), Material Symbols Outlined 300 (icons). |
+| `Fonts.md` | The original Orbit fonts (Geist, Spectral, JetBrains Mono, Material Symbols). **Replaced since 1.8.0** by Figtree (text), Azeret Mono Light (ids) and Lucide icons from `assets/craft/`. |
 | `tokens.json` | All tokens: 364 colours (light + dark), type, spacing, radius, shadow, motion. |
 | `components/bundle.css`, `bundle.js` | All component CSS and behaviour (`AurelleOrbit.init()`, `slopCheck`, cinematic motion). |
 | `components/catalog.md` | Anatomy, states, usage, tokens for every component, one section each. |
@@ -41,7 +43,8 @@ python3 scripts/fetch_logo.py --url https://upload.wikimedia.org/.../Client_logo
 Write `build/client.json`:
 ```json
 { "name": "Client", "primary": "#hex", "neutral": "#hex (optional)", "ai": "champagne | brand | #hex",
-  "sidebar": "light | dark", "logo": "build/logo/logo.svg" }
+  "sidebar": "light | dark", "logo": "build/logo/logo.svg",
+  "archetype": "harbor | northside | relay | … (references/craft.md §1)", "surface": "tone (default) | hairline" }
 ```
 - `primary`: sample the real brand colour from the site or logo; say if unverified.
 - `ai`: keep `champagne` unless it clashes; `brand` derives an AI colour from the brand hue (McCain used a deepened brand gold). AI colour appears only where AI acted.
@@ -50,14 +53,15 @@ Write `build/client.json`:
 ```
 python3 scripts/theme.py --client build/client.json --out build/ds
 ```
-Writes `tokens.css` (light + dark), `fonts.css`, fonts, `bundle.css/js`, the logo, `theme.json` and `audit.md`. Exit code 1 = a contrast pair fails 4.5:1 — fix before going on.
+Writes `tokens.css` (light + dark, with the craft neutrals and inks), `fonts.css` (Figtree + Azeret Mono), fonts, `bundle.css/js` (Orbit + `craft.css`, `icons.js`, `craft-check.js`), the logo, `theme.json` and `audit.md`. Exit code 1 = a contrast pair fails 4.5:1 — fix before going on.
 
 Rules the script applies (and you must keep when editing by hand):
 - Navy brand family → client hue, lightness kept. Greys → client neutral (very low chroma).
 - Status colours (error, warning, success, info) untouched.
 - Primary button = the exact brand colour with white or ink text, whichever passes 4.5:1. If the brand is light (yellow), solid brand fills become ink and the brand never appears as text.
 - Colour budget per screen: brand on the one primary button, the selected nav item and the logo; status colours only for status; AI colour only for AI.
-- Components, sizes, type scale, motion and AI rules never change.
+- Components and behaviour never change; their look follows `references/craft.md`.
+- Craft layer: neutrals and the three inks are tinted from the client (neutral hue if given, else brand hue) at low chroma, so the canvas reads as a cool or warm mist, never cream; the rail carries the brand and its selected item is a white wash on a dark rail or a white chip on a light one, never an accent fill; `--ai-mark` is the muted circle behind the AI logo.
 
 **Show the person** the theme (a screenshot of a sample screen in light) and get a yes on primary, sidebar and AI colour before building screens.
 
@@ -84,7 +88,9 @@ One self-contained HTML file (fonts, logo, Leaflet and region shapes inlined; on
 ## Step 4 — check
 
 - Render every screen (Playwright if available, else the artifact preview), light theme, 1280 × 800: no console errors, no horizontal scroll.
-- Run `AurelleOrbit.slopCheck(document.body)` in the page on each screen: 0 fails.
+- Run `AurelleOrbit.slopCheck(document.body)` and `CraftCheck.run()` in the page on each screen: 0 fails, and no `[craft]` icon warnings in the console.
+- Run the headless source audit on the app folder: `node scripts/headless_audit.mjs build/app` — 0 errors; fix or justify each warning.
+- Put each screenshot next to `references/screens/lgi-final-*.jpg`: at least as calm, aligned and specific.
 - Then the full `references/final-check.md` by a separate agent.
 
 
@@ -96,7 +102,7 @@ One self-contained HTML file (fonts, logo, Leaflet and region shapes inlined; on
 | Desk / list page title | PageHeader platform (`es-ph es-ph--platform`) + `es-count` | 24/32 title, count, one-line description |
 | Any table of records | **StandardTable**: `es-tcard` + `es-tcard__hd` (tile, h4 + count, p) → toolbar row (`es-seg` tabs, `es-btn--toolbar` filters with counts, Sort) + `es-field` search on the right → `es-table es-table--platform` (`.name` key column, sticky row action) → `es-tfoot` with `es-pager` | Search, filter, sort and paging all work; no horizontal scroll at 1440 px |
 | Ranked "needs you" list | RecordRow (`es-xrows` / `es-xrow`: avatar · main · tag · fig) | Exactly four cells; short figure (≤ 12 chars) in the fig cell |
-| Metrics | StatCard (`es-xstats` / `es-xstat`) | label · value · change pill (good/bad) |
+| Metrics | StatCard (`es-xstats` / `es-xstat`) — rendered as ONE strip with hairlines by the craft layer | micro-caps label · value · one sub-line with a plain coloured delta |
 | Record / case header | ProfileHeader (`es-av--hero`, `h2.es-xph`, tag, `es-cap`, actions) + `es-xfacts` | Four facts; actions on the same row |
 | Stages of one object | Stepper (`es-xstep`) | Caption only on the current step when space is tight |
 | Agent recommendation | SuggestionCard (`es-xsug`) | Eyebrow, headline, ≤ 3 reasons, source line, primary + secondary button |

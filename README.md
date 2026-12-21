@@ -101,7 +101,7 @@ before anything is read in full). Then:
 |---|---|---|---|---|---|
 | 0 | Setup: connectors, UnifyApps Headless, collateral tools in the background, POC ID check, video route, Observability | `poc-orchestrator` | where the asks are | `state.json`, `context-log.md` | POC set running |
 | 1a | The asks read in full, the problem, the solutions, the hero journey, data and behaviour, the BRD | `poc-solution-to-prototype` (Phases 0–6) | intake round, **Gate A**, **Gate B**, then **G1 BRD** | `01-prototype/` raw-asks, glossary, decision log, `brd.md`, the BRD `.docx` | BRD under **Understand** (G1) + the sources as Inputs |
-| 1b | The client's Orbit ES theme, the hero journey, the rest of the screens, scored review rounds, an independent final check | `poc-solution-to-prototype` (Phase 7) | theme, **Gate C**, then **G2 HTML** | `01-prototype/<slug>-prototype.html` | "Prototype · HTML prototype" under **Plan** (G2) |
+| 1b | The client's Orbit ES theme with the headless-design craft layer (archetype, Figtree, CraftCheck), the hero journey, the rest of the screens, scored review rounds, an independent final check | `poc-solution-to-prototype` (Phase 7) | theme, **Gate C**, then **G2 HTML** | `01-prototype/<slug>-prototype.html` | "Prototype · HTML prototype" under **Plan** (G2) |
 | 2 | Build in UnifyApps Headless on Orbit UAT: platform-master pointers, Zen plan (reviewed by platform-master), parallel text-to-code build, its own tests, the AI PM's browser walk, publish | `/ua:setup`, `platform-master`, `/ua:plan` (Zen), `ai-pm` | Zen's questions and plan, every `CONFIRM_REQUIRED`, then **G3 Build** | the app, `04-build/build-summary.md`, `test-report.md` | the app under **Build** (G3) |
 | 3 | Demo script, demo video, deck (UnifyApps template, technical blueprint from the build), reviewed by the AI PM | `poc-collateral-studio`, `ai-pm` | **G4 Collaterals** | `05-collaterals/<slug>-collateral/out/` | script and deck under **Deliver** (G4), the video on the shared drive; POC demo-ready |
 
@@ -162,7 +162,7 @@ agents/ai-pm.md                    the AI PM, run as an independent subagent
 hooks/                             route stage questions to the AI PM, nudge the POC owner in Slack, log skill runs
 scripts/release.sh                 bump the version everywhere, commit, push
 skills/poc-orchestrator/           the pipeline: setup, the four gates, the build request, changes after the build
-skills/poc-solution-to-prototype/  asks → problem → solution → BRD → HTML prototype on the client's Orbit ES theme
+skills/poc-solution-to-prototype/  asks → problem → solution → BRD → HTML prototype on the client's Orbit ES theme + craft layer (v1.11.1)
 skills/platform-master/            UnifyApps platform expert for the build: pointers, Zen question and plan review, browser fallback
 skills/poc-collateral-studio/      demo script, video, deck (+ assets/UnifyApps_template.pptx); tools: poc-collateral-setup
 skills/ai-pm/                      the AI PM: build walk, collaterals review, change clarity and triage, lessons

@@ -28,6 +28,8 @@ import argparse, json, math, os, re, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.join(HERE, "..", "assets", "orbit-base")
+CRAFT = os.path.join(HERE, "..", "assets", "craft")
+CRAFT_KEEP_ORBIT_FONTS = False
 
 # ---------- colour maths (sRGB <-> OKLCH) ----------
 def hex2rgb(h):
@@ -192,6 +194,35 @@ def main():
             lt[k] = selfg
         lt["logo-ink"] = "#ffffff"
 
+    # ---------- craft layer (since 1.8.0): headless-design neutrals, inks and rail ----------
+    # Neutrals and inks are tinted from the client (neutral hue if given, else brand hue), as LGI's were from
+    # Liberty Blue. Three inks only. The rail carries the brand; its selected item is a wash, never an accent fill.
+    tH = cfg["neutral_hue"] if cfg["neutral_hue"] is not None else pH
+    def tint(L, C): return rgb2hex(fit(L, C, tH))
+    lt.update({
+        "text-primary": tint(0.225, 0.028), "text-secondary": tint(0.435, 0.026), "text-tertiary": tint(0.545, 0.022),
+        "text-quaternary": tint(0.645, 0.018), "text-placeholder": tint(0.63, 0.018),
+        "bg-primary": "#ffffff", "bg-primary_hover": tint(0.978, 0.004), "bg-workspace": tint(0.958, 0.005),
+        "bg-secondary": tint(0.97, 0.004), "bg-tertiary": tint(0.938, 0.007), "bg-quaternary": tint(0.905, 0.009),
+        "border-primary": tint(0.83, 0.010), "border-secondary": tint(0.905, 0.007), "border-tertiary": tint(0.94, 0.005),
+        "avatar-bg": tint(0.915, 0.012), "avatar-fg": tint(0.40, 0.03),
+    })
+    lt["ai-dot"] = lt.get("icon-ai", lt.get("text-ai", "#C99A1E"))
+    aH = cfg["ai_hue"] if cfg["ai_hue"] is not None else rgb2oklch(hex2rgb(lt["ai-dot"])[0])[2]
+    lt["ai-mark"] = rgb2hex(fit(0.935, 0.055, aH))      # the AI logo's muted circle (LGI: #F5E9B8)
+    lt["bg-ai"] = lt["bg-secondary"]
+    if client.get("sidebar") == "dark":
+        lt["rail-sel"] = "#ffffff1f"
+        for k in ("bg-navigation-selected", "secondary-nav-main-selected-bg"): lt[k] = "#ffffff1f"
+        for k in ("text-navigation-selected", "navbar-main-selected-text", "navbar-main-selected-icon",
+                  "secondary-nav-main-selected-text", "secondary-nav-main-selected-icon"): lt[k] = "#ffffff"
+    else:
+        lt["bg-navigation"] = tint(0.925, 0.012)
+        lt["rail-sel"] = "#ffffff"
+        for k in ("bg-navigation-selected", "secondary-nav-main-selected-bg"): lt[k] = "#ffffff"
+        for k in ("text-navigation-selected", "navbar-main-selected-text", "navbar-main-selected-icon",
+                  "secondary-nav-main-selected-text", "secondary-nav-main-selected-icon"): lt[k] = lt["text-primary"]
+
     # ---------- audit ----------
     pairs = [("text-primary", "bg-primary"), ("text-primary", "bg-workspace"),
              ("text-secondary", "bg-primary"), ("text-tertiary", "bg-primary"),
@@ -234,12 +265,27 @@ def main():
 
     faces = ""
     for f in tokens["type"]["fonts"]:
+        if not CRAFT_KEEP_ORBIT_FONTS: continue   # Orbit's Geist/Spectral/JetBrains/Material are replaced by the craft pair
         shutil.copy(os.path.join(BASE, f["file"]), os.path.join(out, f["file"]))
         faces += (f"@font-face{{font-family:'{f['family']}';src:url('{f['file']}') format('woff2');"
                   f"font-weight:{f['weight']};font-style:{f['style']};font-display:swap}}\n")
+    # craft fonts (since 1.8.0): Figtree for text, Azeret Mono Light for ids — the LGI final-demo pair
+    for fam, fn, w in (("Figtree", "Figtree-Variable.woff2", "300 800"), ("Figtree", "Figtree-Variable-ext.woff2", "300 800"),
+                       ("Azeret Mono", "AzeretMono-300.woff2", "300"), ("Azeret Mono", "AzeretMono-400.woff2", "400")):
+        shutil.copy(os.path.join(CRAFT, "fonts", fn), os.path.join(out, "fonts", fn))
+        faces += f"@font-face{{font-family:'{fam}';src:url('fonts/{fn}') format('woff2');font-weight:{w};font-style:normal;font-display:swap}}\n"
     open(os.path.join(out, "fonts.css"), "w").write(faces)
-    shutil.copy(os.path.join(BASE, "components", "bundle.css"), os.path.join(out, "bundle.css"))
-    shutil.copy(os.path.join(BASE, "components", "bundle.js"), os.path.join(out, "bundle.js"))
+    # bundle = Orbit components + craft layer; Material Symbols replaced by Lucide line icons
+    bcss = open(os.path.join(BASE, "components", "bundle.css")).read()
+    bcss = re.sub(r"@import url\('https://fonts\.googleapis\.com/css2\?family=Material\+Symbols[^)]*\);", "", bcss)
+    open(os.path.join(out, "bundle.css"), "w").write(bcss + "\n" + open(os.path.join(CRAFT, "craft.css")).read())
+    open(os.path.join(out, "bundle.js"), "w").write(open(os.path.join(BASE, "components", "bundle.js")).read()
+                                                    + "\n" + open(os.path.join(CRAFT, "icons.js")).read()
+                                                    + "\n" + open(os.path.join(CRAFT, "craft-check.js")).read()
+                                                    + "\n" + open(os.path.join(CRAFT, "assist-tab.js")).read()
+                                                    + "\n" + open(os.path.join(CRAFT, "unslop.js")).read()
+                                                    + "\n" + "(function(){var h=document.documentElement;h.dataset.surface=%s;h.dataset.archetype=%s;h.dataset.client=%s;})();"
+                                                    % (json.dumps(client.get("surface", "tone")), json.dumps(client.get("archetype", "")), json.dumps(client.get("name", ""))))
     if client.get("logo") and os.path.exists(client["logo"]):
         ext = os.path.splitext(client["logo"])[1] or ".png"
         shutil.copy(client["logo"], os.path.join(out, "logo" + ext))

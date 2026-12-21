@@ -195,8 +195,9 @@ states, interactions and the client's Orbit ES theme); the **Requirement Gatheri
 
 Remove the autopilot flag, then:
 1. In a few lines: what the stage produced (send the files in the chat, with their saved paths), the check summary
-   (G1: the BRD's counts and the Gate A and B answers; G2: the skill's final-check result, review-loop
-   scores and the Gate C feedback applied; G3 and G4: the AI PM gate summary from
+   (G1: the BRD's counts and the Gate A and B answers; G2: the skill's final-check result, `CraftCheck` fails
+   and warnings across the screens, the headless audit's errors and warnings (`node scripts/headless_audit.mjs
+   build/app`), the archetype picked, review-loop scores and the Gate C feedback applied; G3 and G4: the AI PM gate summary from
    `python3 "$R/lessons.py" gate <workspace> <stage>` — verdict, rounds, rulings, assumptions, anything open), and
    anything still failing.
 2. AskUserQuestion: **Approve and continue to <next stage>** (G4: **Approve and finish**) / **Request changes** (they
@@ -308,7 +309,8 @@ Remove the autopilot flag, then:
   prototype `.html`: `type prototype`, name "HTML prototype", `gate_pack g2`, superseding any earlier version of
   either type as orbit-writeback "The G2 prototype row" says; with notification).
 - **G2 · HTML.** Show the prototype, the hero journey to click through, the final-check
-  result, the review-loop scores per screen, the Gate C feedback and how it was applied, and any open assumptions (one line each).
+  result, the craft result (`CraftCheck` 0 fails on every screen; headless audit 0 errors, each warning fixed or
+  justified; the archetype and its signature move), the review-loop scores per screen, the Gate C feedback and how it was applied, and any open assumptions (one line each).
   Ask: **Approve the prototype and build it with UnifyApps Headless** / **Request changes**. Changes → the skill's
   "When the person gives feedback later" (decision log first, `brd.md` too when the change alters the scope, then the
   build, then the final check again), then G2 again.
