@@ -1,0 +1,290 @@
+/* ==========================================================================
+   Craft layer — headless-design craft on top of Orbit ES (since skill 1.8.0)
+   Bar: the LGI "Final Final Demo" screens (headless-design v1.1, HARBOR / navy / clean).
+   Loaded AFTER bundle.css. Every Orbit class keeps working; only the look changes.
+   Rules: Figtree text + Azeret Mono Light ids; weights 400/500 only; one accent; neutrals
+   tinted from the client; 0.5px hairlines; status = 6px dot + word; tags = hairline chips;
+   no tinted pills, no icon chips beside titles, no coloured edges; inset shell; radius
+   7 controls / 10 cards / 12 panes / 14 modals; Lucide line icons at stroke 1.5.
+   ========================================================================== */
+
+:root {
+  --font-sans: "Roobert", "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: var(--font-sans);
+  --font-display: var(--font-sans);
+  --font-mono: "Azeret Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --hair: 0.5px;
+  --radius-ctl: 7px; --radius-card: 10px; --radius-pane: 12px; --radius-modal: 14px;
+  --e1: 0 1px 2px rgba(16,18,22,.05), 0 0 0 .5px rgba(16,18,22,.06);
+  --e2: 0 2px 6px -2px rgba(16,18,22,.09), 0 1px 2px rgba(16,18,22,.04);
+  --e3: 0 14px 34px -14px rgba(16,18,22,.20), 0 2px 6px -2px rgba(16,18,22,.06), 0 0 0 .5px rgba(16,18,22,.08);
+  --e-panel: 0 0 0 .5px rgba(16,18,22,.08), 0 1px 3px rgba(16,18,22,.05), 0 8px 24px -16px rgba(16,18,22,.18);
+  --shadow-card: var(--e-panel); --shadow-card-hover: var(--e2), var(--e-panel);
+  --shadow-menu: var(--e3); --shadow-dialog: var(--e3); --shadow-panel: var(--e-panel);
+  --shadow-float: var(--e3); --shadow-xs: var(--e1);
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+
+/* ---------- Type ---------- */
+html, body { font-family: var(--font-sans); font-size: 13px; -webkit-font-smoothing: antialiased; font-feature-settings: "cv11", "ss01"; }
+:where(h1, h2, h3, h4, h5, h6) { font-weight: 500; }
+b, strong, th { font-weight: 500 !important; }
+.es-acard__t, .es-amsg__body strong, .es-av--hero, .es-drawer__hd h3, .es-drawer__sec h4, .es-logo,
+.es-pane__hd h3, .es-pcard h4, .es-pmodal__hd h3, .es-rail .pip, .es-snav.is-active, .es-status--error .dot::after,
+.es-table--platform th, .es-toast, .es-typetile, .es-xcal__dow span, .es-xdist th { font-weight: 500 !important; }
+:where([class*="mono"], code, kbd, .es-id, .ux-mono) { font-family: var(--font-mono); font-weight: 300; font-size: 12px; letter-spacing: 0; }
+:where(td, .es-xstat b, .es-fig, [class*="__fig"], [class*="num"]) { font-variant-numeric: tabular-nums; }
+
+/* Titles: size and colour carry hierarchy, never a serif, never bold */
+.es-ph h1 { font: 500 28px/34px var(--font-sans) !important; letter-spacing: -.02em !important; }
+.es-ph p { font: 400 13px/20px var(--font-sans) !important; color: var(--text-tertiary); }
+.es-ph--platform h1 { font-size: 22px !important; line-height: 28px !important; }
+.es-xph, h2.es-xph { font: 500 24px/30px var(--font-sans) !important; letter-spacing: -.02em !important; }
+.es-tcard__hd h4, .es-xsug h4, .es-drawer__hd h3, .es-pane__hd h3, .es-pmodal__hd h3, .es-pcard h4, .es-acard__t {
+  font-family: var(--font-sans) !important; font-weight: 500 !important; font-size: 15px !important; line-height: 22px !important; letter-spacing: -.005em !important; }
+.es-xsug h4 { font-size: 15px !important; line-height: 23px !important; }
+
+/* Uppercase only for 10-11px micro labels */
+.es-xsug__eyebrow, .es-cap, .es-eyebrow { font: 500 11px/14px var(--font-sans) !important; letter-spacing: .08em !important; text-transform: uppercase; color: var(--text-tertiary) !important; }
+
+/* ---------- Shell: rail is the app background, content sits in an inset panel ---------- */
+.es-rail { border-right: 0 !important; }
+.es-layout__main, .ux-main { margin: 8px 8px 8px 0; border-radius: var(--radius-pane); background: var(--bg-workspace);
+  box-shadow: var(--e-panel); overflow: auto; min-height: 0; }
+.es-layout, .ux-shell { background: var(--bg-navigation) !important; }
+.es-rail button { border-radius: 9px !important; }
+.es-rail button.is-active { background: var(--rail-sel, rgba(255,255,255,.12)) !important; color: var(--text-navigation-selected, #fff) !important; box-shadow: none !important; }
+.es-rail .pip { background: var(--text-primary) !important; color: var(--bg-primary) !important; font-size: 9px !important; }
+
+/* ---------- Surfaces: clean — panes separate by tone, not borders ---------- */
+.es-tcard, .es-card, .es-pane, .es-details { border: 0 !important; border-radius: var(--radius-pane) !important; box-shadow: var(--e-panel) !important; }
+.es-tcard__hd { border-bottom: var(--hair) solid var(--border-secondary) !important; padding: 14px 16px !important; }
+/* No icon chips beside titles */
+.es-tcard__hd .tile, .es-tcard__hd > .es-ic:first-child, .es-typetile { display: none !important; }
+
+/* AI blocks: a gold micro label on a neutral sunken block; colour never fills behind text */
+.es-xsug { background: var(--bg-secondary) !important; box-shadow: none !important; border-radius: var(--radius-pane) !important; }
+.es-xsug__eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ai-dot, var(--icon-ai)); display: inline-block; }
+.es-xsug__eyebrow .es-ic { display: none !important; }
+.es-xsug__src { border-top-color: var(--border-secondary) !important; }
+
+/* ---------- Metrics: one strip with internal hairlines, not separate cards ---------- */
+.es-xstats { gap: 0 !important; background: var(--bg-primary); border-radius: var(--radius-pane); box-shadow: var(--e-panel); overflow: hidden; }
+.es-xstat { border-radius: 0 !important; box-shadow: none !important; background: transparent !important; padding: 14px 18px 12px !important; }
+.es-xstat + .es-xstat { box-shadow: inset .5px 0 0 var(--border-primary) !important; }
+.es-xstat small { font: 400 11px/14px var(--font-sans) !important; letter-spacing: .08em; text-transform: uppercase; color: var(--text-tertiary) !important; }
+.es-xstat b { font: 500 24px/30px var(--font-sans) !important; letter-spacing: -.02em !important; }
+.es-xstat__d { font: 400 12px/16px var(--font-sans) !important; }
+.es-xstat polyline { stroke: var(--text-quaternary) !important; stroke-width: 1.25 !important; }
+
+/* ---------- Status, tags, chips: dot + word; hairline chips; no tinted fills ---------- */
+.es-tag, .es-tagchip { background: transparent !important; color: var(--text-secondary) !important; box-shadow: inset 0 0 0 .5px var(--border-primary);
+  font: 400 12px/16px var(--font-sans) !important; height: 22px !important; padding: 0 8px !important; border-radius: 6px !important; border: 0 !important; }
+.es-tag--neutral { box-shadow: inset 0 0 0 .5px var(--border-primary); }
+.es-tag--error::before, .es-tag--warning::before, .es-tag--success::before, .es-tag--info::before, .es-tag--ai::before,
+.es-tagchip--red::before { content: ""; width: 6px; height: 6px; border-radius: 50%; flex: none; display: inline-block; margin-right: 2px; }
+.es-tag--error::before, .es-tagchip--red::before { background: var(--palette-error-500, #C7413A); }
+.es-tag--warning::before { background: var(--palette-warning-500, #B06C10); }
+.es-tag--success::before { background: var(--palette-success-500, #1C8A5E); }
+.es-tag--info::before { background: var(--palette-blue-500, #3A6FB0); }
+.es-tag.es-tag--ai::before { background: var(--ai-dot, var(--icon-ai)); }
+.es-tag.es-tag--ai .es-ic { display: none !important; }
+.es-status { color: var(--text-secondary) !important; font-size: 13px !important; }
+.es-status .dot { width: 6px !important; height: 6px !important; border: 0 !important; }
+.es-status .dot::after { display: none !important; }
+.es-status--building .dot { background: var(--palette-warning-500, #B06C10) !important; }
+.es-status--planning .dot { background: var(--text-quaternary) !important; }
+
+/* ---------- Controls ---------- */
+.es-btn { border-radius: var(--radius-ctl) !important; font-weight: 400 !important; font-size: 13px !important; padding: 0 13px !important; gap: 6px !important;
+  transition: background .15s var(--ease), transform .15s var(--ease), color .15s var(--ease); }
+.es-btn:active { transform: scale(.98); }
+.es-btn--primary { font-weight: 500 !important; box-shadow: var(--e1); }
+.es-btn--secondary, .es-btn--outline { background: transparent !important; border-color: transparent !important; box-shadow: inset 0 0 0 .5px var(--border-primary); color: var(--text-secondary) !important; }
+.es-btn--secondary:hover, .es-btn--outline:hover { background: var(--bg-primary_hover, var(--bg-secondary)) !important; color: var(--text-primary) !important; }
+.es-btn--sm { height: 28px !important; padding: 0 11px !important; font-size: 13px !important; }
+.es-icbtn { border-radius: var(--radius-ctl) !important; color: var(--text-tertiary); }
+.es-field { height: 32px !important; border-radius: var(--radius-ctl) !important; border: 0 !important; box-shadow: inset 0 0 0 .5px var(--border-primary); font-size: 13px !important; }
+.es-field:focus-within { box-shadow: inset 0 0 0 1px var(--button-brand-primary-bg), 0 0 0 3px var(--focus-ring, rgba(16,18,22,.10)); }
+.es-seg { border: 0 !important; background: var(--bg-tertiary) !important; padding: 2px !important; border-radius: 8px !important; gap: 0 !important; }
+.es-seg button { height: 24px !important; border-radius: 6px !important; padding: 0 10px !important; font-size: 12px !important; }
+.es-seg button.is-active { box-shadow: var(--e1) !important; }
+
+/* Tabs: views of one object — underline, never boxed */
+.es-tabs { gap: 20px !important; box-shadow: inset 0 -.5px 0 var(--border-primary); }
+.es-tab { background: transparent !important; border: 0 !important; border-radius: 0 !important; height: 38px !important; padding: 0 !important;
+  font: 400 13px/20px var(--font-sans) !important; color: var(--text-tertiary) !important; box-shadow: none !important; }
+.es-tab:hover { color: var(--text-primary) !important; }
+.es-tab.is-active { color: var(--text-primary) !important; font-weight: 500 !important; box-shadow: inset 0 -1.5px 0 var(--text-primary) !important; }
+
+/* ---------- Tables ---------- */
+.es-table th, .es-table--platform th { font: 400 12px/16px var(--font-sans) !important; color: var(--text-tertiary) !important; text-transform: none !important; letter-spacing: 0 !important; }
+.es-table td { font-size: 13px; }
+.es-table tr { box-shadow: none; }
+
+/* ---------- Overlays ---------- */
+.es-modal, .es-pmodal, .es-fmodal, .es-cmodal { border-radius: var(--radius-modal) !important; box-shadow: var(--e3) !important; border: 0 !important; }
+.es-drawer { box-shadow: -16px 0 40px -14px rgba(16,18,22,.22), -.5px 0 0 rgba(16,18,22,.10) !important; border: 0 !important; }
+.es-menu, .es-popover, .es-tooltip { border-radius: 11px !important; box-shadow: var(--e3) !important; border: 0 !important; padding: 4px !important; }
+.es-toast { background: #1B1C1E !important; color: #EDEEF0 !important; border-radius: 10px !important; font: 400 13px/18px var(--font-sans) !important; border: 0 !important; }
+
+/* ---------- Avatars: one neutral tone for every person ---------- */
+.es-av:not(:has(img)) { background: var(--avatar-bg, var(--bg-tertiary)) !important; color: var(--avatar-fg, var(--text-secondary)) !important; font-weight: 500 !important; }
+
+/* ---------- Icons (Lucide via icons.js) ---------- */
+.es-ic, .ma-sym { font-family: inherit !important; font-size: inherit !important; overflow: visible !important; }
+.es-ic svg, .ma-sym svg { width: 100%; height: 100%; display: block; stroke-width: 1.5; }
+.es-rail .es-ic { width: 18px !important; height: 18px !important; }
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- Assistant pane: clean white panel, no tinted gradient ---------- */
+.es-copilot { background: var(--bg-primary) !important; box-shadow: -16px 0 40px -14px rgba(16,18,22,.22), -.5px 0 0 rgba(16,18,22,.10) !important; border: 0 !important; }
+
+/* ======================= 1.9.0 — the rest of headless-design ======================= */
+
+/* ---------- Menus, selects, popovers: 4px inset, inset hover rows, check for selected ---------- */
+.es-menu, .es-menu--platform { padding: 4px !important; min-width: 200px; animation: craft-pop .14s var(--ease); }
+.es-menu .es-mi { height: 30px; border-radius: 7px !important; padding: 0 8px !important; gap: 9px !important; font-size: 13px !important; margin: 0 !important; }
+.es-menu .es-mi:hover, .es-menu .es-mi.is-hover { background: var(--bg-tertiary) !important; }
+.es-menu .es-mi.is-active, .es-menu .es-mi.is-selected, .es-menu .es-mi[aria-selected="true"] { background: transparent !important; color: var(--text-primary) !important; font-weight: 400 !important; }
+.es-menu .es-mi.is-active::after, .es-menu .es-mi.is-selected::after, .es-menu .es-mi[aria-selected="true"]::after {
+  content: ""; margin-left: auto; width: 14px; height: 14px; flex: none; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat; }
+.es-menu__hdr { font: 400 11px/14px var(--font-sans) !important; letter-spacing: .08em; text-transform: uppercase; color: var(--text-tertiary) !important; border: 0 !important; padding: 8px 8px 4px !important; }
+.es-select { height: 32px !important; border-radius: var(--radius-ctl) !important; border: 0 !important; box-shadow: inset 0 0 0 .5px var(--border-primary); font-size: 13px !important; }
+@keyframes craft-pop { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Toolbar filters: off = quiet, on = solid (never a tint) ---------- */
+.es-btn--toolbar { border: 0 !important; box-shadow: inset 0 0 0 .5px var(--border-primary); border-radius: var(--radius-ctl) !important; background: transparent !important; color: var(--text-secondary) !important; height: 28px !important; font-size: 13px !important; }
+.es-btn--toolbar.is-active { background: var(--text-primary) !important; color: var(--bg-primary) !important; box-shadow: none; }
+
+/* ---------- Tables: 32 header, 44 rows, hairline rules, hover row, actions on hover, nowrap + ellipsis ---------- */
+.es-table th, .es-table--platform th { height: 32px; padding-top: 0 !important; padding-bottom: 0 !important; background: var(--bg-primary) !important;
+  box-shadow: inset 0 -.5px 0 var(--border-primary); border: 0 !important; position: sticky; top: 0; z-index: 1; }
+.es-table td, .es-table--platform td { height: 44px; padding-top: 6px !important; padding-bottom: 6px !important; border: 0 !important;
+  box-shadow: inset 0 -.5px 0 var(--border-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 420px; }
+.es-table tr:hover td, .es-table--platform tr:hover td { background: var(--bg-primary_hover, var(--bg-secondary)) !important; }
+.es-table--platform tr.is-selected td { background: var(--bg-secondary) !important; }
+.es-table th:first-child, .es-table td:first-child { padding-left: 20px !important; }
+.es-table th:last-child, .es-table td:last-child { padding-right: 20px !important; }
+.es-table th[aria-sort], .es-table th.is-sorted { color: var(--text-primary) !important; }
+.es-table .rowacts { opacity: 0; transition: opacity .15s var(--ease); }
+.es-table tr:hover .rowacts, .es-table tr.is-hover .rowacts, .es-table tr:focus-within .rowacts { opacity: 1; }
+.es-table .tile { display: none !important; }      /* no icon chips in name cells — use a logo or an avatar */
+
+/* ---------- Empty, loading, error ---------- */
+.es-empty { max-width: 360px; margin: 40px auto; text-align: center; color: var(--text-tertiary); background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.es-empty .es-ic { width: 20px !important; height: 20px !important; color: var(--text-tertiary); margin: 0 auto 10px; }
+.es-empty b { display: block; font: 500 14px/20px var(--font-sans) !important; color: var(--text-primary); }
+.es-empty span { font: 400 13px/19px var(--font-sans) !important; }
+.es-skel { background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--bg-secondary) 37%, var(--bg-tertiary) 63%) !important; background-size: 400% 100% !important;
+  animation: craft-shimmer 1.4s ease infinite !important; border-radius: 6px !important; }
+@keyframes craft-shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+.ux-error { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 9px; background: var(--bg-secondary); color: var(--text-secondary); font-size: 13px; }
+
+/* ---------- Charts: no bordered card, one accent series, 0.5px horizontal gridlines ---------- */
+.es-chart, .es-xchart, .ux-chart { border: 0 !important; box-shadow: none !important; background: transparent !important; }
+.es-chart text, .es-xchart text, .ux-chart text { font: 400 11px var(--font-sans); fill: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+.es-chart line.grid, .es-xchart .grid line, .ux-chart .grid line { stroke: var(--border-secondary); stroke-width: .5; }
+.es-xdist th { font-weight: 400 !important; color: var(--text-tertiary) !important; }
+
+/* ---------- Counts: plain numbers; a red bubble only for a true unread count ---------- */
+.es-count, .es-tcard__hd .es-count { background: transparent !important; box-shadow: inset 0 0 0 .5px var(--border-primary); color: var(--text-tertiary) !important; font-weight: 400 !important; }
+
+/* ---------- Motion: hover lift on clickable cards; first-load stagger ---------- */
+.es-xrow.is-click, .es-acard, .es-pcard, .ux-card--click { transition: transform .16s var(--ease), box-shadow .16s var(--ease), background .15s var(--ease); }
+.es-acard:hover, .es-pcard:hover, .ux-card--click:hover { transform: translateY(-1px); box-shadow: var(--e2), var(--e-panel) !important; }
+.ux-stagger > * { animation: craft-rise .28s var(--ease) both; }
+.ux-stagger > *:nth-child(2) { animation-delay: 20ms } .ux-stagger > *:nth-child(3) { animation-delay: 40ms } .ux-stagger > *:nth-child(4) { animation-delay: 60ms }
+.ux-stagger > *:nth-child(5) { animation-delay: 80ms } .ux-stagger > *:nth-child(6) { animation-delay: 100ms } .ux-stagger > *:nth-child(n+7) { animation-delay: 120ms }
+@keyframes craft-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+:where(button, a, [role="button"], input, select, textarea):focus-visible { outline: none; box-shadow: 0 0 0 3px var(--focus-ring, rgba(16,18,22,.14)) !important; }
+:where(button, [role="button"])[disabled] { opacity: .4; pointer-events: none; }
+
+/* ---------- Surface strategy: clean (default) or hairline (boards, grids, calendars, trackers) ---------- */
+html[data-surface="hairline"] .es-tcard, html[data-surface="hairline"] .es-card, html[data-surface="hairline"] .es-pane,
+html[data-surface="hairline"] .es-xstats, html[data-surface="hairline"] .es-details { box-shadow: inset 0 0 0 .5px var(--border-primary) !important; }
+html[data-surface="hairline"] .es-layout__main, html[data-surface="hairline"] .ux-main { box-shadow: 0 0 0 .5px var(--border-primary); }
+
+/* ===== 1.9.0 · LGI flat finish (default): no shadows, hairline rings, 0.5px separators ===== */
+:root {
+  --ring: inset 0 0 0 .5px var(--border-secondary, rgba(16,18,22,.10));
+  --e1: none; --e2: none;
+  --e-panel: var(--ring);
+  --e3: 0 0 0 .5px rgba(16,18,22,.10), 0 6px 16px -10px rgba(16,18,22,.14); /* floating layers only */
+  --shadow-card: var(--ring); --shadow-card-hover: var(--ring); --shadow-panel: var(--ring);
+  --shadow-xs: none; --shadow-menu: var(--e3); --shadow-dialog: var(--e3); --shadow-float: var(--e3);
+}
+.es-layout__main, .ux-main { box-shadow: var(--ring) !important; }
+.es-tcard, .es-card, .es-pane, .es-details, .es-xstats, .es-acard, .es-pcard, .ux-card, .ux-mapwrap, .ux-split .es-viewer { box-shadow: var(--ring) !important; border: 0 !important; }
+.es-tcard .es-tcard, .es-tcard .es-card, .es-pane .es-card { box-shadow: none !important; background: var(--bg-secondary) !important; }
+.es-tcard__hd, .es-card__hd, .es-pane__hd { box-shadow: inset 0 -.5px 0 var(--border-secondary) !important; border: 0 !important; }
+.es-btn, .es-btn--primary, .es-seg button.is-active { box-shadow: none !important; }
+.es-seg button.is-active { box-shadow: var(--ring) !important; }
+.es-btn--secondary, .es-btn--outline, .es-btn--toolbar { box-shadow: inset 0 0 0 .5px var(--border-primary) !important; }
+.es-btn--toolbar.is-active { box-shadow: none !important; }
+.es-xstat.is-active { box-shadow: inset 0 -1.5px 0 var(--text-primary) !important; }
+.es-copilot, .es-drawer, .ux-pane { box-shadow: inset .5px 0 0 var(--border-primary), 0 0 0 .5px var(--border-secondary) !important; }
+.ux-ask { box-shadow: none !important; }
+.es-acard:hover, .es-pcard:hover, .ux-card--click:hover { transform: none; background: var(--bg-primary_hover, var(--bg-secondary)) !important; box-shadow: inset 0 0 0 .5px var(--border-primary) !important; }
+.es-xrow + .es-xrow, .es-list > * + * { box-shadow: inset 0 .5px 0 var(--border-secondary); }
+.es-composer, .es-xcomposer { box-shadow: inset 0 0 0 .5px var(--border-primary) !important; border: 0 !important; }
+.es-composer:focus-within, .es-xcomposer:focus-within { box-shadow: inset 0 0 0 1px var(--text-tertiary) !important; }
+/* maps (Leaflet): flat controls and pins */
+.leaflet-container .leaflet-bar, .leaflet-container .leaflet-control-zoom, .leaflet-container .leaflet-control-layers, .pocmap .pocmap-views, .pocmap-views { box-shadow: 0 0 0 .5px var(--border-primary) !important; border: 0 !important; border-radius: 8px !important; overflow: hidden; }
+.leaflet-bar a { border-bottom: .5px solid var(--border-secondary) !important; color: var(--text-secondary) !important; }
+.pocmap-pin, .pocmap-pin > span { box-shadow: 0 0 0 2px var(--bg-primary) !important; }
+.leaflet-popup-content-wrapper, .leaflet-tooltip { box-shadow: var(--e3) !important; border: 0 !important; border-radius: 10px !important; }
+/* no italics: the greeting name and notes stay upright (LGI) */
+.es-hero h2 i, .es-hero h2 em, .ux-xnote { font-style: normal !important; }
+/* Assistant tab on the right edge — wins over any app's own floating-button styles */
+html body .ux-ask, html body #askBtn { position: fixed !important; right: 0 !important; left: auto !important; top: 50% !important; bottom: auto !important;
+  transform: translateY(-50%) !important; z-index: 900; writing-mode: vertical-rl; display: flex; align-items: center; gap: 8px;
+  width: auto !important; height: auto !important; padding: 14px 7px !important; border: 0 !important; border-radius: 10px 0 0 10px !important;
+  background: var(--button-brand-primary-bg, var(--bg-brand-solid)) !important; color: var(--button-brand-primary-fg, #fff) !important;
+  font: 500 13px/1 var(--font-sans) !important; letter-spacing: 0; cursor: pointer; box-shadow: none !important; }
+html body .ux-ask .es-ic, html body #askBtn .es-ic, html body .ux-ask svg { width: 15px !important; height: 15px !important; font-size: 15px !important; line-height: 15px !important; transform: rotate(90deg); color: inherit !important; }
+html body .ux-ask kbd { font: inherit; font-size: 11px; font-weight: 400; opacity: .66; background: none; border: 0; padding: 0; }
+html body .ux-ask:hover { filter: brightness(1.06); }
+/* Assistant pane = an overlay on the right edge (LGI final demo): flush top-to-bottom, 420 wide, white,
+   the drawer shadow (a floating layer), no scrim; the page underneath keeps its full width. Wins over any app's push layout. */
+html body .ux-pane { position: fixed !important; top: 0 !important; right: 0 !important; bottom: 0 !important; left: auto !important;
+  width: 420px !important; max-width: calc(100vw - 48px); padding: 0 !important; margin: 0 !important; z-index: 950 !important;
+  border-radius: 0 !important; background: var(--bg-primary) !important; overflow: hidden;
+  box-shadow: -16px 0 40px -14px rgba(16,18,22,.22), -.5px 0 0 rgba(16,18,22,.10) !important; animation: craft-slide .24s var(--ease, cubic-bezier(.22,1,.36,1)) both; }
+html body .ux-pane[hidden] { display: none !important; }
+html body .ux-pane > .es-copilot, html body .ux-pane .es-copilot { height: 100% !important; width: 100% !important; border-radius: 0 !important; box-shadow: none !important; margin: 0 !important; }
+html body .es-copilot.is-overlay, html body .es-layout > .es-copilot { position: fixed !important; top: 0; right: 0; bottom: 0; width: 420px !important; z-index: 950; border-radius: 0 !important;
+  box-shadow: -16px 0 40px -14px rgba(16,18,22,.22), -.5px 0 0 rgba(16,18,22,.10) !important; }
+@keyframes craft-slide { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { html body .ux-pane { animation: none; } }
+/* icon-only and last cells never get an ellipsis (the row chevron) */
+.es-table td:last-child, .es-table th:last-child, .es-table td.is-actions, .es-table td:has(> .es-ic:only-child), .es-table td:has(> svg:only-child) { overflow: visible !important; text-overflow: clip !important; }
+
+/* ===== 1.11.0 · rules adopted from unslop (Damir Sokolovsky, github.com/heydamir/unslop, CC BY 4.0) ===== */
+/* stat cards are numbers: label, figure, change. No sparklines (a trend belongs in one real chart; opt back in with .is-trend) */
+.es-xstat svg:not(.is-trend) { display: none !important; }
+.es-xstat small { font: 400 12px/16px var(--font-sans) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--text-tertiary) !important; }
+.es-xstat b { font: 500 28px/32px var(--font-sans) !important; letter-spacing: -.01em !important; }
+/* one number format: tabular figures everywhere numbers line up */
+:where(td, th, .es-xstat, .es-xstat b, .es-xstat span, .es-fig, .es-count) { font-variant-numeric: tabular-nums !important; }
+/* quiet counts: "+2" overflow becomes muted mono text, not a chip */
+.es-tag.is-more, .ux-more { all: unset; font: 400 12px/16px var(--font-mono); color: var(--text-tertiary); margin-left: 2px; white-space: nowrap; }
+.es-tag.is-more::before { display: none !important; }
+/* the normal state is quiet: plain secondary text, no chip, no dot */
+.es-tag.is-quiet { box-shadow: none !important; background: none !important; padding: 0 !important; height: auto !important; color: var(--text-tertiary) !important; font: 400 12px/16px var(--font-sans) !important; }
+.es-tag.is-quiet::before { display: none !important; }
+/* small caps stay for a rare section label; inside a table or list row, meta is sentence case */
+td .es-cap, [role=row] .es-cap, .es-xrow .es-cap, td [class*="eyebrow"], td .es-xsug__eyebrow { text-transform: none !important; letter-spacing: 0 !important; font: 400 12px/16px var(--font-sans) !important; color: var(--text-tertiary) !important; }
+td .es-cap, [role=row] .es-cap, .es-xrow .es-cap { display: inline-block; }
+td .es-cap::first-letter, [role=row] .es-cap::first-letter, .es-xrow .es-cap::first-letter { text-transform: uppercase; }
+
+/* ===== 1.11.1 · cards separate from the page by tone, not by a line (LGI) =====
+   Default surface "tone": no outline around in-page cards, panes or the stat strip; a white card on the tinted canvas.
+   Lines stay only INSIDE a card: between stat cells, under a header, between rows.  "surface": "hairline" keeps the 0.5px ring. */
+html:not([data-surface="hairline"]) { --ring: 0 0 0 0 transparent; --shadow-card: none; --shadow-card-hover: none; --shadow-panel: none; }
+html:not([data-surface="hairline"]) :is(.es-layout__main, .ux-main, .es-tcard, .es-card, .es-pane, .es-details, .es-xstats, .es-acard, .es-pcard, .ux-card, .ux-mapwrap, .es-xsug, .es-chart, .es-xchart, .ux-split .es-viewer) { box-shadow: none !important; border: 0 !important; outline: 0 !important; }
+html:not([data-surface="hairline"]) :is(.es-acard, .es-pcard, .ux-card--click):hover { box-shadow: none !important; background: var(--bg-primary_hover, var(--bg-secondary)) !important; }

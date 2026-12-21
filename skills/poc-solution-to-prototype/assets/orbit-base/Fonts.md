@@ -1,3 +1,5 @@
+> **Since skill 1.8.0 these fonts are replaced** by the craft pair in `assets/craft/fonts/`: Figtree (all text) and Azeret Mono Light 300 (ids only), and icons by Lucide line icons (`assets/craft/icons.js`). See `references/craft.md`. Kept for reference.
+
 # Fonts
 
 Orbit's font usage, read off the live product on 23 Nov 2026 with `document.fonts` and a census of every visible text node, on Enterprise Chat and on the Orbit platform pages (Solutions, Objects).

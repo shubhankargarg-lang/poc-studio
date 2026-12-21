@@ -1,11 +1,11 @@
 ---
 name: poc-solution-to-prototype
-description: Take a client's raw asks to a finished AI solution — problem statement, agentic solutions, hero journeys and archetypes, views, data at scale, agents, a detailed BRD — then build a working, presenter-ready HTML prototype on the client's Orbit ES design system, reviewed in scored rounds against a reference bar. Use for any new POC, demo or prototype request.
+description: Take a client's raw asks to a finished AI solution — problem statement, agentic solutions, hero journeys and archetypes, views, data at scale, agents, a detailed BRD — then build a working, presenter-ready HTML prototype on the client's Orbit ES design system with headless-design craft (Figtree, LGI final-demo bar), reviewed in scored rounds against a reference bar. Use for any new POC, demo or prototype request.
 ---
 
 # POC: solution to prototype
 
-Version 1.7.0 · 9 Dec 2026 · history in `CHANGELOG.md`
+Version 1.11.1 · 15 Dec 2026 · history in `CHANGELOG.md`
 
 Think and work like a senior AI product manager who has shipped many enterprise POCs. Get from the client's raw words to a BRD and a working HTML prototype that a builder (Nebula) can reproduce pixel for pixel, and that makes the client feel: "that was my worst manual pain, and now it is sorted."
 
@@ -25,6 +25,7 @@ Read these before starting; they are the rulebook this skill follows:
 - `references/imagery.md` — real photos: portraits for people in the loop, logos for companies, photos for things; sources, rules, and the browser contact-sheet route (`scripts/browser_sheet.js`, `scripts/sheet_cut.py`).
 - `references/review-loop.md` — the critique, rehearsal and buyer's-eye rounds between Gate C and delivery.
 - `references/action-surfaces.md` — **scope every action as a surface** (inline, drawer, modal, viewer, page): the contract, which surface, the standard drawer and modal anatomy, the states. Read at Gate B.
+- `references/craft.md` — **the look every prototype ships with**: headless-design craft on Orbit, Figtree + Azeret Mono Light, Lucide icons, the archetype table, and the LGI final-demo bar (`references/screens/lgi-final-*.jpg`). Read at Phase 4 and before the first screen is built.
 - `references/patterns.md` — proven layouts for recurring situations (calls, Intelligence, record structure, agent thinking, stat cards, lists, liveness). Read at Phase 4.
 
 ## How to run
@@ -100,6 +101,7 @@ Show: the problem statement (three pillars, tagged), the manual pain in their wo
 16. **Functions → nav items** (target 5 or fewer per app; an icon rail, see `ui-anatomy.md`). Merge items whose journeys connect so no screen stands alone. Place each feature on the screen of the object it acts on, not in its own item.
 17. **Name the main object of each solution.** Its stages become the step tracker inside its screen.
 18. **Map the links between modules:** what an action in one changes in another. Every link must be visible in the build.
+18a. **Pick the archetype and colour style** (`references/craft.md` §1): the job the persona opens the app for decides it; record it in the BRD with its signature move.
 18b. **Stat cards per persona.** For each page, four numbers: the question each answers for this persona, what it is compared with, and the series behind its trend.
 18c. **Spec coverage matrix.** Every spec step → the screen and state where it shows on the demo path. Nothing in it may sit on a page the rail does not reach.
 19. **Lay out every screen for its situation** (use `references/patterns.md` where a pattern fits). For each screen pick the layout from `references/ui-anatomy.md` → Layout by situation (with `view-selection.md` and `situations.md`), and write the choice and the reason in the screen list; screens with different jobs get different layouts. Then build it with the matching anatomy and `references/placement-and-info.md`: regions, components per job, visual per data shape, drawer / modal / full page, minimal scroll, and the four questions (what needs me, why, what do I do, what changed).
@@ -116,14 +118,15 @@ Show one page with the **home decision, the action inventory with its surface co
 
 22. **Write `brd.md`** with `references/brd-template.md`. It must be detailed enough that a builder can reproduce every screen and behaviour without asking: layout and positioning per screen, data layer, automations, connectors, agents with tools and guardrails, data pack, hero scripts, traceability from every element to a raw ask. Publish it as a doc artifact for the person.
 
-## Phase 7 · Prototype (on the client's Orbit ES design system)
+## Phase 7 · Prototype (Orbit ES components, headless-design craft)
 
 23. **Make the client's design system** with `references/design-system.md`. The base design system (Maison Aurelle · Orbit ES) is bundled in `assets/orbit-base/`; no artifact access is needed.
     - **Logo:** search Google for it first ("<client> logo svg" / "<client> logo png transparent", Images tab) in the browser, open the best official result (the client's own site, Wikimedia Commons, a press kit) and download that file directly; then stage it here. `scripts/fetch_logo.py --url <image url>` downloads a found file when this machine has internet; `--domain` scrapes the client site as a fallback. Look at the logo before using it.
     - **Theme:** write `build/client.json` (primary, neutral, AI colour, sidebar), run `scripts/theme.py`; 0 contrast fails required.
+    - **Craft:** the theme carries the craft layer (`references/craft.md`): Figtree + Azeret Mono Light, tinted neutrals, inset shell, Lucide icons, the copy and status rules (§10: page titles not greetings, red only for risk, quiet normal states and counts, stat cards are numbers, sentence-case labels, short placeholders), `CraftCheck`. Lay out every screen in the archetype picked at step 18a and hold it against `references/screens/lgi-final-*.jpg`.
     - **Approve:** show the person a sample screen in the theme; get a yes on primary, sidebar and AI colour.
     - Build only from the bundled components (copy markup from the component preview: `python3 scripts/component.py <Name>`). Before writing a screen, list its regions and the component each one uses; open that component's preview and copy its markup and anatomy (cell order, child elements). If no component fits, say so and ask rather than drawing one. **Maps are always Leaflet via `PocMap`**, never a schematic or hand-drawn map.
-24. **Build the hero journey first** as a working, clickable HTML prototype: copy `templates/app/` to `build/app/` (it ships the demo shell: cover, icon rail, avatar menu with persona, reset and theme, notifications, floating assistant), put the data pack in `data-pack.json`, write one `screen-<name>.js` per screen in the anatomy of `ui-anatomy.md`, route every action through `Store.update` so every view updates, queue story events with `Store.queue`, then `scripts/build.py` → one HTML file. Run the design-system check in `references/final-check.md` §6 on it (screenshots at 1440 px, no horizontal overflow, every table a StandardTable) before publishing. Publish it as the artifact.
+24. **Build the hero journey first** as a working, clickable HTML prototype: copy `templates/app/` to `build/app/` (it ships the demo shell: cover, icon rail, avatar menu with persona, reset and theme, notifications, the assistant as a right-edge tab that opens an overlay), put the data pack in `data-pack.json`, write one `screen-<name>.js` per screen in the anatomy of `ui-anatomy.md`, route every action through `Store.update` so every view updates, queue story events with `Store.queue`, then `scripts/build.py` → one HTML file. Run the design-system check in `references/final-check.md` §6 and `CraftCheck.run()` on it (screenshots at 1440 px, no horizontal overflow, every table a StandardTable) before publishing. Publish it as the artifact.
 
 ### Gate C · First journey
 Run one critique round (`references/review-loop.md`) first. Then share the hero journey link with the matching reference screenshots, if there is a reference. Ask the person to click through it and react before the rest is built. Log the feedback, then apply it.

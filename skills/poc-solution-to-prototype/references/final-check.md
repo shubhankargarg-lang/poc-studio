@@ -39,6 +39,8 @@ The checker has not seen the build. It opens the live prototype, the BRD, the da
 ## 3. Words
 - [ ] No "demo", "sample", "illustrative", "mock", "simulate", "wireframe", "prototype", "copy", "out of scope", internal names, or API field names on screen or in the title.
 - [ ] Labels match `glossary.md`; renames applied only where they belong.
+- [ ] **Interface copy (craft.md §10):** page titles name the page (a greeting only on the agent home); no exclamation marks; no full stops on labels, buttons or tags; short placeholders; every change says what it compares to; no hype words. CraftCheck fails or warns on each of these.
+- [ ] **Status colour:** red only for real risk or errors, to-do states neutral, the normal state quiet text, counts as quiet text.
 - [ ] Never the same words twice between a card and its drawer.
 - [ ] **Plain English test.** Read every AI insight, brief, alert, toast and metric label as someone new to the client's business. Each one says what happened, why and what to do, in short sentences and everyday words, with the point first. Rewrite anything that needs a glossary: system shorthand (ATP, LTO, ASN, DC, SKU codes in prose, "pts", "backfill", "fill rate", "week 50"), stacked noun phrases ("Plover backfill agreed"), and semicolon chains. Metric labels say what is counted ("Delivered this week", not "Fill this week"); the line under a number says what it is compared with in words ("usually 94.7%").
 
@@ -66,6 +68,7 @@ The checker has not seen the build. It opens the live prototype, the BRD, the da
 - [ ] Screenshots at 1440 × 900 of every screen and modal: no horizontal overflow (main scrollWidth = clientWidth), no wrapped buttons, RecordRow figures on one line.
 - [ ] No horizontal scroll at 1280px; maps are Leaflet (PocMap), open framed on the data's country or region (not a world view), and react to the selection, no colliding labels; tables don't scroll inside cards.
 - [ ] `AurelleOrbit.slopCheck(document.body)` returns 0 fails on every screen.
+- [ ] **Craft (references/craft.md):** `CraftCheck.run()` returns 0 fails on every screen and state; no `[craft] no Lucide icon` warnings; Figtree everywhere, Azeret Mono only on ids; weights 400/500 only; status as dot + word; tags as hairline chips; metrics as one strip; inset shell; one primary per view; the AI logo (star in a muted circle), never a robot glyph. The screenshot sits calmly next to `references/screens/lgi-final-*.jpg`.
 - [ ] No console errors.
 
 ## 7. Review loop

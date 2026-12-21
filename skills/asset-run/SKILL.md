@@ -193,8 +193,9 @@ Update the run's `status` to `in_review` when the asset exists.
 ## 4 · The check
 
 - **brd, html:** the prototype skill's own checks are the check (brd: every step checklist ticked or the gap written
-  down as an open question; html: the review-loop scores and the final check's clean result from its separate
-  agent). Record the result in the run entry; there is no AI PM review.
+  down as an open question; html: the review-loop scores, the final check's clean result from its separate
+  agent, `CraftCheck` with 0 fails on every screen and the headless audit (`node scripts/headless_audit.mjs build/app`)
+  with 0 errors). Record the result in the run entry; there is no AI PM review.
 - **app, collaterals:** the AI PM, as the orchestrator's "Calling the AI PM" does: the `ai-pm` agent, a request YAML
   in `<workspace>/reviews/<stage>-review-<n>.request.yaml`, `<n>` never reused (the highest number already in
   `reviews/` for that stage plus one; record this run's first `<n>` as `first_review`). `work_id` = the POC ID if

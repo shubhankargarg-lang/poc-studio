@@ -42,7 +42,7 @@ The anatomies below are the shapes these layouts take. Use the parts that fit th
 ## List page (book + queue)
 
 1. **Title row:** `PageHeader` title (display size of the DS scale) left; on the right a `SegmentedControl` when the app has two views of the same thing (e.g. List / Map), nothing else.
-2. **KPI row:** 4 `StatCard`s in one row: label (small caps), the number (display serif), one line under it with the limit, delta or context. One card can be "selected" to filter the table.
+2. **KPI row:** 4 `StatCard`s in one strip (the craft layer joins them with hairlines): label (micro caps), the number (Figtree 500), one line under it with the limit, delta or context. One card can be "selected" to filter the table.
 3. **Analysis row** (book views): 2–3 cards that explain the numbers — a distribution or stage chart whose bars filter the table, a reasons chart, and the agent insight. Or segment cards (one per segment: limit, amount short, progress bar of recovered vs total, average).
 4. **Agent insight** (one per page): full width or inside the analysis row, AI colour background, one or two sentences with the numbers, never more.
 5. **Work table:** `StandardTable` full width: title + count, segmented status filters with counts, search; 6–8 columns; two-line cells (name over ID/place; status tag over the next step and its date); mono for IDs, amounts and clocks; pin column for priority rows; a chevron at row end; pager inside the card; "Sorted by …" in the footer.
