@@ -1,6 +1,6 @@
 # Patterns — read at Phase 4 when laying out screens
 
-Proven layouts for recurring situations. Use them when the situation is present; final-check.md verifies them.
+Proven layouts for recurring situations. Use one only when its situation is in the screen brief; final-check.md then verifies it. Most came from one client's account-management app (McCain), so their tab and page names are examples. A pattern never adds a page, tab or nav item that no function asks for.
 
 ## Calls read like a record, not a transcript dump
 - A calls tab lists the upcoming calls first (2–3, each with a when-tag such as Tomorrow or In 6 days), then several past calls (4 or more). Each row shows the date, the length and how many commitments are still open.
@@ -51,7 +51,7 @@ Before you hand over, run a pass whose only question is "would this look canned 
 - A book-of-business home puts the **accounts table on the left at full height**. The **morning brief (top) and today's actions (below)** stack in a ~400px right column. Metric cards stay across the top. Shorten table headers so they never overlap in the narrower column.
 
 ## Every record shares one structure
-- Every record of a kind (every account, every case) has the **same tabs in the same order**, for example Overview · Orders & supply · Calls · Follow-ups · Intelligence. The hero record is not special.
+- Every record of a kind (every account, every case) has the **same tabs in the same order**. The tabs come from the functions done on that record (step 16), in the client's words; for an account manager's app they were Overview · Orders & supply · Calls · Follow-ups · Intelligence. The hero record is not special.
 - Records without a hand-written story get the same kinds of records (deliveries, orders, batches, a 12-week trend, recorded and upcoming calls with a prep pack, an account brief). Derive them from that record's own numbers and signals, seeded by its id so they never change between visits. See `templates/app/a-acctdata.example.js`.
 - An empty tab says what will appear there and when. It never disappears.
 - Generated calls fall on weekdays, and weekday names match their dates.
@@ -68,5 +68,5 @@ Before you hand over, run a pass whose only question is "would this look canned 
 Audit every stat row against the persona who reads it:
 - **Each card answers a question this persona acts on.** For a key account manager: how much we delivered, which accounts are at risk, what they owe, and the money in view. On an account: delivered, ordered this week, bought vs plan, and health. For a leader: team-level outcomes and productivity.
 - **The figure is the level, and the variance sits beside it** with an explicit comparison: "−5.3 pts · vs usual 96.9%", "+1.3% · vs 6-week average", "−2.7% · vs plan of 66.0M lb". Only the change is coloured, by whether it is good. The comparison stays grey.
-- **Every card in the row has an 8-week trendline**, built from the same series that produced the change, so the line and the number agree.
+- **No lines or bars inside the cards** (`craft.md` §10). A trend worth showing gets one real chart, built from the same series as the change. Two or three cards are fine; never add one to fill the row.
 - **Counts match the lists they summarise.** "Accounts at risk 2" uses the same rule as the table's At risk tab. Commitments count only this persona's book. Never hard-code a change.

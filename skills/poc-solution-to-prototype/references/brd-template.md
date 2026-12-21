@@ -14,13 +14,13 @@ Three pillars — current process, gaps and AI opportunities, data readiness —
 Incumbent and competitors; what is never on screen; claims we do not make; items to verify.
 
 ## 4. Personas and typical day
-Per persona: role, goals, day in time slots, functions in scope, device and where they stand.
+The actor map (stage · who acts today · who acts in the new process · source line), then per persona: lead or supporting, role, goals, day in time slots, functions in scope, device and where they stand.
 
 ## 5. Solutions and hero journeys
-Per solution: the asks it absorbs (A-IDs), the edge cases considered and the hero chosen, the hero script in the beat table (hero-journey.md).
+The ask-to-journey table (step 9b) first. Then per solution: the asks it absorbs (A-IDs), the primary journeys, the edge cases considered and the hero chosen, the hero script in the beat table (hero-journey.md).
 
 ## 6. Information architecture
-- Nav items (≤5) with the function each serves and the view chosen (view-selection.md) and why.
+- The function table (step 13), then the nav derivation table per persona (step 16): item · functions (row numbers) · object · view (view-selection.md) · why it is not inside another item. The home choice and its reason (16b).
 - The main object per solution and its lifecycle stages.
 - **Step contract for every stage of every journey** (one row per stage, not only the hero's current step). A stage name alone is not scope.
 
@@ -31,7 +31,7 @@ Per solution: the asks it absorbs (A-IDs), the edge cases considered and the her
 
 ## 7. Screen specs (one per screen, drawer and modal)
 For each:
-- **Purpose:** the user's first question this screen answers.
+- **Screen brief:** persona, functions served (row numbers), first question, object, the one decision or action, situation, and why this layout.
 - **Layout:** regions in order (header, stat row, main, rail, drawer/modal layer); for each region, the DS component name, its size/width class, and what sits in it top to bottom (placement-and-info.md).
 - **Content:** each element's label (client words), data source (data-pack field or formula), and format.
 - **Interactions:** what each click opens and what updates afterwards.

@@ -12,7 +12,7 @@ The full pipeline (`/poc-studio:start`, `poc-orchestrator`) is not involved and 
 | Asset | Command | How it is made | Checked by | Orbit `type` (one row each) | Output folder |
 |---|---|---|---|---|---|
 | `brd` | `/poc-studio:brd` | `poc-solution-to-prototype` Phases 0–6 (orchestrator § 1a) | the skill's own step checklists; its **Gates A and B go to the person** | `brd` | `01-prototype/` |
-| `html` | `/poc-studio:html` | `poc-solution-to-prototype` Phase 7 (orchestrator § 1b) | the skill's review loop and its independent final check (a separate agent); its theme check and **Gate C go to the person** | `prototype` | `01-prototype/` |
+| `html` | `/poc-studio:html` | `poc-solution-to-prototype` Phase 7 (orchestrator § 1b) | the skill's review loop and its independent final check (a separate agent); its theme re-check (only if not approved at Gate B or changed) and **Gate C go to the person** | `prototype` | `01-prototype/` |
 | `app` | `/poc-studio:app` | `ua:setup`, `platform-master`, `ua:plan` (Zen) — orchestrator § 2 | the AI PM build walk (§ 2b) | `app` | `04-build/one-off/` |
 | `collaterals` | `/poc-studio:collaterals` | `poc-collateral-studio` — orchestrator § 3 | the AI PM (`collaterals`) | `demo_script`, `deck`, `video` (the ones chosen) | `05-collaterals/` |
 
@@ -68,7 +68,9 @@ Never ask for a password or a token. Sign-ins are done by the person, in the win
 **A BRD that did not come from `/poc-studio:brd`** (attached for `html` or `app`): save it as `01-prototype/brd.md`
 (convert a `.docx` or PDF with `pandoc` / `pdftotext`), and keep the original in `_inputs/`. For `html`, the prototype
 skill then builds the data pack, glossary and decision log it needs from the BRD (its Phases 5–6 working files) before
-Phase 7, and says in one line which it had to derive.
+Phase 7, and says in one line which it had to derive. A BRD with no function table or nav derivation table (any BRD
+made before v1.57.0, or one written elsewhere) gets both written from it first (steps 13 and 16), so every `nav` item
+carries its `function` and `personas`: the skill's `build.py` stops without them.
 
 **Tools, then sign-in, then the video route** (collaterals; tools and sign-in also for app; tools also for html, whose
 final check takes screenshots), in this order:
@@ -127,7 +129,7 @@ once: set it up and check again, or go on without the POC ID.
      "created_by": "<name>", "created_by_email": "<email, if known>", "failed_writes": [] }
    ```
 4. **Standing decisions** — append to `context-log.md` once per workspace: questions during the stage are answered by
-   the AI PM, except the prototype skill's intake round, its Gates A, B and C and its theme check, and, in `app`,
+   the AI PM, except the prototype skill's intake round, its Gates A, B (both parts) and C and its theme approval, and, in `app`,
    Zen's planning questions, its plan approval and every `CONFIRM_REQUIRED`, which are the person's; builds use
    UnifyApps Headless in Zen mode on Orbit UAT with a new solution `<Client> — <Use case>`, and model IDs follow its
    recommendation; collaterals use the bundled UnifyApps template; POC data policy — made-up seed and document values,
@@ -151,7 +153,7 @@ the `skill_run_row.py report` line. Before every re-run done inline run `session
 
 For **app** and **collaterals**, create the autopilot flag now (absolute path; record it in the run entry): questions
 go to the AI PM (`ai-pm` agent, resolve mode), and the hooks enforce it. For **brd** and **html**, no autopilot flag:
-the prototype skill asks its own intake round, Gates A, B and C and theme check in the chat, as the orchestrator's
+the prototype skill asks its own intake round, Gates A, B (both parts) and C and theme approval in the chat, as the orchestrator's
 "Stage 1: the skill's own gates" says.
 
 Call the stage **exactly as the orchestrator's section does — same arguments, same output paths, same rules — with
@@ -163,7 +165,7 @@ upload): a one-off writes only its own row, in § 5.
   sources read in full into `raw-asks.md`, problem, **Gate A**, solution and structure, **Gate B**, data and behaviour,
   the BRD) and stops there. Make the BRD `.docx` (`brd.md` + `glossary.md` + `decision-log.md`) in `01-prototype/`.
 - **html** — orchestrator § 1b: `poc-solution-to-prototype` from Phase 7 on the BRD collected: the client's theme (the
-  person approves it), the hero journey, **Gate C**, the rest of the screens, the review loop and the independent final
+  person approves it here when no Gate B approved it), the hero journey, **Gate C**, the rest of the screens, the review loop and the independent final
   check until it is clean. Save `01-prototype/<slug>-prototype.html`.
 - **app** — orchestrator § 2 as written, writing its files in `04-build/one-off/`: `/ua:setup`; `platform-master`
   pointers (output folder `04-build/one-off/`); `/ua:plan` in Zen inside the Zen planning window (the person answers

@@ -1,6 +1,6 @@
 # Imagery: real photos of people, companies and things
 
-A prototype with no faces, logos or photos reads as a wireframe; one with drawn icons reads as a mock. Use **real photographs**, chosen for the context, as in earlier POCs: real portraits for the people in the loop, real logos for companies, real product and place photos from the client's own site or open libraries. Plan them at Gate B (an "Imagery" line per screen) and collect them in Step 20 with the data pack.
+A prototype with no faces, logos or photos reads as a wireframe; one with drawn icons reads as a mock. Use **real photographs**, chosen for the context, as in earlier POCs: real portraits for the people in the loop, real logos for companies, real product and place photos from the client's own site or open libraries. Collect the photos for everyone and everything drawn **before the first sketch** (step 19a), list them in the "Imagery" line per screen at Gate B, and collect the rest in Step 20 with the data pack.
 
 ## What gets an image
 

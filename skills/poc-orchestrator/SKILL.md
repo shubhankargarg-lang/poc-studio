@@ -147,8 +147,10 @@ AskUserQuestion per id, with the id in the question), Zen's planning questions a
 window), credentials, and anything irreversible.
 
 **Stage 1: the skill's own gates.** `poc-solution-to-prototype` runs exactly as written, without the autopilot
-flag: its **Phase 0 intake round**, **Gate A · Problem**, **Gate B · Solution**, its step-23 theme check ("get a yes on
-primary, sidebar and AI colour") and **Gate C · First journey** all go to the person in the chat. Log each answer in
+flag: its **Phase 0 intake round**, **Gate A · Problem**, **Gate B · Solution** (part 1, nav and screens in words;
+part 2, the finished sketches checked with `sketch_shots.py` and the theme: primary, sidebar and AI colour), its
+step-23 theme re-check (only when the theme was not approved at Gate B or has changed since) and **Gate C · First
+journey** all go to the person in the chat. Log each answer in
 `decision-log.md` and `context-log.md`. Its "Unattended run" rule stays as the skill defines it.
 
 When you hand work to helper agents or background jobs and have nothing else to do, create
@@ -287,21 +289,23 @@ Remove the autopilot flag, then:
 - Phase 0 intake goes to the person (one question round), **without asking again where the asks live**: that was
   answered at Setup 2b. Phase 1 reads every linked Slack thread, Gmail thread,
   Drive file and meeting note in full into `raw-asks.md`; then the problem and **Gate A**, the solution and
-  structure and **Gate B** (both the person, in the chat), data and behaviour, and the BRD (`brd.md`, structure from
+  structure and **Gate B** (both the person, in the chat; Gate B in two parts, and step 19a sets up the logo,
+  theme, photos and `build/app/` before the sketches, so Phase 7 grows from them), data and behaviour, and the BRD (`brd.md`, structure from
   `references/brd-template.md`).
 - When the BRD is done: write the skill's "BRD v<N>" Observability row (`phase understand`, `gate g1`), make the
   BRD `.docx` (`brd.md` + `glossary.md` + `decision-log.md`, with the POC ID in its title block) in `01-prototype/`, and
   write **M1 · G1** (the BRD, `type brd`, and the client sources from `raw-asks.md` as inputs; with notification).
 - **G1 · BRD.** Send the BRD `.docx` in the chat. Show: the problem in three lines, the 2–3 solutions and the hero journey, the counts (screens, objects,
-  automations, agents, connectors), the Gate A and Gate B answers (one line each), and the
+  automations, agents, connectors), the Gate A and Gate B answers (one line each, the approved theme included), and the
   open assumptions. Ask: **Approve the BRD and build the HTML prototype** / **Request changes**. Changes → the
   decision log first, then `brd.md`, then G1 again.
 
 ## 1b · HTML prototype (poc-solution-to-prototype, Phase 7)
 
 - Run `python3 "$O/session_log.py" mark-start poc-solution-to-prototype --ledger "$LG"` first, so the prototype's
-  Observability row starts here. The skill continues from Phase 7 on the approved BRD: the client's Orbit ES theme (step 23, the person approves
-  the theme), the hero journey, **Gate C** (critique round, then the person clicks through and reacts), the
+  Observability row starts here. The skill continues from Phase 7 on the approved BRD: it completes the client's Orbit ES theme
+  (step 23; approved at Gate B, so the person is asked again only if it was not or has changed), makes the Gate B
+  sketches in `build/app/` work, starting with the hero journey, **Gate C** (critique round, then the person clicks through and reacts), the
   rest of the screens, the review loop, and the independent final check by a separate agent, until it is clean.
 - **Its "publish it as the artifact" and step 27 "Deliver"** are replaced here: save the built prototype as
   `01-prototype/<slug>-prototype.html` and show it in the chat (as a file, or an artifact where the session offers

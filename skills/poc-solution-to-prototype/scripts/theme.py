@@ -178,7 +178,7 @@ def main():
         lt[k] = darken_until(lt[k], bg)
     # sidebar
     if client.get("sidebar") == "dark":
-        side = rgb2hex(fit(0.2, min(pC, 0.03), pH))
+        side = rgb2hex(fit(0.225, min(pC, 0.07), pH))      # a deep shade of the brand, not a neutral black
         lt.update({"bg-navigation": side, "text-navigation-primary": "#ffffff",
                    "text-navigation-secondary": "#ffffffcc", "text-navigation-tertiary": "#ffffff99",
                    "text-navigation-quaternary": "#ffffff66", "bg-navigation-hover": "#ffffff14",
@@ -211,6 +211,8 @@ def main():
     aH = cfg["ai_hue"] if cfg["ai_hue"] is not None else rgb2oklch(hex2rgb(lt["ai-dot"])[0])[2]
     lt["ai-mark"] = rgb2hex(fit(0.935, 0.055, aH))      # the AI logo's muted circle (LGI: #F5E9B8)
     lt["bg-ai"] = lt["bg-secondary"]
+    # the AI card is a brand-solid block, except where the brand is red, orange or too light for white text: there it would read as an alarm or not read at all, so it takes a deep ink
+    if (pC > 0.06 and (pH < 60 or pH > 345)) or contrast("#ffffff", prim) < 4.5: lt["kt-ai-bg"] = tint(0.30, 0.035)
     if client.get("sidebar") == "dark":
         lt["rail-sel"] = "#ffffff1f"
         for k in ("bg-navigation-selected", "secondary-nav-main-selected-bg"): lt[k] = "#ffffff1f"

@@ -3,6 +3,13 @@
 .ux-shell{display:flex;height:100vh;background:var(--bg-workspace)}
 .ux-shell .es-rail{flex:none}
 .ux-main{flex:1;min-width:0;overflow:auto}
+/* end customer's portal: a slim top bar instead of the rail */
+.ux-shell.is-portal{flex-direction:column}
+.ux-shell.is-portal .es-rail{flex-direction:row;width:auto;height:56px;box-sizing:border-box;padding:0 20px;gap:8px;align-items:center}
+.ux-shell.is-portal .es-rail>*{margin:0!important}
+.ux-shell.is-portal .es-rail .gap{flex:1}
+.ux-shell.is-portal .es-rail .ux-plink{width:auto;padding:0 12px;font-size:13px}
+.ux-shell.is-portal .ux-main{min-height:0}
 .ux-page{padding:20px 20px 24px;display:flex;flex-direction:column;gap:16px;min-width:0}
 /* assistant: an overlay on top of the page, never a column that pushes the content */
 .ux-pane{position:fixed;top:8px;right:8px;bottom:8px;width:400px;z-index:950;box-sizing:border-box;border-radius:var(--radius-xl,14px);box-shadow:var(--shadow-copilot);overflow:hidden;animation:ux-slidein .22s ease}
@@ -168,3 +175,87 @@
 .ux-ask:hover{filter:brightness(1.08)}
 .ux-ask .es-ic{width:15px!important;height:15px!important;transform:rotate(90deg);color:inherit}
 .ux-ask kbd{font:inherit;font-size:11px;font-weight:400;opacity:.66}
+
+/* ================= layout kit (a-kit.js): one neat look from the first sketch to the final build ================= */
+.ux-shell.is-labels .es-rail{width:216px;align-items:stretch;padding:12px 10px}
+.ux-shell.is-labels .es-rail button{width:auto;height:36px;justify-content:flex-start;gap:10px;padding:0 10px;font:400 13px/20px var(--font-sans);position:relative;display:flex;align-items:center}
+.ux-shell.is-labels .es-rail button:last-child{height:44px}
+.ux-shell.is-labels .es-rail button:not(.is-active){color:var(--text-navigation-secondary)}
+.ux-shell.is-labels:not(.is-cust) .ux-page{padding-right:44px}
+.ux-lb{color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.es-rail img{border-radius:8px}
+.no-ask~.ux-ask{display:none!important}
+/* phone persona ("device":"phone"): one 430 px column, bar on top, items at the bottom, large targets */
+.ux-shell.is-phone{flex-direction:column;max-width:430px;margin:0 auto;position:relative}
+.ux-shell.is-phone .es-rail{flex-direction:row;width:auto;height:56px;box-sizing:border-box;padding:0 12px;gap:6px;align-items:center}.ux-shell.is-phone .es-rail>*{margin:0!important}.ux-shell.is-phone .es-rail .gap{flex:1}
+.ux-shell.is-phone .ux-main{min-height:0;flex:1}.ux-shell.is-phone:has(.ux-tabbar) .ux-main{margin-bottom:64px}
+.ux-shell.is-phone .ux-page{padding:16px 14px}
+.ux-tabbar{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;justify-content:space-around;z-index:5}
+.ux-shell.is-phone .es-rail .ux-tabbar button{flex:1;width:auto;height:64px;display:grid;justify-items:center;align-content:center;gap:4px;font:400 12px/16px var(--font-sans);background:none!important;color:var(--text-navigation-secondary);position:relative}.ux-shell.is-phone .es-rail .ux-tabbar .is-active{color:var(--text-navigation-selected)!important;font-weight:500}
+.kt-phone{display:flex;flex-direction:column;gap:12px;min-height:calc(100vh - 104px)}.kt-phone>.foot{margin-top:auto;display:grid;gap:10px;position:sticky;bottom:0}
+.kt-big{height:60px;border:0;border-radius:14px;font:500 17px/26px var(--font-sans);background:var(--bg-primary);color:var(--text-primary);display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}.kt-big.main{background:var(--bg-brand-solid);color:var(--text-primary_on-brand,#fff)}
+.kt-ai .es-btn--outline,.kt-ai .es-btn--tertiary{background:transparent!important;color:inherit!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)!important}.kt-ai .es-btn--primary{background:#fff!important;color:#1b1f27!important}
+.kt-pane>.ux-sub+div,.kt-pane>.ux-sub+section{margin-top:8px}
+.kt-i{display:inline-grid;place-items:center;color:var(--text-tertiary);flex:none}
+.kt-ic{width:34px;height:34px;border-radius:9px;background:var(--bg-tertiary);color:var(--text-primary);display:inline-grid;place-items:center;flex:none}
+.kt-n,.kt-none{font:400 13px/20px var(--font-sans);color:var(--text-secondary)}.kt-none{margin:6px 0 0}
+.kt-photo{width:100%;height:150px;object-fit:cover;border-radius:12px;display:block}
+.kt-pane{background:var(--bg-primary);border-radius:12px;padding:16px 18px;min-width:0}
+.kt-pane h4{margin:0 0 4px;font:500 15px/22px var(--font-sans);color:var(--text-primary);display:flex;align-items:center;gap:9px}
+.kt-ai{background:var(--kt-ai-bg,var(--bg-brand-solid));color:#fff;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.kt-ai small{font:400 12px/16px var(--font-sans);opacity:.78;display:flex;align-items:center;gap:8px}.kt-ai small i{width:6px;height:6px;border-radius:50%;background:var(--kt-dot,var(--ai-mark))}
+.kt-ai b{font:500 15px/22px var(--font-sans)}.kt-ai p{margin:0;font:400 13px/20px var(--font-sans);opacity:.88}
+.kt-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:.5px solid var(--border-secondary);min-width:0}.kt-row:first-of-type{border-top:0}
+.kt-kv{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 0;border-top:.5px solid var(--border-secondary);font:400 13px/20px var(--font-sans);color:var(--text-secondary)}.kt-kv>span{display:flex;align-items:center;gap:10px}.kt-kv b{font-weight:500;color:var(--text-primary);text-align:right;font-variant-numeric:tabular-nums}
+.kt-scroll{max-height:310px;overflow:auto;padding-right:4px}
+.kt-two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}.kt-two.is-even{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-two>.ux-col,.kt-cols>.ux-col{gap:16px}
+.kt-steps{display:flex;gap:20px;font:400 13px/20px var(--font-sans);color:var(--text-tertiary);flex-wrap:wrap}.kt-steps span{display:flex;align-items:center;gap:7px}.kt-steps .now{color:var(--text-primary);font-weight:500}
+.kt-steps i{width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--text-tertiary)}
+.kt-steps .done i,.kt-v .done i{background:var(--text-success-primary);box-shadow:none}.kt-steps .now i,.kt-v .now i{background:var(--bg-brand-solid);box-shadow:0 0 0 3px var(--bg-quaternary)}
+.kt-v{display:grid;margin-top:12px}.kt-v>div{display:grid;grid-template-columns:14px 1fr;gap:12px;padding-bottom:9px;position:relative}
+.kt-v i{width:9px;height:9px;border-radius:50%;margin-top:6px;box-shadow:inset 0 0 0 1px var(--text-tertiary);background:var(--bg-primary);z-index:1}
+.kt-v>div:not(:last-child):before{content:"";position:absolute;left:4px;top:12px;bottom:-8px;border-left:.5px solid var(--border-primary)}
+.kt-v b{font:400 13px/20px var(--font-sans);color:var(--text-secondary);display:block}.kt-v .now b{font-weight:500;color:var(--text-primary)}.kt-v span{font:400 13px/20px var(--font-sans);color:var(--text-secondary)}
+.kt-doc{background:var(--bg-tertiary);border-radius:10px;padding:14px}.kt-doc>div{background:var(--bg-primary);border-radius:6px;padding:14px 16px;display:grid}.kt-doc .ux-sub{padding:0 8px 6px}
+.kt-f{display:grid;grid-template-columns:120px 1fr;padding:6px 8px;border-radius:4px;font:400 13px/20px var(--font-sans);color:var(--text-primary)}.kt-f span{color:var(--text-tertiary)}
+.kt-f.hit{outline:1.5px solid var(--text-warning-primary);background:var(--bg-secondary)}.kt-f.bad{outline:1.5px solid var(--text-error-primary);background:var(--bg-secondary)}
+.kt-start{max-width:720px;margin:7vh auto 0;width:100%;display:flex;flex-direction:column;gap:26px}.kt-start .es-composer,.kt-chat .es-composer{width:auto}
+.kt-hero{display:grid;justify-items:center;text-align:center;gap:4px}.kt-hero p{margin:0;font:400 17px/26px var(--font-sans);color:var(--text-secondary)}.kt-hi{font:500 28px/36px var(--font-sans);letter-spacing:-.01em;color:var(--text-primary);margin:0}
+.kt-orb{width:112px;height:112px;position:relative;display:grid;place-items:center;margin-bottom:10px}.kt-orb img{width:58px;height:58px;object-fit:contain;border-radius:16px;animation:ktb 4s ease-in-out infinite}
+.kt-orb i{position:absolute;inset:0;border-radius:50%;outline:2px dotted var(--bg-brand-solid);outline-offset:-2px;opacity:.35;animation:kts 40s linear infinite}.kt-orb i+i{inset:13px;outline-color:var(--icon-ai);opacity:.6;animation:kts 28s linear infinite reverse}
+@keyframes kts{to{transform:rotate(360deg)}}@keyframes ktb{50%{transform:scale(1.04)}}@media (prefers-reduced-motion:reduce){.kt-orb *{animation:none}}
+.kt-qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kt-qa button{border:0;text-align:left;border-radius:12px;background:var(--bg-primary);padding:16px;display:grid;gap:6px;cursor:pointer;font:400 13px/20px var(--font-sans);color:var(--text-secondary);align-content:start}.kt-qa b{font:500 15px/22px var(--font-sans);color:var(--text-primary)}
+.kt-qa .main{background:var(--bg-brand-solid);color:var(--text-primary_on-brand,#fff)}.kt-qa .main b{color:inherit}.kt-qa .main span:last-child{opacity:.82}.kt-qa .main .kt-ic{background:rgba(255,255,255,.14);color:inherit}.kt-qa button:hover{filter:brightness(.98)}
+.kt-solo,.kt-cc{height:calc(100vh - 60px);display:grid}.kt-cc{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:16px}
+.kt-chat{display:flex;flex-direction:column;gap:14px;min-height:0}.kt-chat>.th{flex:1;overflow:auto;padding-top:8px}.kt-chat .in{max-width:480px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:16px;box-sizing:border-box}
+.kt-solo .in{max-width:720px}.kt-solo .th{padding-top:5vh}
+.kt-turn{display:flex;gap:10px;align-items:flex-start}.kt-turn.me{justify-content:flex-end}
+.kt-say{max-width:84%;background:var(--bg-quaternary);border-radius:16px 16px 4px 16px;padding:10px 14px;font:400 14px/21px var(--font-sans);color:var(--text-primary)}.kt-ans{font:400 14px/21px var(--font-sans);color:var(--text-primary);background:var(--bg-primary);border-radius:16px 16px 16px 4px;padding:10px 14px;max-width:84%;min-width:0;box-sizing:border-box}
+.kt-mark{width:28px;height:28px;border-radius:50%;background:var(--ai-mark);color:var(--text-primary);display:grid;place-items:center;flex:none}.kt-note{font:400 12px/18px var(--font-sans);color:var(--text-tertiary);text-align:center}
+.kt-canvas{background:var(--bg-primary);border-radius:12px;display:flex;flex-direction:column;min-height:0;overflow:hidden}.kt-canvas>header{padding:16px 22px 14px;border-bottom:.5px solid var(--border-secondary);display:grid;gap:10px}
+.kt-canvas h2{margin:0;font:500 20px/28px var(--font-sans);color:var(--text-primary);display:flex;align-items:center;gap:10px}.kt-canvas .kt-steps{gap:14px;font-size:12px}
+.kt-canvas>.bd{flex:1;overflow:auto;padding:20px 22px;display:flex;flex-direction:column;gap:18px}.kt-canvas>footer{padding:12px 22px;border-top:.5px solid var(--border-secondary);display:flex;align-items:center;gap:12px}
+.kt-cols{display:grid;gap:16px;align-items:start}
+.kt-id .who{display:grid;justify-items:center;text-align:center;gap:4px;padding:8px 0 16px}.kt-id h2{margin:8px 0 0;font:500 20px/28px var(--font-sans);color:var(--text-primary)}.kt-id .who>span{font:400 13px/20px var(--font-sans);color:var(--text-tertiary)}.kt-id .who .ux-row{margin-top:8px}
+.kt-idl{display:grid;grid-template-columns:20px 1fr;gap:12px;padding:9px 0;border-top:.5px solid var(--border-secondary);font:400 13px/20px var(--font-sans);color:var(--text-primary)}.kt-idl .es-ic{color:var(--text-tertiary);margin-top:3px}.kt-idl small{display:block;font:400 12px/16px var(--font-sans);color:var(--text-tertiary)}
+.kt-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}.kt-tiles>div{background:var(--bg-secondary);border-radius:10px;padding:14px 16px;display:grid;gap:2px;justify-items:start}.kt-tiles>div>b{font:500 20px/28px var(--font-sans);color:var(--text-primary);margin-top:6px}.kt-tiles>div>span:not(.kt-ic){font:400 12px/16px var(--font-sans);color:var(--text-tertiary)}
+
+/* ---- panes fill the window; scrolling happens inside them, never on the page (sketch-standard.md) ----
+   Put data-panes on the grid that holds the panes (kit.cols and kit.two do it). In each column one card grows and scrolls inside:
+   the one with class kt-grow, or else the last card that is not the AI card. Phones and very small windows scroll the page as usual. */
+.kt-pane>h4{position:sticky;top:-16px;z-index:2;background:var(--bg-primary);margin:-16px -18px 0;padding:16px 18px 4px;border-radius:12px 12px 0 0}
+@media (min-width:1000px) and (min-height:600px){
+.ux-shell:not(.is-phone) .ux-page:has(>[data-panes]),.ux-shell:not(.is-phone) .ux-page:has(>.es-tcard:last-child){height:100%;box-sizing:border-box;overflow:hidden}
+.ux-page:has(>[data-panes])>*,.ux-page:has(>.es-tcard:last-child)>*{flex:none}
+.ux-shell:not(.is-phone) .ux-page>[data-panes]{flex:1 1 0;min-height:0;align-items:stretch;grid-template-rows:minmax(0,1fr)}
+.ux-shell:not(.is-phone) .ux-page>[data-panes]>*{min-height:0;overflow:auto;border-radius:12px}
+.ux-page>[data-panes]>.ux-col>*{flex:none}
+.ux-shell:not(.is-phone) .ux-page>[data-panes]>.ux-col:has(>.kt-grow)>.kt-grow,.ux-shell:not(.is-phone) .ux-page>[data-panes]>.ux-col:not(:has(>.kt-grow))>:nth-last-child(1 of :not(.kt-ai)){flex:1 1 auto;min-height:180px;overflow:auto}
+.ux-page>[data-panes]>.ux-col>[data-panes]{align-items:stretch}
+.ux-page>.es-tcard:last-child{flex:1 1 0;min-height:0}
+.ux-page>.es-tcard:last-child,.ux-page>[data-panes]>.ux-col>.es-tcard{display:flex;flex-direction:column;overflow:hidden!important}
+.ux-page .es-tcard>*{flex:none}.ux-page .es-tcard>.ux-tscroll{flex:1 1 auto;min-height:0;overflow:auto}
+.ux-tscroll thead th{position:sticky;top:0;z-index:1;background:var(--bg-primary)}
+[data-panes] .kt-scroll{max-height:none;overflow:visible;padding-right:0}
+}

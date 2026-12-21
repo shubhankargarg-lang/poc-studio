@@ -1,5 +1,5 @@
-/* Example screens in the ui-anatomy.md shape: title → KPI row → analysis row → full-width table; record page.
-   Replace with one screen-<name>.js per nav item. */
+/* How to call the App helpers (title, kpis, card, bars, insight, table, decision). NOT a layout to copy:
+   write one screen-<name>.js per screen from its screen brief (SKILL.md step 19). build.py leaves this file out. */
 (function () {
   var A = App, esc = A.esc, q = A.q;
   A.screens.home = function (s) {

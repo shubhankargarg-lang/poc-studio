@@ -1,7 +1,7 @@
 /* Starter shell — built only from Orbit ES components.
    Keep the shell; replace the screens. Write one screen-<name>.js per nav item, events.js for story events
    (Store.queue with a when-guard), and finish with zz-boot.js (App.render()).
-   Shell (ui-anatomy.md): cover → PlatformRail (logo, desks, updates, avatar) · bell top right of every page header · fluid page · floating assistant.
+   Shell (ui-anatomy.md): cover → PlatformRail (logo, desks, updates, avatar) · bell top right of every page header · fluid page · assistant tab on the right edge.
    Parts: PageHeader, StatCard row, analysis cards, StandardTable (two-line cells), Drawer, decision cards, Toast with Undo.
    Data comes only from window.DATA_PACK through Store; state survives reloads; story events wait for "Check for updates". */
 (function () {
@@ -21,7 +21,7 @@
   var inr = money, lakh = moneyShort;   // older names kept so screens written against them still work
   function q(s) { return "'" + String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'") + "'"; }
 
-  var App = window.App = { ic: ic, esc: esc, money: money, moneyShort: moneyShort, inr: inr, lakh: lakh, q: q, screens: {}, ui: {}, route: { page: "home" }, tableCfg: {} };
+  var App = window.App = { ic: ic, esc: esc, money: money, moneyShort: moneyShort, inr: inr, lakh: lakh, q: q, screens: {}, ui: {}, route: { page: null }, tableCfg: {} };
 
   // ---------------------------------------------------------------- imagery (references/imagery.md)
   // Files live in build/app/assets and arrive as window.ASSETS[name]. Missing files fall back to initials / monogram.
@@ -49,6 +49,10 @@
 
   // ---------------------------------------------------------------- persona scope
   App.persona = function () { var id = Store.get("persona"); return D.personas.filter(function (p) { return p.id === id; })[0] || D.personas[0]; };
+  // two apps on one data pack: a persona belongs to an app ("app", or customer / staff from "cust"). The cover opens an app; the avatar menu switches people inside it only.
+  App.appOf = function (p) { return p.app || (p.cust ? "customer" : "staff"); };
+  App.apps = function () { return D.personas.map(App.appOf).filter(function (a, i, l) { return l.indexOf(a) === i; }); };
+  App.hasAsk = function () { var p = App.persona(); return p.assistant != null ? !!p.assistant : !p.cust && p.device !== "phone"; };
   App.inScope = function (rec) {
     var sc = App.persona().scope; if (!sc) return true;
     if (rec.branch && rec.branch === sc.branch) return true;
@@ -65,15 +69,23 @@
   };
   try { var saved = JSON.parse(localStorage.getItem(KEY + "-route") || "null"); if (saved && saved.page) App.route = saved; } catch (e) {}
 
+  // nav per persona: an item shows for the personas it names; each persona lands on their first item
+  App.nav = function () { var id = App.persona().id; return D.nav.filter(function (n) { return !n.personas || n.personas.indexOf(id) > -1; }); };
+  App.fixRoute = function () {
+    var root = String(App.route.page || "").split("-")[0], nav = App.nav();
+    if (!nav.some(function (n) { return n.id === root; })) App.route = { page: (nav[0] || D.nav[0]).id, id: null };
+  };
+
   // ---------------------------------------------------------------- render
   function render() {
-    var s = Store.get();
+    var s = Store.get(); App.fixRoute();
     var cover = document.getElementById("cover"), shell = document.getElementById("shell"), ask = document.getElementById("askBtn");
     if (!s.entered) { cover.innerHTML = App.cover(); cover.hidden = false; shell.hidden = true; ask.style.display = "none"; return; }
     cover.hidden = true; cover.innerHTML = ""; shell.hidden = false; ask.style.display = App.askOpen ? "none" : "";
+    shell.classList.toggle("is-portal", App.persona().shell === "portal"); shell.classList.toggle("is-cust", !!App.persona().cust); shell.classList.toggle("is-phone", App.persona().device === "phone"); shell.classList.toggle("no-ask", !App.hasAsk()); shell.classList.toggle("is-labels", D.meta.rail !== "icons" && App.persona().shell !== "portal" && App.persona().device !== "phone");
     renderRail(s);
-    var fn = App.screens[App.route.page] || App.screens.home;
-    document.documentElement.toggleAttribute("data-home", !App.screens[App.route.page] || App.route.page === "home");   // a greeting title is allowed on the agent home only (craft.md §10)
+    var fn = App.screens[App.route.page] || function () { return App.title("Screen not built: " + esc(App.route.page)); };
+    document.documentElement.toggleAttribute("data-home", App.route.page === "home");   // a greeting title is allowed on the agent home only (craft.md §10)
     var main = document.getElementById("main"), y = main.scrollTop;
     main.innerHTML = '<div class="ux-page' + (App.fullHeight ? " ux-fill" : "") + '">' + fn(s, App.route.id) + "</div>";
     main.scrollTop = y;
@@ -93,15 +105,22 @@
     return (Store.get(n.list) || []).filter(function (r) { return r.status === "Needs you" && App.inScope(r); }).length;
   };
   function renderRail(s) {
-    var cur = App.route.page.split("-")[0], unread = App.notes().filter(function (n) { return !n.read; }).length, pend = Store.pending(), p = App.persona();
+    var cur = App.route.page.split("-")[0], unread = App.notes().filter(function (n) { return !n.read; }).length, pend = Store.pending(), p = App.persona(), lb = function (t) { return D.meta.rail === "icons" || p.shell === "portal" || p.device === "phone" ? "" : '<span class="ux-lb">' + esc(t) + "</span>"; };
     var logo = window.CLIENT_LOGO ? '<img src="' + window.CLIENT_LOGO + '" alt="' + esc(D.meta.client) + '" style="width:40px;height:40px;object-fit:contain">' : "";
+    // phone: logo, updates and avatar on top; the derived items (two or more) as a bar at the bottom
+    if (p.device === "phone") {
+      document.getElementById("rail").innerHTML = logo + '<span class="gap"></span><button title="Check for updates" onclick="App.checkUpdates()">' + ic("sync", "lg") + (pend ? '<span class="pip" style="background:var(--icon-ai)">' + pend + "</span>" : "") + '</button><button title="' + esc(p.name) + '" onclick="App.avatarMenu(event)">' + App.avatar(p, 32) + "</button>" +
+        (App.nav().length > 1 ? '<div class="ux-tabbar">' + App.nav().map(function (n) { var b = App.badge(n.id, s); return '<button class="' + (cur === n.id ? "is-active" : "") + '" onclick="App.go(\'' + n.id + '\')">' + ic(n.icon, "lg") + "<span>" + esc(n.label) + "</span>" + (b ? '<span class="pip">' + b + "</span>" : "") + "</button>"; }).join("") + "</div>" : "");
+      return;
+    }
     document.getElementById("rail").innerHTML =
       '<span style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-bottom:8px">' + logo + "</span>" +
-      D.nav.map(function (n) { var b = App.badge(n.id, s);
-        return '<button class="' + (cur === n.id ? "is-active" : "") + '" title="' + esc(n.label) + '" onclick="App.go(\'' + n.id + '\')">' + ic(n.icon, "lg" + (cur === n.id ? " fill" : "")) + (b ? '<span class="pip">' + b + "</span>" : "") + "</button>"; }).join("") +
+      App.nav().map(function (n) { var b = App.badge(n.id, s);
+        if (p.shell === "portal") return App.nav().length < 2 ? "" : '<button class="ux-plink' + (cur === n.id ? " is-active" : "") + '" onclick="App.go(\'' + n.id + '\')">' + esc(n.label) + "</button>";
+        return '<button class="' + (cur === n.id ? "is-active" : "") + '" title="' + esc(n.label) + '" onclick="App.go(\'' + n.id + '\')">' + ic(n.icon, "lg" + (cur === n.id ? " fill" : "")) + lb(n.label) + (b ? '<span class="pip">' + b + "</span>" : "") + "</button>"; }).join("") +
       '<span class="gap"></span>' +
-      '<button title="Check for updates' + (pend ? " (" + pend + " waiting)" : "") + '" onclick="App.checkUpdates()">' + ic("sync", "lg") + (pend ? '<span class="pip" style="background:var(--icon-ai)">' + pend + "</span>" : "") + "</button>" +
-      '<button title="' + esc(p.name + " · " + p.role) + '" onclick="App.avatarMenu(event)" style="margin-top:4px">' + App.avatar(p, 32) + "</button>";
+      '<button title="Check for updates' + (pend ? " (" + pend + " waiting)" : "") + '" onclick="App.checkUpdates()">' + ic("sync", "lg") + lb("Check for updates") + (pend ? '<span class="pip" style="background:var(--icon-ai)">' + pend + "</span>" : "") + "</button>" +
+      '<button title="' + esc(p.name + " · " + p.role) + '" onclick="App.avatarMenu(event)" style="margin-top:4px">' + App.avatar(p, 32) + lb(p.name) + "</button>";
   }
 
   // ---------------------------------------------------------------- cover
@@ -115,12 +134,14 @@
       "<h1>" + esc(c.promise || D.meta.product) + "</h1><p>" + esc(c.sub || "") + "</p></div>" +
       '<div class="ux-cover__side"><div class="ux-cover__box">' + (window.CLIENT_LOGO ? '<img src="' + window.CLIENT_LOGO + '" alt="' + esc(D.meta.client) + '" style="height:56px;object-fit:contain;align-self:flex-start">' : "") +
       '<div class="es-ph"><div><h1>' + esc(D.meta.product) + "</h1></div></div>" +
+      (App.apps().length > 1 ? App.apps().map(function (a, i) { var x = D.personas.filter(function (y) { return App.appOf(y) === a; })[0], nm = (D.meta.apps || {})[a] || (a === "customer" ? "Customer app" : a === "staff" ? "Staff app" : a);
+        return '<button class="es-btn es-btn--' + (i ? "outline" : "primary") + '" onclick="App.enter(\'' + x.id + '\')">Open the ' + esc(nm) + "</button>"; }).join("") :
       '<label class="es-field">' + ic("person", "sm") + '<input value="' + esc(c.login || p.name.toLowerCase().replace(" ", ".") + "@client.com") + '" readonly></label>' +
       '<label class="es-field">' + ic("lock", "sm") + '<input type="password" value="••••••••••" readonly></label>' +
-      '<button class="es-btn es-btn--primary" onclick="App.enter()">Sign in</button>' +
+      '<button class="es-btn es-btn--primary" onclick="App.enter()">Sign in</button>') +
       '<span class="ux-sub">' + esc(D.meta.todayLabel || "") + "</span></div></div></div>";
   };
-  App.enter = function () { Store.set("entered", true); };
+  App.enter = function (id) { if (id) Store.set("persona", id); Store.set("entered", true); };
 
   // ---------------------------------------------------------------- header, KPIs, cards
   // notification bell: always the last item at the top right of the page header, never in the rail
@@ -146,7 +167,7 @@
   // StatCard exactly: label · figure · one change line (delta + comparison) · sparkline (only when the row has a series)
   App.kpis = function (items) {
     var spark2 = items.some(function (k) { return k.spark && k.spark.length; });
-    return '<div class="es-xstats">' + items.map(function (k) {
+    return '<div class="es-xstats" style="grid-template-columns:repeat(' + items.length + ',minmax(0,1fr))">' + items.map(function (k) {
       var d = null;
       return '<div class="es-xstat' + (k.onclick ? " is-click" : "") + (k.active ? " is-active" : "") + '"' + (k.onclick ? ' onclick="' + k.onclick + '"' : "") + ">" +
         "<small>" + esc(k.label) + "</small><b>" + k.value + "</b>" + '<span class="es-xstat__d">' + (k.delta ? '<span class="' + (k.tone || "") + '">' + esc(k.delta) + "</span>" : "") + (k.delta && k.line ? '<span class="es-xstat__sep"> · </span>' : "") + (k.line ? '<span class="es-xstat__line">' + esc(k.line) + "</span>" : "") + "</span>" +
@@ -203,7 +224,7 @@
       : '<tr><td colspan="' + (cfg.cols.length + 1) + '"><div class="es-empty">Nothing here. Clear the search or filters.</div></td></tr>') + "</tbody>";
     var foot = '<div class="es-tfoot"><span>' + (rows.length ? (st.page * ps + 1) + "–" + Math.min(rows.length, st.page * ps + ps) + " of " + rows.length : "0 of 0") + (cfg.sorts ? " · Sorted by " + esc(cfg.sorts[st.sort].label.toLowerCase()) : "") + "</span>" +
       '<span class="es-pager"><button class="es-icbtn" ' + (st.page ? "" : "disabled") + ' onclick="App.tablePage(' + k + ',-1)">' + ic("chevron_left", "xs") + '</button><span class="ux-sub">Page ' + (st.page + 1) + " of " + pages + '</span><button class="es-icbtn" ' + (st.page < pages - 1 ? "" : "disabled") + ' onclick="App.tablePage(' + k + ',1)">' + ic("chevron_right", "xs") + "</button></span></div>";
-    return '<div class="es-tcard">' + head + tool + '<div><table class="es-table es-table--platform" style="width:100%;table-layout:fixed">' + th + tb + "</table></div>" + foot + "</div>";
+    return '<div class="es-tcard">' + head + tool + '<div class="ux-tscroll"><table class="es-table es-table--platform" style="width:100%;table-layout:fixed">' + th + tb + "</table></div>" + foot + "</div>";
   };
   App.cell = function (a, b) { return '<div class="ux-cell"><b class="ux-clip">' + a + '</b><small class="ux-clip">' + (b || "") + "</small></div>"; };
   App.tableTab = function (key, t) { App.ui[key].tab = t; App.ui[key].page = 0; render(); };
@@ -233,15 +254,16 @@
   App.avatarMenu = function (ev) {
     ev.stopPropagation(); var p = App.persona();
     menu(ev.currentTarget, [{ head: '<div class="ux-strong">' + esc(p.name) + '</div><div class="ux-sub">' + esc(p.role) + "</div>" }, { sep: 1 }]
-      .concat(D.personas.map(function (x) { return { label: "Switch to " + x.name + " · " + x.role.split(",")[0], icon: x.id === p.id ? "check" : "swap_horiz", act: function () { if (x.id !== p.id) { Store.set("persona", x.id); App.toast("Now viewing as " + x.name + (x.scopeLabel ? ": " + x.scopeLabel : "")); } } }; }))
+      .concat(D.personas.filter(function (x) { return App.appOf(x) === App.appOf(p); }).map(function (x) { return { label: "Switch to " + x.name + " · " + x.role.split(",")[0], icon: x.id === p.id ? "check" : "swap_horiz", act: function () { if (x.id !== p.id) { Store.set("persona", x.id); App.toast("Now viewing as " + x.name + (x.scopeLabel ? ": " + x.scopeLabel : "")); } } }; }))
       .concat([{ sep: 1 }, { label: document.documentElement.getAttribute("data-theme") === "dark" ? "Light appearance" : "Dark appearance", icon: "contrast", act: function () { var h = document.documentElement; h.setAttribute("data-theme", h.getAttribute("data-theme") === "dark" ? "light" : "dark"); } },
-        { label: "Reset to start", icon: "restart_alt", act: function () { App.resetAll(); } }, { label: "Log out", icon: "logout", act: function () { Store.set("entered", false); } }]), false);
-    var m = document.querySelector("#layer .es-menu"); var r = ev.currentTarget.getBoundingClientRect(); m.style.left = (r.right + 8) + "px"; m.style.top = Math.max(8, r.bottom - m.offsetHeight) + "px";
+        { label: "Reset to start", icon: "restart_alt", act: function () { App.resetAll(); } }, { label: App.apps().length > 1 ? "Log out or open the other app" : "Log out", icon: "logout", act: function () { Store.set("entered", false); } }]), false);
+    var m = document.querySelector("#layer .es-menu"); var r = ev.currentTarget.getBoundingClientRect(); var top = p.shell === "portal" || p.device === "phone";   // the portal keeps the avatar top right, so the menu opens under it
+    m.style.left = (top ? Math.max(8, r.right - m.offsetWidth) : r.right + 8) + "px"; m.style.top = (top ? r.bottom + 8 : Math.max(8, r.bottom - m.offsetHeight)) + "px";
   };
-  App.resetAll = function () { App.askOpen = false; App.askLog = []; App.route = { page: "home" }; try { localStorage.removeItem(KEY + "-route"); } catch (e) {} Store.reset(); Store.set("entered", false); };
+  App.resetAll = function () { App.askOpen = false; App.askLog = []; App.route = { page: null }; try { localStorage.removeItem(KEY + "-route"); } catch (e) {} Store.reset(); Store.set("entered", false); };
 
   // ---------------------------------------------------------------- notifications
-  App.notes = function () { return (Store.get("notifications") || []).filter(function (n) { return !n.retired; }); };
+  App.notes = function () { return (Store.get("notifications") || []).filter(function (n) { return !n.retired && (!n.to || n.to === App.persona().id); }); };   // "to": persona id keeps a staff notice out of the customer app
   App.notify = function (n, silent) {
     Store.update(function (s) { n.id = n.id || "n" + Date.now() + Math.round(Math.random() * 99); n.day = n.day || "Today"; s.notifications.unshift(n); });
     if (!silent) App.toast(n.text.length > 90 ? n.text.slice(0, 88) + "…" : n.text, null, { icon: "notifications", open: n.go });
@@ -286,7 +308,7 @@
     var again = !!document.querySelector("#layer .es-drawer");
     document.getElementById("layer").innerHTML = '<div class="es-scrim" style="position:fixed;inset:0;z-index:1000;background:rgba(22,20,19,.18)" onclick="App.close()"></div>' +
       '<aside class="es-drawer" style="position:fixed;right:0;top:0;bottom:0;z-index:1001;width:' + (o.width || 560) + 'px">' +
-      '<div class="es-drawer__hd"><span class="es-tcard__hd" style="padding:0;border:0"><span class="tile">' + ic(o.icon || "description", "sm") + "</span></span>" +
+      '<div class="es-drawer__hd">' +
       '<div class="ux-grow"><h3>' + esc(title) + "</h3>" + (o.sub ? '<div class="ux-sub">' + o.sub + "</div>" : "") + '</div><button class="es-icbtn" onclick="App.close()">' + ic("close") + "</button></div>" +
       '<div class="es-drawer__bd" id="drawerBd">' + body + "</div>" + (foot ? '<div class="es-drawer__ft">' + foot + "</div>" : "") + "</aside>";
     if (again) document.querySelector("#layer .es-drawer").style.animation = "none";
@@ -310,6 +332,7 @@
   };
 
   // ---------------------------------------------------------------- decision cards (situations.md)
+  // o.sendBack and o.reject hold the options of App.sendBack / App.reject and add those buttons to the footer (action-surfaces.md).
   // o: {title, sub, terms, numbers:[[label,value,limit,tone]], recommendation, conditions:[...], attest, button, onOk, note}
   App.decision = function (o) {
     var body = (o.terms ? '<div class="ux-terms">' + o.terms + "</div>" : "") +
@@ -321,34 +344,37 @@
         return '<label class="es-checkrow"><input type="checkbox" class="es-check dc-cond" onchange="App.dcCheck()"><b style="font-weight:400">' + esc(c) + "</b></label>"; }).join("") + "</div>" : "") +
       '<div class="ux-sub" style="margin:16px 0 6px">Note (optional)</div><label class="es-field es-field--area" style="height:64px"><textarea id="dcNote" placeholder="Add a note for the record" style="width:100%;height:100%;border:0;resize:none;background:transparent;font:inherit"></textarea></label>' +
       '<label class="es-checkrow" style="margin-top:14px"><input type="checkbox" class="es-check" id="dcAttest" onchange="App.dcCheck()"><b>' + esc(o.attest || "I have reviewed the documents and the checks above") + "</b></label>";
-    var foot = '<button class="es-btn es-btn--outline" onclick="App.close()">Cancel</button><button class="es-btn es-btn--primary" id="dcOk" disabled>' + esc(o.button) + "</button>";
+    var foot = (o.reject ? '<button class="es-btn es-btn--outline" id="dcRej">Reject</button>' : "") + (o.sendBack ? '<button class="es-btn es-btn--outline" id="dcBack">Send back</button>' : "") + (o.reject || o.sendBack ? "" : '<button class="es-btn es-btn--outline" onclick="App.close()">Cancel</button>') + '<button class="es-btn es-btn--primary" id="dcOk" disabled>' + esc(o.button) + "</button>";
     App.modal(o.title, body, foot, { width: o.width || 540, sub: o.sub });
+    if (o.reject) document.getElementById("dcRej").onclick = function () { App.reject(o.reject); };
+    if (o.sendBack) document.getElementById("dcBack").onclick = function () { App.sendBack(o.sendBack); };
     App.dcCheck = function () {
       var ok = document.getElementById("dcAttest").checked && Array.prototype.every.call(document.querySelectorAll(".dc-cond"), function (c) { return c.checked; });
       document.getElementById("dcOk").disabled = !ok;
     };
     document.getElementById("dcOk").onclick = function () { var note = document.getElementById("dcNote").value; close(); o.onOk(note); };
   };
-  // Send back: to whom, contact, drafted ask, items, reply-by, SLA paused
+  // Send back: {id, to:[who], contact:{who:text}, ask:{who:text}, items:{who:[...]}, by, sub, onOk(who, message)}; parts left out are not drawn
   App.sendBack = function (o) {
     var who = o.default || o.to[0];
     function paint() {
       var body = (o.to.length > 1 ? '<div class="ux-sub" style="margin-bottom:6px">Send back to</div><div class="es-seg" style="margin-bottom:12px">' + o.to.map(function (t) { return '<button class="' + (t === who ? "is-active" : "") + '" data-who="' + esc(t) + '">' + esc(t) + "</button>"; }).join("") + "</div>" : "") +
-        '<div class="ux-terms">' + ic("person", "sm") + esc(o.contact[who]) + "</div>" +
-        '<div class="ux-sub" style="margin:12px 0 6px">Message drafted by the Outreach agent</div><label class="es-field es-field--area" style="height:112px"><textarea id="sbMsg" style="width:100%;height:100%;border:0;resize:none;background:transparent;font:inherit">' + esc(o.ask[who]) + "</textarea></label>" +
-        '<div class="ux-sub" style="margin:12px 0 6px">Asked for</div><div class="ux-row" style="flex-wrap:wrap">' + (o.items[who] || []).map(function (x) { return '<span class="es-tag es-tag--neutral">' + ic("attach_file", "sm") + esc(x) + "</span>"; }).join("") + "</div>" +
-        '<div class="ux-num3" style="margin-top:12px"><div><small>Reply by</small><b>' + esc(o.by) + "</b></div><div><small>SLA while waiting</small><b>Paused</b></div><div><small>Nudge</small><b>After 24 h</b></div></div>";
-      App.modal("Send back " + o.id, body, '<button class="es-btn es-btn--outline" onclick="App.close()">Cancel</button><button class="es-btn es-btn--primary" id="sbOk">Send to ' + esc(who.toLowerCase()) + "</button>", { width: 540, sub: o.sub });
+        ((o.contact || {})[who] ? '<div class="ux-terms">' + ic("person", "sm") + esc(o.contact[who]) + "</div>" : "") +
+        '<div class="ux-sub" style="margin:12px 0 6px">Message, drafted for you</div><label class="es-field es-field--area" style="height:112px"><textarea id="sbMsg" style="width:100%;height:100%;border:0;resize:none;background:transparent;font:inherit">' + esc((o.ask || {})[who] || "") + "</textarea></label>" +
+        ((o.items || {})[who] ? '<div class="ux-sub" style="margin:12px 0 6px">Asked for</div><div class="ux-row" style="flex-wrap:wrap">' : "<div>") + ((o.items || {})[who] || []).map(function (x) { return '<span class="es-tag es-tag--neutral">' + ic("attach_file", "sm") + esc(x) + "</span>"; }).join("") + "</div>" +
+        (o.by ? '<div class="ux-num3" style="margin-top:12px"><div><small>Reply by</small><b>' + esc(o.by) + "</b></div><div><small>SLA while waiting</small><b>Paused</b></div><div><small>Nudge</small><b>After 24 h</b></div></div>" : "");
+      App.modal(o.id ? "Send back " + o.id : "Send back", body, '<button class="es-btn es-btn--outline" onclick="App.close()">Cancel</button><button class="es-btn es-btn--primary" id="sbOk">Send to ' + esc(who.toLowerCase()) + "</button>", { width: 540, sub: o.sub });
       document.querySelectorAll("[data-who]").forEach(function (b) { b.onclick = function () { who = b.dataset.who; paint(); }; });
       document.getElementById("sbOk").onclick = function () { var msg = document.getElementById("sbMsg").value; close(); o.onOk(who, msg); };
     }
     paint();
   };
+  // Reject: {id, reasons:[...], note, noteLabel, onOk(reason)}
   App.reject = function (o) {
     var body = '<div class="ux-sub" style="margin-bottom:6px">Reason (required)</div><div class="ux-col">' + o.reasons.map(function (r, i) {
       return '<label class="es-checkrow"><input type="radio" name="rj" class="es-check" value="' + esc(r) + '" onchange="document.getElementById(\'rjOk\').disabled=false"><b style="font-weight:400">' + esc(r) + "</b></label>"; }).join("") + "</div>" +
-      '<div class="ux-sub" style="margin:12px 0 6px">Note to the applicant</div><label class="es-field es-field--area" style="height:72px"><textarea style="width:100%;height:100%;border:0;resize:none;background:transparent;font:inherit">' + esc(o.note || "") + "</textarea></label>";
-    App.modal("Reject " + o.id, body, '<button class="es-btn es-btn--outline" onclick="App.close()">Cancel</button><button class="es-btn es-btn--primary" id="rjOk" disabled>Reject application</button>', { width: 500 });
+      '<div class="ux-sub" style="margin:12px 0 6px">' + esc(o.noteLabel || "Note") + '</div><label class="es-field es-field--area" style="height:72px"><textarea style="width:100%;height:100%;border:0;resize:none;background:transparent;font:inherit">' + esc(o.note || "") + "</textarea></label>";
+    App.modal(o.id ? "Reject " + o.id : "Reject", body, '<button class="es-btn es-btn--outline" onclick="App.close()">Cancel</button><button class="es-btn es-btn--primary" id="rjOk" disabled>Reject</button>', { width: 500 });
     document.getElementById("rjOk").onclick = function () { var v = document.querySelector("input[name=rj]:checked").value; close(); o.onOk(v); };
   };
 
@@ -362,7 +388,7 @@
   document.addEventListener("keydown", function (e) { if ((e.metaKey || e.ctrlKey) && (e.key === "j" || e.key === "J")) { e.preventDefault(); App.askOpen = !App.askOpen; render(); } });
   App.askHTML = function () {
     var starters = App.askStarters ? App.askStarters() : [];
-    var log = App.askLog.map(function (m) { return m.me ? '<div class="es-umsg" style="align-self:flex-end"><div>' + esc(m.text) + "</div></div>" : '<div class="es-amsg"><div class="es-amsg__body">' + m.html + "</div></div>"; }).join("");
+    var log = App.askLog.map(function (m) { return m.me ? '<div class="es-umsg" style="align-self:flex-end"><div>' + esc(m.text) + "</div></div>" : '<div class="es-amsg"><span class="es-xaiav es-xaiav--sm">' + ic("smart_toy", "sm") + '</span><div class="es-amsg__body">' + m.html + "</div></div>"; }).join("");
     return '<aside class="es-copilot" style="width:100%"><div class="es-copilot__hd"><span class="ux-strong ux-grow" style="padding-left:8px">Ask ' + esc(D.meta.product) + '</span><button class="es-icbtn" onclick="App.askLog=[];App.render()">' + ic("add_comment") + '</button><button class="es-icbtn" onclick="App.askOpen=false;App.render()">' + ic("close") + "</button></div>" +
       '<div class="es-copilot__bd" id="askBd" style="overflow:auto;display:flex;flex-direction:column;gap:12px;align-items:stretch;justify-content:flex-start;padding:12px">' +
       (log || '<div class="ux-col" style="margin-top:24px"><div style="font:400 24px/32px var(--font-serif)">What do you need to know?</div><div class="ux-sub">I can see the screen you are on.</div></div>') +

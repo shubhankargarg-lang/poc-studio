@@ -11,7 +11,7 @@
 5. **Limits are visible and set by the business.** Each action labelled agent does it / you approve / human only; dials with a live split of "agents act alone / sent to a person"; an always-human list locked by policy; approval gates drawn with their thresholds. Autonomy matches how ready the buyer is: an analog-to-digital buyer gets suggestion only.
 6. **It shows its work and says what it does not know.** Sources as chips; a collapsible trail ("Checked 6 things ›"); confidence in words; an uncertainty line ("X is not in my sources, so I'm asking you"); verbatim client quotes with timestamps where relevant.
 7. **It learns from corrections, with approval.** Correction → rule candidate → replay on past cases → approve → next case handled alone → roll back available.
-8. **Chat is part of the workspace.** Screen-aware; the answer is a working surface, not a bubble; ambiguity asked back as chips; the thread remembers ("and in Miami?"); chat edits the canvas; one message with two issues gets two answers.
+8. **Chat is part of the workspace.** Screen-aware; the answer leads to a working surface, not only words (messages still sit in bubbles, `craft.md` §5g); ambiguity asked back as chips; the thread remembers ("and in Miami?"); chat edits the canvas; one message with two issues gets two answers.
 
 9. **Every action carries its evidence.** A "Key agent actions" timeline on records: the reason in one line with source chips, the step, and one evidence object that opens (document page with the field marked, a certificate, a call transcript, a graph of linked records). Hand-offs are visible: one agent's output starts another's work on the same record.
 

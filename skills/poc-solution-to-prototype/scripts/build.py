@@ -27,6 +27,25 @@ MIME = {".png": "image/png", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".jp
 
 def read(p): return open(p, encoding="utf8").read()
 
+def check_nav(pack, app):
+    """The nav comes from the nav derivation table (SKILL.md step 16), never from the template."""
+    nav, people, bad = pack.get("nav") or [], [p.get("id") for p in pack.get("personas") or []], []
+    if not nav: bad.append("nav is empty")
+    code = "".join(read(p) for p in glob.glob(os.path.join(app, "*.js")) if os.path.basename(p) != "screen-example.js")
+    for n in nav:
+        name = n.get("label") or n.get("id")
+        if "REPLACE" in json.dumps(n): bad.append(f"'{name}' is still the template placeholder"); continue
+        if not n.get("function"): bad.append(f"'{name}' has no function: which row of the function table does it serve?")
+        if not n.get("personas"): bad.append(f"'{name}' names no personas")
+        for x in n.get("personas") or []:
+            if x not in people: bad.append(f"'{name}' names unknown persona '{x}'")
+        if n["id"] not in re.findall(r"screens(?:\.|\[['\"])([\w-]+)", code): bad.append(f"'{name}' has no screen")
+    for x in people:
+        mine = [n for n in nav if x in (n.get("personas") or [])]
+        if not mine: bad.append(f"persona '{x}' has nowhere to land")
+        if len(mine) > 5: print(f"[nav] warning: persona '{x}' has {len(mine)} items; the target is 5 or fewer")
+    if bad: raise SystemExit("Build stopped, nav not derived from the requirement (SKILL.md step 16):\n  - " + "\n  - ".join(bad))
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ds", required=True); ap.add_argument("--app", required=True); ap.add_argument("--out", required=True)
@@ -40,8 +59,9 @@ def main():
     tokens, bcss, bjs = read(os.path.join(a.ds, "tokens.css")), read(os.path.join(a.ds, "bundle.css")), read(os.path.join(a.ds, "bundle.js"))
     body = read(os.path.join(a.app, "index.html"))
     pack = json.load(open(os.path.join(a.app, "data-pack.json")))
+    check_nav(pack, a.app)
     appcss = read(os.path.join(a.app, "app.css")) if os.path.exists(os.path.join(a.app, "app.css")) else ""
-    extra = [p for p in sorted(glob.glob(os.path.join(a.app, "*.js"))) if os.path.basename(p) != "app.js"]
+    extra = [p for p in sorted(glob.glob(os.path.join(a.app, "*.js"))) if os.path.basename(p) not in ("app.js", "screen-example.js")]
     logo = ""
     for p in glob.glob(os.path.join(a.ds, "logo.*")):
         ext = os.path.splitext(p)[1].lower()

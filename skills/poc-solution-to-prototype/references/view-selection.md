@@ -24,7 +24,7 @@ Pick the view from **the user's first question** and **the shape of the thing th
 
 ## Persona and device
 
-- One data set, several roles → a persona switch; each persona's screen must differ in substance, or drop the persona.
+- One data set, several staff roles → a persona switch (end customers get their own app); each persona's screen must differ in substance, or drop the persona.
 - Ask where the user stands. A user on a warehouse floor with a phone needs a one-column, thumb-reachable layout; the content stays, the layout changes.
 
 ## Placement of detail
