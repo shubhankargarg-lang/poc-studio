@@ -1,6 +1,62 @@
 # Changelog
 
-Versions follow MAJOR.MINOR.PATCH: major when gates or phases change, minor when a rule, pattern or template is added, patch for wording fixes. Each entry names the POC that taught it.
+Versions follow MAJOR.MINOR.PATCH: major when gates or phases change, minor when a rule, pattern or template is added, patch for wording fixes. Each entry says what kind of POC taught it, never the client.
+
+## 1.14.0 · 21 Dec 2026 · chat bubbles on both sides, panes that fill the window
+Taught by: Himanshu ("in case of AI chat anywhere it should be left and right aligned and in message bubble"; "they should take full viewport so that scrolling happens inside them and not on the screen").
+- **AI chat:** every message in a bubble, person right, AI left, in every chat (craft.md §5g). Applied in the kit, the assistant pane and the base message components; the two archetype files that said otherwise are overruled. CraftCheck fails a chat that breaks it.
+- **Panes:** side-by-side panes reach the bottom of the window and scroll inside, titles stay in view, the page does not scroll (ui-anatomy.md). In the kit, for a page that is one table, and for any grid with `data-panes`. `sketch_shots.py` fails a desktop page that scrolls, a pane that stops short and a pane too small to scroll in.
+
+## 1.13.3 · 21 Dec 2026 · fixes from an independent test run
+Taught by: a fresh agent using 1.13.2 on a made-up lift maintenance company (map, phone and desk users).
+- **Home:** the two home kinds are for desk work; a map or a phone job may be the home with a written reason and a yes at Gate B, part 1.
+- **Two apps, one pack:** the cover opens each app and the avatar menu no longer offers staff a switch to a customer.
+- **Phone:** `device: "phone"` gives a phone column, bottom items and 60 px buttons; `sketch_shots.py` takes a size per screen.
+- **Maps:** blocked tiles no longer fail the check; pins lose their white squares; what to do when the area is smaller than one shape.
+- **AI card:** its buttons are readable; it takes a deep ink when the brand is red, orange or very light.
+- **Decision card** offers Reject and Send back; stat strip fits any number of cards; drawer titles lose a blank gap; `sketch_shots.py` fails faint text.
+- Rules that disagreed now agree: trendlines, rows per table, nine markers, reading order. The reference picture shows an approval as a decision card.
+
+## 1.13.2 · 21 Dec 2026 · the need decides the layout, nothing else
+Taught by: Himanshu ("layouts should be thought as per need of the POC and nothing else, no template as such").
+- Step 19: think the layout through from the need first, with its reason and one rejected option, and only then check it against the layout guide, which is a guide and not a menu.
+- 1.13.0 had let ready shapes in: the one-page profile row, the customer app's example items and the page shapes in the layout kit are gone. The kit holds parts only, with columns of any number and width.
+- `sketch_shots.py` fails a screen that has no layout reason, or the same reason as a different page.
+
+## 1.13.1 · 21 Dec 2026 · no client in the skill, no template by the back door
+Taught by: Himanshu ("I hope we have not fixed the template anywhere or mentioned client anywhere").
+- The reference boards showed a real client's screens; replaced with a made-up company from another industry, for finish only.
+- The latest client's name removed from the lessons, changelog and sketch standard; examples made neutral; a brand colour left in the layout kit replaced by the theme's own.
+- New rule under "When the person gives feedback later": nothing added to the skill may identify a client, with a search before packaging.
+- The left navigation is the place for derived items, not a fixed menu; another form is allowed with a logged reason.
+
+## 1.13.0 · 21 Dec 2026 · every sketch is neat and finished
+Taught by: Himanshu on a retail bank POC ("if it gives wireframes then it should be as neat as this").
+- **Standard:** new `references/sketch-standard.md` with two reference boards (eight screens of a made-up company) in `references/screens/sketch-*.jpg`. Sketches use the client theme, real components, faces, icons, words and numbers. Never grey boxes.
+- **Order:** new step 19a sets up logo, theme and photos before the first sketch; the theme is approved at Gate B. Steps 20, 23 and 24 finish and reuse that work.
+- **Gate B:** sketches cover every agreed screen and every stage of each primary journey, are introduced as "final look, buttons do not work yet", and are shown with the briefs, action inventory and coverage matrix, never without them.
+- **Layout kit:** `templates/app/a-kit.js` (`App.kit`): panes, AI card, steps, documents, centred chat, chat with canvas.
+- **Navigation shell:** items still come only from the derivation table; they are placed on the left with icon and label (`meta.rail: "icons"` for the narrow rail); the top-bar portal is only for one-page portals. A dark sidebar is now a deep shade of the brand, not near-black.
+- **Checker:** `scripts/sketch_shots.py` shoots, checks and tiles every screen.
+- **Notifications** can be addressed to one persona (`to`).
+- **Contradictions removed:** the assistant is a right-edge tab everywhere in the rules; stat cards are numbers only everywhere.
+
+## 1.12.1 · 21 Dec 2026 · primary journeys first, apps split by audience
+Taught by: Himanshu on a retail bank POC ("two apps, 1 customer facing and 1 internal bank facing"; "we need to show the primary journeys properly as asked in the original requirement").
+- **Primary journeys:** new step 9b and the ask-to-journey table. Every ask has its ordinary journey, clickable end to end; edge cases are twists inside one; the hero is one of them. Checked at Gate B, in the coverage matrix and in the final check.
+- **Packaging:** Gate A splits by audience first; use cases become sections or tabs; the decision reopens when the actor map changes. Customers no longer sit behind a persona switch in a staff app.
+- **Words:** a persona is a role; a named person is an example in the data.
+- **Changes ripple:** when a journey, persona or nav changes, every dependent table is updated before the next gate question.
+
+## 1.12.0 · 21 Dec 2026 · nav and screens come from the requirement
+Taught by: Himanshu on a retail bank POC ("the navbar and the UI creation should be done as per the requirement and not fixed template"). Two apps with different users got the same nav.
+Cause: step 10b (1.7.0) fixed a page chain before personas were studied; the final check (1.6.0) required a To-dos page; a KPI row was set for every list and record page; the template shipped a ready nav and page.
+- **Who acts:** new step 5b, the actor map, with the lead persona per solution confirmed at Gate A. Customer or staff is never assumed.
+- **Nav:** step 10b removed. Step 13 gives a function table; step 16 derives the nav per persona with a derivation table and a swap test; step 16b picks the home last, from two staff kinds or the customer's own item.
+- **Screens:** rule 14 rewritten; step 19 starts from a screen brief and drops any region without a function. Stat rows (18b), the manager's level, the To-dos page and the Follow-ups tab are conditional.
+- **Gate B** in two parts: nav and screens in words first, sketches only after they are agreed.
+- **Feedback rule:** every new rule says when it applies.
+- **Template and build:** per-persona nav, landing page and a portal shell for end customers; `build.py` stops on placeholder nav, an item with no function, persona or screen, and leaves `screen-example.js` out. Older builds need `personas` and `function` on each nav item before a rebuild.
 
 ## 1.11.1 · 15 Dec 2026 · cards separate by tone, not by a line
 Taught by: Himanshu still seeing a border around the stat cards in 1.11.0. Two causes: since 1.9.0 every card carried a 0.5px hairline ring (it renders as a full 1px line on a normal-density screen), and an older 1.8.0 metric-strip rule drew the stat strip's edge in the darker border colour.

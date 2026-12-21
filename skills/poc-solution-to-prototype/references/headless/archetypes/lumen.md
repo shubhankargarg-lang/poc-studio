@@ -1,4 +1,6 @@
 # 1. LUMEN - assistant / chat / copilot / Q&A over documents
+
+> **Our rule wins here:** in an AI chat both sides sit in message bubbles, the person right and the AI left (`references/craft.md` §5g). Ignore any line below that says otherwise.
 `<html data-archetype="lumen">` · surface: **clean, warm** · fonts: `bun add @fontsource-variable/inter @fontsource-variable/fraunces @fontsource-variable/jetbrains-mono`
 
 **Signature move.** The reading column IS the product. One centred column, max 720 wide, and everything else

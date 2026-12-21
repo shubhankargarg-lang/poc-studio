@@ -63,7 +63,7 @@ Rules the script applies (and you must keep when editing by hand):
 - Components and behaviour never change; their look follows `references/craft.md`.
 - Craft layer: neutrals and the three inks are tinted from the client (neutral hue if given, else brand hue) at low chroma, so the canvas reads as a cool or warm mist, never cream; the rail carries the brand and its selected item is a white wash on a dark rail or a white chip on a light one, never an accent fill; `--ai-mark` is the muted circle behind the AI logo.
 
-**Show the person** the theme (a screenshot of a sample screen in light) and get a yes on primary, sidebar and AI colour before building screens.
+**Show the person** the theme (a screenshot of a sample screen in light) and get a yes on primary, sidebar and AI colour. This happens with the sketches at Gate B, part 2.
 
 ## Step 3 — build
 
@@ -71,8 +71,10 @@ Start from `templates/app/` (copy it to `build/app/`):
 - Routing uses plain `#name` hashes (artifacts pass nothing else).
 - `index.html` — the shell (sidebar, main, layer for drawers and modals, toasts). Set `data-uses-map="true"` on the root div if any screen uses a map.
 - `app.js` — the framework: routing from the nav, `App.drawer`, `App.modal` (with tabs), `App.decision` (decision cards), `App.toast` (with Undo), story events via `Store.queue` / "Check for updates", Reset to start, persistence. Keep it.
-- `screen-<name>.js` — one file per screen, registering `App.screens["<nav id>"] = function(state){ return html }`.
-- `data-pack.json` — the single data pack (meta.today, nav, cast, records, events).
+- `a-kit.js` — the layout kit (`App.kit`): parts for drawing a layout already decided at step 19 (`sketch-standard.md`). No pages in it.
+- `screen-example.js` — shows how to call the helpers. It is not a layout to copy; `build.py` leaves it out.
+- `screen-<name>.js` — one file per screen, written from its screen brief, registering `App.screens["<nav id>"] = function(state){ return html }`.
+- `data-pack.json` — the single data pack (meta.today, nav, cast, records, events). Each `nav` item has `id`, `label`, `icon`, `personas` (ids who see it) and `function` (what they do there, from the nav derivation table). `meta.rail` is `"labels"` (default) or `"icons"`. **Two apps on one pack:** a persona belongs to an app (`"app"`, or customer / staff from `"cust"`); the cover offers one button per app (`meta.apps` names them) and the avatar menu switches people only inside the same app. A customer persona has `"cust": true`; a phone user has `"device": "phone"`; `"shell": "portal"` gives a slim top bar for a one-page portal. A notification may carry `"to": "<persona id>"` so it shows only to that person. A persona lands on their first item.
 - `app.css` — only layout glue; no new colours, sizes or components.
 
 Runtime (inlined by build.py):

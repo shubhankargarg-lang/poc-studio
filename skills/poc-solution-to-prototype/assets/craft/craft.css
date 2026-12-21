@@ -236,7 +236,8 @@ html[data-surface="hairline"] .es-layout__main, html[data-surface="hairline"] .u
 /* maps (Leaflet): flat controls and pins */
 .leaflet-container .leaflet-bar, .leaflet-container .leaflet-control-zoom, .leaflet-container .leaflet-control-layers, .pocmap .pocmap-views, .pocmap-views { box-shadow: 0 0 0 .5px var(--border-primary) !important; border: 0 !important; border-radius: 8px !important; overflow: hidden; }
 .leaflet-bar a { border-bottom: .5px solid var(--border-secondary) !important; color: var(--text-secondary) !important; }
-.pocmap-pin, .pocmap-pin > span { box-shadow: 0 0 0 2px var(--bg-primary) !important; }
+.pocmap-pin { box-shadow: none !important; background: none; }
+.pocmap-pin > span { box-shadow: 0 0 0 2px var(--bg-primary) !important; }
 .leaflet-popup-content-wrapper, .leaflet-tooltip { box-shadow: var(--e3) !important; border: 0 !important; border-radius: 10px !important; }
 /* no italics: the greeting name and notes stay upright (LGI) */
 .es-hero h2 i, .es-hero h2 em, .ux-xnote { font-style: normal !important; }
@@ -288,3 +289,11 @@ td .es-cap::first-letter, [role=row] .es-cap::first-letter, .es-xrow .es-cap::fi
 html:not([data-surface="hairline"]) { --ring: 0 0 0 0 transparent; --shadow-card: none; --shadow-card-hover: none; --shadow-panel: none; }
 html:not([data-surface="hairline"]) :is(.es-layout__main, .ux-main, .es-tcard, .es-card, .es-pane, .es-details, .es-xstats, .es-acard, .es-pcard, .ux-card, .ux-mapwrap, .es-xsug, .es-chart, .es-xchart, .ux-split .es-viewer) { box-shadow: none !important; border: 0 !important; outline: 0 !important; }
 html:not([data-surface="hairline"]) :is(.es-acard, .es-pcard, .ux-card--click):hover { box-shadow: none !important; background: var(--bg-primary_hover, var(--bg-secondary)) !important; }
+
+/* AI chat: both sides in message bubbles, the person right, the AI left (craft.md 5g) */
+.es-umsg { align-self: flex-end !important; background: var(--bg-quaternary) !important; border-radius: 16px 16px 4px 16px !important; padding: 10px 14px !important; max-width: 84% !important; font: 400 14px/21px var(--font-sans) !important; }
+.es-amsg { align-self: flex-start; max-width: 92%; }
+.es-amsg__body { background: var(--bg-primary); border-radius: 16px 16px 16px 4px; padding: 10px 14px; width: fit-content; max-width: 100%; box-sizing: border-box; font: 400 14px/21px var(--font-sans) !important; }
+.es-copilot .es-amsg__body, .ux-pane .es-amsg__body, .es-card .es-amsg__body, .es-pane .es-amsg__body { background: var(--bg-secondary); }
+.es-amsg { grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; }
+.es-amsg__body, .es-amsg__body p, .es-umsg, .es-umsg > div { text-align: left !important; color: var(--text-primary) !important; font: 400 14px/21px var(--font-sans) !important; }

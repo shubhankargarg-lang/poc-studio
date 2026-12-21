@@ -19,7 +19,7 @@ Read the request for the job, not the nouns: what does the person open this app 
 | MERIDIAN | things in places: fleet, field ops, sites | map fills the frame edge to edge |
 | ALMANAC | time: calendars, rosters, bookings | the grid is the first screen |
 | SIGNAL | work items: tickets, tasks, issues | list with status dots and assignees |
-| LUMEN | chatting with an assistant | the composer is the hero; no assistant bubble |
+| LUMEN | chatting with an assistant | the composer is the hero; both sides in bubbles (§5g) |
 | FOLIO | reading and writing documents | a 720 reading column |
 | ROSTER | people: directory, profiles, time off | rows of people, sections not cards |
 | VECTOR | watching systems: logs, monitoring | dark, hairline, dense |
@@ -45,7 +45,7 @@ Colour style: the client's brand lives in the **rail** (dark rail for dark or sa
 - **Flat finish (the LGI final demo, default):** no shadows and **no outline** on anything that sits in the page. Panes and cards are white on the tinted canvas, radius 12, and are told apart from the page **by tone alone** (`"surface": "tone"`, the default). Lines live only *inside* a card: 0.5px separators between sibling rows, between metric-strip cells and under a pane header. A card inside a pane is a sunken fill. Small controls keep their hairline edge (chips, secondary buttons, fields). Hover = a tone change, never a lift or a ring. Only true floating layers (menus, popovers, modals, the assistant overlay) get a lift. `"surface": "hairline"` brings back a 0.5px ring around cards for a client who wants it. CraftCheck fails an outlined card or pane, and any drop shadow on an in-page surface.
 - Grouped metrics are **one strip** with internal hairlines (label micro caps, figure, one sub-line), never four separate cards.
 - Never a card inside a card. Panels and pop-ups use **label–value rows**, not stat cards.
-- No icon chips beside titles or metrics. No empty titled panels: write one sentence or give the width away.
+- No icon chips beside metrics. A pane title may carry one small muted line icon (`kit.pane`); icons in a soft square are for things: products, documents, quick actions. No empty titled panels: write one sentence or give the width away.
 - Pane header: a micro label with a dot and a live state on the right ("● AI ASSIST … Live on this call · 00:20"), or a 15/500 title with one 12px line.
 - Facts line under a record title: status dot · priority · SLA · queue, in 13.5 with `--ink3` labels.
 
@@ -66,8 +66,8 @@ Colour style: the client's brand lives in the **rail** (dark rail for dark or sa
 - **Counts** are plain numbers; a red bubble only for a true unread count.
 
 ## 5b. Navigation (the frame)
-- Keep the Orbit **icon rail** (the LGI bar uses one): brand mark at the top, 3–7 destinations, the persona avatar at the foot; the selected item is a wash or white chip.
-- With 4–7 destinations of different kinds you may use a **labelled rail** (224 wide, 32 tall items, 11px uppercase group labels, the collapse control on the brand mark) — see `references/headless/frame.md`.
+- The shell places the derived nav items on the left with **icon and label** (216 wide, 36 tall items) unless the screen briefs give a reason for another form: brand mark at the top, the persona's few destinations, the avatar and name at the foot; the selected item is a wash or white chip.
+- Use the narrow **icon rail** (`meta.rail: "icons"`; the LGI bar uses one) when a screen needs the width. Frame details: `references/headless/frame.md`.
 - Never a rail AND a row of tabs for the same destinations: tabs are views of ONE object. A top bar, where a screen has one, is 50 tall with the title 15/500 and controls on the right; a toolbar under it is 44.
 - Detail views follow the archetype (HARBOR: list → thread → context panes).
 
@@ -90,6 +90,11 @@ Believable before the first paint: real, varied names for the region; plausible 
 - The craft layer (`assets/craft/assist-tab.js`) turns any older floating assistant button (`#askBtn`, `.ux-ask`, an `.es-icbtn--float` with an AI icon) into the tab and binds ⌘J, so older builds follow too. CraftCheck fails a floating assistant button.
 - `meta.assistant` sets the name; otherwise "<client> Assist" from `client.json` `name`.
 
+## 5g. AI chat
+- **Every message sits in a bubble, on both sides, wherever the AI chats** (chat home, chat beside a canvas, the assistant pane, a phone). The person is on the **right** in the darker tint with their photo; the AI is on the **left** in a white bubble (sunken when the pane itself is white) with the AI mark. Text inside is left aligned; a bubble is as wide as its text, 84% of the column at most.
+- Buttons that answer a message sit under its bubble. A list, table or figures in an answer sit inside the AI's bubble or open in the canvas. System notes ("Limit changed") are small, centred and have no bubble.
+- This wins over any archetype file that sets the AI's words as plain text (LUMEN, HARBOR). The kit (`thread`, `solo`, `canvas`), `es-amsg` and `es-umsg` already do it; CraftCheck fails a message without a bubble or on the wrong side.
+
 ## 6. Icons
 Lucide line icons at stroke 1.5, 16px in controls, 18px in the rail. Keep writing Orbit icon names (`ic("search")`, `<span class="es-ic">mail</span>`): `icons.js` swaps each for its Lucide icon. An unknown name shows a small circle and logs `[craft] no Lucide icon for "<name>"` — pick a mapped name (see the map at the top of `assets/craft/icons.js`). No sparkles or wands except the AI logo.
 
@@ -108,7 +113,7 @@ Lucide line icons at stroke 1.5, 16px in controls, 18px in the rail. Keep writin
 - The AI logo is a four-point star in a muted circle (Himanshu's LGI rule); headless bans star icons.
 - Real photos where `imagery.md` allows; headless uses initials only.
 - The brand may be an indigo or navy when it is the client's own (LGI's Liberty Blue); headless bans hue 240–300 as an invented accent.
-- The Orbit icon rail is kept for 1–3 destinations, as in the LGI demo; headless would use top-bar links.
+- With 1–3 destinations the items usually still sit on the left; headless would use top-bar links. Either is fine with a logged reason.
 
 ## 10. Copy and status rules (adopted from unslop)
 Adapted from **unslop** by Damir Sokolovsky (@heydamir), https://github.com/heydamir/unslop, licensed CC BY 4.0. We took the rules that fit enterprise app prototypes; its direction step, hero imagery, landing-page and story-video parts are not used here.
@@ -124,7 +129,7 @@ Adapted from **unslop** by Damir Sokolovsky (@heydamir), https://github.com/heyd
 - One number format per screen, tabular figures in every table and stat.
 
 **Copy**
-- **Page titles name the page or the period** ("Restaurant accounts", "December close"). A greeting ("Good morning, Rachel") is allowed on the agent-first home only, where it is a deliberate part of the design; everywhere else it is the page name.
+- **Page titles name the page or the period** ("Restaurant accounts", "December close"). A greeting ("Good morning, Rachel") is allowed on a chat-entry home only, where it is a deliberate part of the design; everywhere else it is the page name.
 - No exclamation marks in interface text. No full stop at the end of a label, button, title, tag or caption; only paragraphs of several sentences keep theirs.
 - Short placeholders: "Search", not "Search accounts, orders, lots, calls".
 - A change always says what it compares to: "+12% vs last month", "3 fewer than last week".

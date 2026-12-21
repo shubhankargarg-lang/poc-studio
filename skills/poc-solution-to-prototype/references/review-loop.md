@@ -19,7 +19,7 @@ For every score below 4 it names the fix. The builder fixes, re-shoots, and the 
 
 **Each round starts with a verdict on how much to change** (adapted from unslop, CC BY 4.0): *heavy* — many problems across craft, copy and scoping, so rework the screen; *light* — mostly right with a few signs left, so fix only what the critique found and keep the layout, palette and sections; *none* — say so and suggest at most two or three exact refinements. Never change a screen that already works just to make it different.
 
-**Template test, every round:** swap the client's name for another client's. If a screen would still fit, the copy, data and the one signature detail are not specific enough yet — name the fix under Content and domain depth.
+**Template test, at Gate B part 1 and every round:** swap the client's name for another client's. If the nav still fits, go back to step 13. If a screen would still fit, its layout, data and the one signature detail are not specific enough yet — name the fix under Content and domain depth.
 
 ## 2. Rehearsal
 

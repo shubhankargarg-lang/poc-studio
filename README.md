@@ -162,7 +162,7 @@ agents/ai-pm.md                    the AI PM, run as an independent subagent
 hooks/                             route stage questions to the AI PM, nudge the POC owner in Slack, log skill runs
 scripts/release.sh                 bump the version everywhere, commit, push
 skills/poc-orchestrator/           the pipeline: setup, the four gates, the build request, changes after the build
-skills/poc-solution-to-prototype/  asks → problem → solution → BRD → HTML prototype on the client's Orbit ES theme + craft layer (v1.11.1)
+skills/poc-solution-to-prototype/  asks → problem → solution → BRD → HTML prototype on the client's Orbit ES theme + craft layer, finished Gate B sketches (v1.14.0)
 skills/platform-master/            UnifyApps platform expert for the build: pointers, Zen question and plan review, browser fallback
 skills/poc-collateral-studio/      demo script, video, deck (+ assets/UnifyApps_template.pptx); tools: poc-collateral-setup
 skills/ai-pm/                      the AI PM: build walk, collaterals review, change clarity and triage, lessons

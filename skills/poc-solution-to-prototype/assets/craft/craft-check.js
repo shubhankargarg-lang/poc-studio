@@ -119,6 +119,13 @@
     root.querySelectorAll("[class*=stat] svg, [class*=kpi] svg").forEach(function (e) {
       if (visible(e) && e.getBoundingClientRect().width > 40 && !e.classList.contains("is-trend")) add(fails, "sparkline in a stat card (stat cards are numbers; put the trend in one chart)", e);
     });
+    // AI chat: both sides in message bubbles, the AI left and the person right
+    root.querySelectorAll(".es-amsg__body, .kt-ans, .es-umsg, .kt-say").forEach(function (e) {
+      if (!visible(e)) return; var c = getComputedStyle(e), r = e.getBoundingClientRect(), box = (e.closest(".in, .es-copilot__bd, .th, .es-convo") || e.parentElement.parentElement).getBoundingClientRect();
+      if (/rgba\(0, 0, 0, 0\)|transparent/.test(c.backgroundColor) || parseFloat(c.borderTopLeftRadius) < 8) add(fails, "chat message without a bubble", e);
+      if (box.width > r.width + 60) { var left = r.left - box.left < box.right - r.right, me = /umsg|kt-say/.test(e.className);
+        if (left === me) add(fails, me ? "the person's message is not on the right" : "the AI's message is not on the left", e); }
+    });
     var redTags = [].filter.call(root.querySelectorAll(".es-tag--error"), visible).length;
     if (redTags > 3) warns.push(redTags + " red status chips (red only for real risk or errors; to-do states are neutral)");
     root.querySelectorAll("input[placeholder]").forEach(function (e) {   // search fields only; an assistant prompt may carry a longer hint

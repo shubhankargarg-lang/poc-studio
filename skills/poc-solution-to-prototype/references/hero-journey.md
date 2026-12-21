@@ -2,6 +2,8 @@
 
 A hero journey works when the client recognises their own worst day in it and watches it get sorted in under two minutes. It is the elevator pitch for how the agentic solution changes their existing process.
 
+A hero never stands in for the ordinary journey the client asked for. It is one of the primary journeys (SKILL.md step 9b) with a twist inside it, so it shows every stage. A client who asked for account opening must be able to watch an account being opened.
+
 ## Benchmark: the support-portal journey
 
 The customer types, in their own words: *"Since last week's update our contract dates and renewal reminders both look off, and my team has a review on Friday. What's going on and what should I do?"*

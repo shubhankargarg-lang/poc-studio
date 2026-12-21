@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.57.0 · 21 Dec 2026
+- **`poc-solution-to-prototype` 1.11.1 → 1.14.0** (details in the skill's `CHANGELOG.md`):
+  - Nav and screens come from the requirement: actor map (5b), primary journeys first (9b), a function table, nav
+    derived per persona, home chosen last; the fixed page chain (old step 10b) is gone. `build.py` stops on a nav item
+    with no `function` or `personas`.
+  - **Gate B in two parts:** nav and screens in words first; then finished sketches to `references/sketch-standard.md`
+    (client theme, real components, faces, words, never grey boxes), built in `build/app/` (step 19a) and checked
+    with `scripts/sketch_shots.py`. The theme is approved at Gate B; step 23 asks again only if it changed.
+  - Layout kit `templates/app/a-kit.js`; layouts thought through from the need, not a template.
+  - AI chat in left/right bubbles; panes fill the window and scroll inside; phone layout, map, AI card and decision
+    card fixes.
+- **`poc-orchestrator` and `asset-run`:** Gate B shown in its two parts; the theme approval moved from step 23 to
+  Gate B (re-check only when changed); Phase 7 grows from the Gate B sketches.
+- **`/poc-studio:html` on an older or outside BRD:** the function table and nav derivation table are written from the
+  BRD first, so the new `build.py` nav check passes.
+
 ## 1.56.0 · 21 Dec 2026
 - **`poc-solution-to-prototype` 1.7.0 → 1.11.1: every prototype ships with the headless-design craft layer**
   (the LGI final-demo bar). Details in the skill's own `CHANGELOG.md`; in short:

@@ -1,4 +1,6 @@
 # 11. HARBOR - answering people: shared inbox, support desk, helpdesk, chat queue, email triage
+
+> **Our rule wins here:** in an AI chat both sides sit in message bubbles, the person right and the AI left (`references/craft.md` §5g). Ignore any line below that says otherwise.
 `<html data-archetype="harbor">` · surface: **clean** · fonts: `bun add @fontsource-variable/figtree`
 References: Front, Help Scout, Intercom inbox, Superhuman. Studied for: three-pane layout, reading rhythm, reply box.
 

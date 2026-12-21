@@ -1,6 +1,6 @@
 /* Chat-first home (the Sirion support-portal pattern): Greeting → Composer → what needs you under the input.
    A question streams its steps ("Checked N things ›"), then lands as an answer with cards you can act on.
-   The same engine runs in the floating assistant on every other page, so the chat is common across the app. */
+   The same engine runs in the assistant panel on every other page, so the chat is common across the app. */
 (function () {
   var A = App, esc = A.esc, ic = A.ic, q = A.q, D = window.DATA_PACK;
   A.chatLog = A.chatLog || [];
@@ -42,11 +42,11 @@
           '<div class="es-convo" style="padding:12px 0"><div class="es-bub es-bub--out es-bub--ai">' + '<span class="es-xaiav es-xaiav--sm">' + ic("handshake", "sm") + '</span><div class="es-bub__col"><div class="es-bub__meta">Partner collaboration agent<span class="es-tag es-tag--ai">' + ic("auto_awesome", "xs") + 'Draft</span></div><div class="es-bub__body">Hi Tom, please file the Skilled Worker application for Ananya Desai: CoS assigned, salary £52,000 against £41,700 and the going rate £44,800, start 1 Feb 2027.</div>' +
           '<div class="es-bub__files">' + ["Passport", "Certificate of sponsorship", "Degree", "English test", "TB test"].map(function (x) { return '<span class="es-tag es-tag--neutral">' + ic("attach_file", "xs") + x + "</span>"; }).join("") + "</div></div></div></div>" +
           '<div class="es-row" style="gap:8px">' + btn("Review and send", "App.askPartner('VA-31562')", true, "handshake") + btn("Open VA-31562", "App.go('tickets-rec','VA-31562')", false) + "</div>"; } },
-    { id: "bangladesh", q: "Can we support 40 construction workers from Bangladesh in Sharjah?", k: ["bangladesh", "construction", "sharjah", "40 workers", "gq-02219"],
+    { id: "bangladesh", q: "Can we support 40 construction workers from Bangladesh in Dubai?", k: ["bangladesh", "construction", "dubai", "40 workers", "gq-02219"],
       steps: function () { return ["Searched Knowledge for UAE blue-collar permits", "No article covers Bangladeshi nationals", "Checked who covers the UAE: Gulf Path Services, 24-hour SLA"]; },
       answer: function (s) {
         var f = s.flags;
-        if (f.a4Reply) return "<p>Gulf Path answered: yes on our Sharjah entity, case by case this quarter, 3 to 5 weeks per batch. Plan two waves.</p>" + '<div class="es-row" style="gap:8px">' + (A.T("GQ-02219").status === "Answer sent" ? "" : btn("Answer Vikram in Slack", "App.answerQuery('GQ-02219')", true, "send")) + btn("Open GQ-02219", "App.go('tickets-rec','GQ-02219')", false) + "</div>";
+        if (f.a4Reply) return "<p>Gulf Path answered: yes on our Dubai entity, case by case this quarter, 3 to 5 weeks per batch. Plan two waves.</p>" + '<div class="es-row" style="gap:8px">' + (A.T("GQ-02219").status === "Answer sent" ? "" : btn("Answer Vikram in Slack", "App.answerQuery('GQ-02219')", true, "send")) + btn("Open GQ-02219", "App.go('tickets-rec','GQ-02219')", false) + "</div>";
         if (f.a4Asked) return "<p>Asked Gulf Path. I'll bring their answer here; if they're silent for 24 hours I'll follow up.</p>";
         return "<p>I can't answer this from Knowledge: nothing covers blue-collar permits for Bangladeshi nationals, and these rules change often. Gulf Path Services should confirm.</p>" +
           '<div class="es-row" style="gap:8px">' + btn("Ask Gulf Path", "App.askPartner('GQ-02219')", true, "handshake") + btn("Open GQ-02219", "App.go('tickets-rec','GQ-02219')", false) + "</div>"; } },
@@ -109,7 +109,7 @@
     var inp = document.getElementById("chatIn"); if (inp && A.chatFocus) { inp.focus(); A.chatFocus = false; }
   };
 
-  // ---------------------------------------------------------------- the same chat in the floating assistant on every other page
+  // ---------------------------------------------------------------- the same chat in the assistant panel on every other page
   A.askHTML = function () {
     var body = A.chatLog.length ? thread(A.chatLog) : '<div class="ux-col" style="margin-top:12px"><div style="font:400 24px/32px var(--font-serif)">What do you need?</div><div class="ux-sub">Same assistant as Home, on every page.</div></div>' +
       '<div class="ux-col" style="margin-top:auto">' + A.intents.slice(0, 4).map(function (x) { return '<button class="es-btn es-btn--outline" style="justify-content:flex-start;height:auto;padding:8px 10px;white-space:normal;text-align:left" onclick="App.chatSend(' + q(x.q) + ')">' + esc(x.q) + "</button>"; }).join("") + "</div>";

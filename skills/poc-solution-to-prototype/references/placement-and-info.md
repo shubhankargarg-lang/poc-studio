@@ -4,7 +4,7 @@
 
 ## Feature → home
 
-A feature lives on the screen of the object it acts on, not in its own nav item. Only cross-cutting features get their own place: settings, Ask, notifications.
+A feature lives on the screen of the object it acts on, not in its own nav item. Ask and notifications belong to the shell. Settings and agent limits sit in the avatar menu unless setting them is a persona's main job (SKILL.md step 16).
 
 ## Job → component
 
@@ -24,7 +24,7 @@ A feature lives on the screen of the object it acts on, not in its own nav item.
 
 | Data shape | Visual |
 |---|---|
-| One number | Metric card: label, value + change pill (coloured by good/bad, not sign), comparison line, sparkline |
+| One number | Metric card: label, value + change pill (coloured by good/bad, not sign), comparison line. A trend goes in a chart of its own |
 | Spread across places | Map |
 | Ranking across items | Ranked horizontal bars |
 | Change over time | Line chart annotated with the cause |
@@ -37,11 +37,13 @@ A feature lives on the screen of the object it acts on, not in its own nav item.
 
 ## Screen regions, in order
 
-**Shell and header:** follow `ui-anatomy.md` — icon rail with the avatar at the foot, floating assistant, no top bar; title left, decisions or a view switch right, and the notification bell last at the top right of the header.
+Use a region only when the screen brief has a function for it. This list gives the order and position of what is there; it is not a list of what must be there.
 
-**KPI row (every list and record page):** 4 StatCards across the full width, each with its limit or delta; the first view shows it with the analysis row and the top of the table.
+**Shell and header:** follow `ui-anatomy.md` — left navigation with the avatar at the foot, the assistant as a tab on the right edge, no top bar; title left, decisions or a view switch right, and the notification bell last at the top right of the header.
 
-**Home:** the top third is the ranked "needs you" list with a reason and one verb per row; then going well / needs attention; then charts.
+**KPI row (only when the first question on the page is a number, step 18b):** up to 4 StatCards across the full width, each with its limit or delta; the first view shows it with the analysis row and the top of the table.
+
+**Home (kind chosen at step 16b):** chat entry: greeting, input, the top items that need the person. Metric cards: cards, then table and charts left, insights right with the immediate actions (scrollable) under them. End customer: their own item, its status and the next step.
 
 **List + detail:** two independent cards, list left, one section at a time right. No long scroll.
 
@@ -57,7 +59,7 @@ A feature lives on the screen of the object it acts on, not in its own nav item.
 
 **Insight card:** type chip (e.g. Drop risk / You decide / Overlap) → headline → at most 2 claims → collapsed agent trail → actions.
 
-**Table:** title + count → segmented status filters with counts → search → table → pager inside the card, full width. Two-line cells (name over ID/place; status over next step and date); mono for IDs, amounts and clocks; numbers right-aligned; a chevron at row end; 8–10 rows per page; no scroll inside the table.
+**Table:** title + count → segmented status filters with counts → search → table → pager inside the card, full width. Two-line cells (name over ID/place; status over next step and date); mono for IDs, amounts and clocks; numbers right-aligned; a chevron at row end; as many rows as fit without page scroll (5–10); no scroll inside the table.
 
 **Modal:** decision cards (situations.md) — terms, numbers against limits, conditions, attestation, the amount on the button. Never WILL / WILL NOT lists. After confirm: toast with Undo, and every affected screen updates.
 
